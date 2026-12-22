@@ -1,9 +1,11 @@
 # Kronos Mobile Games
 
-The home screen lives at the site root. Garden Mafia lives at ./garden-mafia/ and Mystery Manor lives at ./mystery-manor/. Both can be installed separately. Publish main from the repository root using GitHub Pages.
+The home screen lives at the site root. Garden Mafia lives at ./garden-mafia/ and Mystery Manor lives at ./mystery-manor/. The Barterer's Fortune lives at ./barterers-fortune/. Each game can be installed separately. Publish main from the repository root using GitHub Pages.
 
-Open the launcher online and let all three service workers finish installing before going offline. Saves are local to the browser or installed app. Use Export save and Import save to transfer a run between devices or separate storage contexts. Never commit save files.
+Open the launcher online and let all four service workers finish installing before going offline. Saves are local to the browser or installed app. Use Export save and Import save to transfer a run between devices or separate storage contexts. Never commit save files.
 
 Each game gets its own directory, manifest, service worker, cache prefix and local storage keys. Bump the version in the affected worker when changing cached assets. Close all tabs and installed windows for that scope to allow a waiting update to activate. When changing a launcher icon, refresh the launcher cache version too.
 
 Mystery Manor v1.3 is a standalone eight-player missing-artifact deduction game with color-based suspects, a corridor movement board, a separate detective notebook, newest-first theories with round and turn numbers, manual single-opponent stepping and optional fast-forward, and its own saves. Older Royal Manor and Mystery Manor v1.0 case files are not compatible; existing local saves are retained under their original keys.
+
+The Barterer's Fortune v0.1 includes 30-day campaigns, unlockable endless mode, six regions, 42 persistent merchant identities, 48 commodities, hidden negotiation and loyalty traits, six instant artisan commissions, permanent trophies, local autosaves, portable save files, notebook, ledger and handbook. Run `node barterers-fortune/test-engine.cjs` to exercise the game engine and simulate 100 campaigns.
