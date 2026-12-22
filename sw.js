@@ -1,7 +1,7 @@
 // Increment this version whenever a cached file changes.
 const prefix = 'kronos-launcher:' + self.registration.scope + ':';
-const current = prefix + '2';
-const files = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./garden-mafia/icon-192.png','./mystery-manor/icon-192.png'];
+const current = prefix + '3';
+const files = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./garden-mafia/icon-192.png','./mystery-manor/icon-192.png','./barterers-fortune/icon.svg'];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(current).then(cache => cache.addAll(files.map(url => new Request(url,{cache:'reload'}))))
 ));
