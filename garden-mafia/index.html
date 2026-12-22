@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<meta name="theme-color" content="#101914">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./sw.js').catch(console.error);
+}
+</script><title>Garden Mafia · v8.0</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101914;color:#f4eddb;font:15px system-ui}main{max-width:760px;margin:auto;padding:16px}button{font:inherit;font-weight:700;color:inherit;background:#304238;border:1px solid #58705d;border-radius:9px;padding:11px;cursor:pointer}button:disabled{opacity:.35}h1{font-size:38px;margin:0;letter-spacing:-2px}small,.muted{color:#a4b4a7}section{background:#202e25;border:1px solid #405044;border-radius:13px;padding:14px;margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.card{position:relative;background:#f6f0df;color:#202920;height:112px;border:3px solid #c5c3ac;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:7px}.red{color:#b82f42}.card strong{font-size:25px}.card .suit{text-align:center;font-size:29px}.card small{color:#304a35;font-size:11px}.card.ench{border-color:#54dca1;background:linear-gradient(145deg,#e4ffce,#fff0a9);box-shadow:0 0 12px #58e9a577}.card.power{border-color:#c78aff;background:linear-gradient(145deg,#e9d5ff,#fff0be);box-shadow:0 0 12px #c78aff99}.card.global{border-color:#ffc84d;background:linear-gradient(145deg,#fff2a1,#ffce71);box-shadow:0 0 15px #ffc84d99}.card.sel{outline:3px solid #fff;transform:translateY(-5px)}.tag{font-size:9px;background:#244b32;color:white;border-radius:4px;padding:2px 4px;position:absolute;right:3px;top:3px}.gold{color:#f5c76a}.primary{background:#e7bd68;color:#20291d}.danger{background:#783e43}.bar{height:13px;background:#101914;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#df665d}.item{background:#29392e;border:1px solid #52604e;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:6px}.item button{margin-top:auto}.r0{color:#c2c6c1}.r1{color:#64d79b}.r2{color:#77b3ff}.r3{color:#d19aff}.r4{color:#ffd166}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{flex:1}.active{border-color:#f5c76a;color:#f5c76a}.big{font-size:26px;font-weight:800}.center{text-align:center}.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.deck .card{height:100px}summary{cursor:pointer;font-weight:bold}dialog{background:#25372b;color:#fff;border:1px solid #80a287;border-radius:12px;max-width:90vw}dialog::backdrop{background:#0009}@media(min-width:650px){.cards{grid-template-columns:repeat(8,1fr)}}
+main{max-width:1200px}.arena{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px}.treebar{display:flex;overflow-x:auto;gap:6px;padding:8px 0}.treebar button{white-space:nowrap}.tabletop{min-width:0}.cards{grid-template-columns:repeat(8,minmax(0,1fr))}.wild{background:#e6d6ff!important}.debuff{opacity:.55;filter:grayscale(.8)}.card{min-width:0}.tabs{overflow-x:auto}.arena section{margin:6px 0}@media(max-width:600px){.arena{grid-template-columns:1fr}.arena aside{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cards{grid-template-columns:repeat(4,1fr)}}@media(orientation:landscape) and (max-height:500px){main{padding:6px}h1{font-size:22px}.arena{grid-template-columns:170px 1fr}.card{height:80px;padding:3px}.card strong{font-size:19px}.card .suit{font-size:20px}section{padding:7px}button{padding:6px}.tabs{margin:5px 0}}  .r5{color:#ffb34f!important;text-shadow:0 0 8px #c77933} .treasure-packet{border-color:#d9ae52;background:linear-gradient(145deg,#3b3421,#242e25)}.treasure-packet>b{color:#f4d477}.mega-packet{border-color:#83b897}.mega-packet>b{color:#aad6b5}.card.shear-target{outline:3px solid #ff6b6b;transform:translateY(-5px)}.card.shear-target:after{content:"REMOVE";position:absolute;bottom:2px;right:3px;font-size:9px;font-weight:900;background:#952e39;color:#fff;padding:2px 4px;border-radius:3px}.card small{overflow-wrap:anywhere;line-height:1.1}.treebar button small{display:block;font-size:10px;font-weight:500;max-width:150px;white-space:normal;line-height:1.25;margin-top:3px}.shear-list{display:grid;gap:6px;margin:8px 0}.shear-list>div{padding:7px;border:1px solid #795050;border-radius:6px}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}.checklist .done{color:#8de2a5}.checklist .missing{color:#a4b4a7}.mod-list{display:grid;gap:4px;max-height:42vh;overflow:auto}.mod-list>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #405044;padding:5px 0}.mod-list small{text-align:right}
+.stacks{display:grid;gap:9px;margin-top:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.stack{gap:12px;padding:12px;justify-content:space-between}
+.stack b{font-size:16px;line-height:1.45}
+.stack small{display:block;margin:4px 0}
+.qty{display:inline-block;background:#15261c;color:#f6f4df;padding:2px 8px;border-radius:8px;font-size:14px;font-variant-numeric:tabular-nums;margin-right:4px}
+.stackButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stackButtons button{min-height:44px;margin:0}
+.stackButtons button+button{background:#36583e;border-color:#719973}
+.quickStacks{display:flex;overflow-x:auto;gap:8px;padding:8px 0;scroll-snap-type:x proximity}
+.quickStack{flex:0 0 auto;scroll-snap-align:start;display:grid;gap:6px;padding:8px;background:#29392e;border:1px solid #52604e;border-radius:10px;font-size:14px}
+.quickStack button{font-size:14px;padding:7px 11px}
+.cards,.deck{gap:10px 8px;align-items:start}
+.botCard{display:flex;align-items:center;flex-direction:column;gap:4px;width:100%;min-width:0;padding:0;border:0;background:none;border-radius:8px;color:#fff4da;touch-action:manipulation}
+.botFace{display:block;width:100%;max-width:140px;position:relative;border:2px solid #c5c3ac;border-radius:9px;background:#f6eddb;transition:transform .12s}
+.botFace img{display:block;width:100%;height:auto;aspect-ratio:18/29;border-radius:7px;pointer-events:none}
+.botFace.ench{border-color:#54dca1;box-shadow:0 0 9px #58e9a577}
+.botFace.power{border-color:#c78aff;box-shadow:0 0 9px #c78aff99}
+.botFace.global{border-color:#ffc84d;box-shadow:0 0 12px #ffc84d99}
+.botFace:is(.ench,.power,.global){border-width:3px}
+.botCard.picked .botFace,.botCard.marked .botFace{outline:3px solid #fff;transform:translateY(-5px)}
+.botCard.marked .botFace{outline-color:#ff6b6b}
+.botCard.marked .botFace:after{content:"REMOVE";position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-size:10px;font-weight:900;background:#952e39;color:white;padding:3px;border-radius:4px}
+.botDamage,.boosts{display:block;font-size:13px;line-height:1.14;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums}
+.botDamage span{display:block;color:#ffc84d;font-size:11px}
+.botFace .tag{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deck{grid-template-columns:repeat(auto-fit,minmax(min(76px,22%),1fr))}
+@media(max-width:600px){main{padding:12px}.deck{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs{gap:4px}.tabs button{font-size:clamp(11px,3.3vw,15px);padding:10px 4px;white-space:nowrap}h1{font-size:clamp(24px,8.2vw,36px)}.arena aside section{padding:9px}.arena aside .row{font-size:13px}.cards{margin:12px 0}}
+@media(orientation:landscape) and (max-height:500px){.botFace{max-width:75px}}
+@media(prefers-reduced-motion:reduce){.botFace{transition:none}}
+</style><main id="app"></main><dialog id="detail"></dialog><script>
+const R=['Common','Uncommon','Rare','Epic','Legendary','Mythic'],W=[46,30,16,6,2],suits=['♠','♥','♣','♦'],ranks=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],HN=['High card','Pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush','Royal flush','Five of a kind','Flush house','Flush five'],B=[0,10,20,30,45,50,65,90,125,175,200,250,350];
+const J=[['Jester',0,4,'+10 attack damage'],['Greedy Joker',0,4,'Diamonds +6'],['Lusty Joker',0,4,'Hearts +6'],['Wrathful Joker',0,4,'Spades +6'],['Gluttonous Joker',0,4,'Clubs +6'],['Executioner',0,5,'Face cards +5'],['Even Steven',0,4,'Even numbered cards +6'],['Odd Todd',0,4,'Odd numbered cards and aces +6'],['Scholar',1,6,'Aces +20'],['Fibonacci',1,7,'A, 2, 3, 5, 8 +12'],['Scary Face',1,6,'Face cards +12'],['Smiley Face',1,6,'Face cards +15'],['Walkie Talkie',1,6,'4s and 10s +25'],['Blue Joker',1,7,'+1 per card in draw pile'],['Banner',1,6,'+12 per remaining discard'],['Mystic Summit',1,6,'+35 with no discards'],['Half Joker',1,6,'+40 when playing at most 3 cards'],['Supernova',2,9,'+8 per previous attack of this hand type'],['Double Trouble',2,10,'Pairs ×2'],['Blood Moon',2,9,'Hearts +18'],['Hiker',2,10,'Scoring cards permanently gain +2 after attacking'],['Photograph',2,10,'First scoring face card doubles its card damage'],['Acrobat',2,10,'Final attack ×3'],['Steel Joker',3,15,'×(1 + 0.05 per enhanced card)'],['Card Sharp',3,14,'Repeated hand type this battle ×3'],['The Tribe',3,15,'Flush or straight flush ×2.5'],['Triboulet',4,24,'Each scoring king or queen ×1.5 attack'],['Canio',4,25,'×1.5 attack plus 0.1 per boss defeated']].map((a,id)=>({id,name:a[0],r:a[1],price:a[2],desc:a[3],type:'joker'}));
+J.forEach((x,i)=>{x.name=["Weeping Willow", "Diamond Birch", "Heartwood", "Black Spruce", "Clover Ash", "Blackthorn", "Even Elm", "Odd Alder", "Ancient Yew", "Spiral Cypress", "Ghost Gum", "Laughing Aspen", "Twin Maple", "Blue Cedar", "Banner Pine", "Summit Fir", "Dwarf Juniper", "Star Magnolia", "Twin Birch", "Bloodwood", "Giant Sequoia", "Silver Maple", "Hanging Banyan", "Ironwood", "Razor Acacia", "Grove of Unity", "Royal Oak", "World Tree"][i];x.type='tree'});
+J.push(...[[28, "Golden Apple Tree", 3, 18, "Produces one Golden Apple at the start of each battle."], [29, "Money Bamboo", 1, 7, "Earn 3 extra gold per victory."], [30, "Royal Palm", 2, 10, "Earn 1 gold per scoring king or queen."], [31, "Tree of Abundance", 4, 25, "Produces two random fruits per battle."], [32, "Tree of Life", 3, 12, "If attacks run out after dealing at least 25% of enemy HP, win and uproot this tree."], [33, "Phoenix Tree", 4, 25, "On defeat, restore four attacks and three discards and reshuffle. Uprooted on use."], [34, "Popcorn Tree", 1, 6, "+60 attack damage, losing 15 after each victory. Uprooted when depleted."], [35, "Sugar Maple", 2, 9, "\u00d72 attack damage, losing 0.25 multiplier after each victory. Uprooted at \u00d71."]].map(a=>({id:a[0],name:a[1],r:a[2],price:a[3],desc:a[4],type:'tree'})));
+J.push({id:36,name:"Rainbow Eucalyptus",r:2,price:10,desc:"Hearts and Diamonds count as the same suit; Spades and Clubs count as the same suit.",type:"tree"});
+J.push(...[["Bonsai", 2, 10, "+4 damage per card below 52."], ["Baobab", 2, 10, "+2 damage per card above 52."], ["Cork Oak", 3, 14, "Protects cards from destructive bosses."], ["Rubber Tree", 1, 7, "+1 discard per battle."], ["Dragon Blood Tree", 3, 16, "+1 attack per battle."], ["Money Tree", 3, 15, "10% interest on gold, capped at 10 per victory."], ["Coconut Palm", 1, 6, "25% chance to retain a consumed fruit."], ["Wisteria", 2, 9, "Straights may skip one rank between cards."], ["Ginkgo", 2, 10, "Straights and flushes require only four cards."], ["Evolution Tree", 4, 25, "Starts \u00d71; +0.1 per genetic tool used while owned."], ["Corn Tree", 3, 18, "Produces Golden Corn after each boss victory."], ["Mangrove", 2, 10, "\u00d72 when all four suits are represented."], ["Redwood", 3, 15, "\u00d72 on final attack."], ["Olive Tree", 2, 9, "\u00d72 with no fruits used or enchanted cards played."], ["Yggdrasil", 4, 20, "Starts \u00d71; +0.5 per unique hand played while owned."], ["Lemon Tree", 1, 6, "+2 gold per fruit consumed."], ["Copper Beech", 1, 7, "+1 gold per unused discard."], ["Silver Birch", 2, 10, "+5 gold for one-attack victory."], ["Midas Tree", 4, 25, "+1 gold per 100 overkill, capped at 20."]].map((a,i)=>({id:i+37,name:a[0],r:a[1],price:a[2],desc:a[3],type:"tree"})));J[27].price=20;J[27].desc="Starts ×1.5; +0.05 per victory while owned.";
+J.push({id:56,name:"Carved Wood",r:2,price:10,desc:"All cards count as face cards; retain rank and suit.",type:"tree"});
+const F=[['Apple','🍎',0,2,'add',5,5],['Banana','🍌',0,3,'add',15,10],['Grapes','🍇',0,3,'card',3,2],['Pear','🍐',0,3,'add',20,10],['Orange','🍊',1,4,'mult',1.25,.1],['Peach','🍑',1,4,'card',8,4],['Strawberry','🍓',1,5,'bonus',1.5,.25],['Mango','🥭',2,7,'add',75,25],['Pineapple','🍍',2,8,'mult',2,.25],['Watermelon','🍉',3,11,'card',30,10],['Dragon Fruit','🐉',3,13,'mult',3,.5],['Upside-down Pineapple','🙃🍍',4,19,'mult',4,.5],['Golden Apple','🍏',2,3,'money',5,2],['Lemon','🍋',0,2,'earn',3,1],['Golden Lemon','🍋',2,5,'earn',8,2]].map((a,id)=>({id,name:a[0],emoji:a[1],r:a[2],price:a[3],kind:a[4],base:a[5],growth:a[6],type:'fruit'}));
+const V=[['Carrot','🥕',0,3,'add',5],['Potato','🥔',0,4,'add',10],['Radish','🌱',0,3,'add',7],['Cucumber','🥒',0,4,'add',12],['Broccoli','🥦',1,6,'mult',1.5],['Onion','🧅',1,5,'add',20],['Eggplant','🍆',1,6,'mult',1.75],['Pepper','🌶️',2,9,'mult',2],['Pumpkin','🎃',2,9,'add',40],['Golden Corn','🌽',3,13,'global',1.25],['Crystal Cabbage','🥬',3,14,'mult',3],['Celestial Garlic','🧄',4,22,'global',2]].map((a,id)=>({id,name:a[0],emoji:a[1],r:a[2],price:a[3],kind:a[4],value:a[5],type:'veggie'}));const S=F.map(f=>({...f,name:f.name+' Seed',emoji:'🌱',price:Math.max(3,Math.ceil(f.price*1.3)),type:'seed'}));
+const T=[['Shears','✂️',0,3,'Destroy a held card (minimum 8).'],['Mutation','☢️',0,2,'Randomize rank and suit; keep enhancements.'],['Cutting','🪴',1,4,'Copy without enhancements.'],['Cross-Pollination','🐝',2,6,'Make a held card Wild.'],['Genetic Copy','🧬',3,12,'Copy all permanent enhancements.'],['Genetic Blueprint','🔬',4,40,'Copy enhancements and choose rank and suit.'],['Market Voucher','🎟️',3,10,'Automatically discounts items in next shop by 75%, except Treasure Packets.']].map((a,id)=>({id,name:a[0],emoji:a[1],r:a[2],price:a[3],desc:a[4],type:'tool'}));
+J.push({id:57,name:'Tree of Eternity',r:5,price:50,desc:'×3 attack damage while planted.',type:'tree'});
+F.push({id:15,name:'Forbidden Fruit',emoji:'🍎',r:5,price:50,kind:'add',base:0,growth:0,type:'fruit'});
+V.push({id:12,name:'Titan Beet',emoji:'🥕',r:5,price:50,kind:'add',value:500,type:'veggie'});
+S.push({id:15,name:'Primordial Seed',emoji:'🌱',r:5,price:50,type:'seed'});
+T[0].desc='Destroy up to two held cards (minimum deck 8).';T[5].price=30;
+T.push(...[['Grafting','🧫',2,8,'Create a random rank and suit card with copied enhancements.'],['Gene Therapy','🔬',3,10,'Copy enhancements onto another held card, stacking with existing ones.'],['Genetic Replication','🧬',5,50,'Create four exact copies of a held card.']].map((a,i)=>({id:i+7,name:a[0],emoji:a[1],r:a[2],price:a[3],desc:a[4],type:'tool'})));
+const bosses=[['Harvest King','👑','No special ability'],['Crimson Thorn','🌹','Hearts debuffed'],['Black Rot','🍄','Spades debuffed'],['Diamondback','💎','Diamonds debuffed'],['Clover Killer','☘️','Clubs debuffed'],['Frost Wraith','❄️','No fruit use'],['Lumberjack','🪓','Tree abilities disabled'],['Blight','🦠','Enchantments disabled'],['Mimic','🪞','No repeated hand types'],['Drought','🏜️','Only one discard'],['Locust','🦗','Draw exactly three after attack or discard'],['Invasive Species','🧬','20% chance per attack to destroy one random played card'],['Overgrowth','🌿','Play exactly five cards'],['Slug','🐌','Half hand bonus'],['Wilt','🥀','Face cards debuffed'],['Permafrost','🧊','All base card damage is 1'],['Rat King','🐀','Numbered cards debuffed'],['Hungry Hungry Caterpillar','🐛','Each played enchanted card has a 20% chance to lose all enchantments permanently'],['Four Seasons','🍂','Use a new scoring suit each attack'],['Sunbeam','☀️','Final damage ×0.75']];
+const faceCard=c=>trees().includes(56)||(c.r>=11&&c.r<=13);
+const boss=()=>g.level%5===0?g.bossId:-1, hasSuit=(c,s)=>c.wild||c.s===s||(boss()!==6&&g.j.includes(36)&&([0,2].includes(c.s)===[0,2].includes(s))), trees=()=>boss()===6?[]:g.j, live=()=>g.deck.filter(c=>!c.deleted), debuff=c=>({1:()=>hasSuit(c,1),2:()=>hasSuit(c,0),3:()=>hasSuit(c,3),4:()=>hasSuit(c,2),14:()=>faceCard(c),16:()=>c.r<=10}[boss()]||(()=>false))(), compost=c=>{c.add=0;c.m=1;c.g=1;c.mods=[]};
+function eventLog(message){(g.events??=[]).push({level:g.level,message});}
+function migrate(){g.events??=[];g.hpCurve??='legacy';g.gold=Math.floor(g.gold);g.life??=[];g.seeds??=[];while(g.seeds.length<F.length)g.seeds.push(0);g.voucher??=false;g.fruitUsed??=false;g.attacksMade??=0;if(!g.v6){for(let c of g.deck){c.m=1;c.g=1;for(let name of c.mods||[]){let v=V.find(x=>x.name===name);if(v?.kind==='mult')c.m+=v.value-1;if(v?.kind==='global')c.g+=v.value-1}}for(let id of g.j)if([27,46,51].includes(id))g.life.push({id,power:id===27?1.5:1,seen:[]});g.v6=true;}if(!Array.isArray(g.tools))g.tools=Array(g.tools||0).fill(0);while(g.hist.length<13)g.hist.push(0);g.bossId??=0;g.nextBoss??=0;g.bossPool??=shuffle(Array.from({length:19},(_,i)=>i+1));g.seasons??=[];g.seen??=[];g.shop?.forEach(x=>{if(x.type==='tool')Object.assign(x,T[x.id])})}
+function toolUse(i,k,rank,suit){let c=g.deck[i],id=g.tools[k];if(id===undefined||!g.held.includes(i))return;if(id===0){if(live().length<=8)return;c.deleted=true;g.held=g.held.filter(x=>x!==i);g.sel=g.sel.filter(x=>x!==i);g.temp=g.temp.filter(t=>t.card!==i);fill()}else if(id===1){c.r=2+Math.floor(Math.random()*13);c.s=Math.floor(Math.random()*4);c.wild=false}else if(id===3)c.wild=true;else{let n={...c,id:g.deck.length,mods:[...c.mods],deleted:false};if(id===2)compost(n);if(id===7){n.r=2+Math.floor(Math.random()*13);n.s=Math.floor(Math.random()*4);n.wild=false;}if(id===5){n.r=rank;n.s=suit;n.wild=false}for(let z=0;z<(id===9?4:1);z++){let copy={...n,id:g.deck.length,mods:[...n.mods]};g.deck.push(copy);g.pile.push(copy.id)}shuffle(g.pile)}eventLog('Used '+T[id].name+' on '+label(c));g.tools.splice(k,1);if(id>=1&&id<=5||id>=7)for(let t of g.life)if(t.id===46)t.power+=.1;}
+function canImport(){return g.phase==='lost'||(g.level===1&&g.phase==='combat'&&g.attacksMade===0&&g.d===3)}
+let pending=null;let g,tab='battle',target=-1,saveOK=true,record=0;const $=document.getElementById('app'),fmt=n=>Math.round(n).toLocaleString(),m=n=>+n.toFixed(3),label=c=>ranks[c.r-2]+(c.wild?"★":suits[c.s]);function save(){try{localStorage.setItem('garden-mafia-v7.2',JSON.stringify({g,record}));localStorage.setItem('garden-mafia-v7.2-backup',JSON.stringify({g,record}));saveOK=true}catch(e){saveOK=false}}function reset(){pending=null;g={deck:Array.from({length:52},(_,id)=>({id,r:id%13+2,s:Math.floor(id/13),add:0,m:1,g:1,mods:[]})),j:[],f:[0],v:[],seeds:Array(F.length).fill(0),life:[],tools:[],temp:[],pruned:[],free:false,uprooted:[],runId:Date.now()+"-"+Math.random(),hpCurve:'accelerating',level:1,gold:8,hist:Array(13).fill(0),boss:0,best:0,total:0};battle()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function fill(n=8){while(g.held.length<n){if(!g.pile.length)g.pile=shuffle(g.deck.filter(c=>!c.deleted&&!g.held.includes(c.id)).map(c=>c.id));if(!g.pile.length)break;g.held.push(g.pile.pop())}g.held.sort((a,b)=>g.deck[b].r-g.deck[a].r||g.deck[a].s-g.deck[b].s)}function enemyHP(level,curve='legacy'){
+ if(curve!=='accelerating')return Math.round(80*1.2**(level-1-Math.floor(level/5))*(level%5===0?1.25:1)/5)*5;
+ let hp=80;for(let l=2;l<=level;l++){if(l%5===0)continue;let growth=l<=20?.20:l<=40?.225:l<=60?.25:l<=80?.30:l<=100?.35:.40;hp*=1+growth;}return Math.round(hp*(level%5===0?1.25:1)/5)*5;
+}
+function battle(){migrate();if(g.level%5===0){g.bossId=g.nextBoss; if(!g.bossPool.length)g.bossPool=shuffle(Array.from({length:20},(_,i)=>i).filter(i=>i!==g.bossId));g.nextBoss=g.bossPool.pop()}g.seasons=[];Object.assign(g,{max:enemyHP(g.level,g.hpCurve),a:4+trees().filter(j=>j===41).length,d:(boss()===9?1:3)+trees().filter(j=>j===40).length,attacksMade:0,fruitUsed:false,pile:shuffle(g.deck.filter(c=>!c.deleted).map(c=>c.id)),held:[],sel:[],armed:[],temp:[],bh:[],phase:'combat',log:'Choose up to five cards.'});g.hp=g.max;if(boss()>=0){g.intro=true;eventLog('Boss: '+bosses[g.bossId][0])}else g.intro=false;for(let j of trees()){if(j===28)g.f.push(12);if(j===31)g.f.push(weighted(F).id,weighted(F).id)}tab='battle';target=-1;pending=null;fill();render()}
+function classify(cs){let groups={};cs.forEach(c=>(groups[c.r]??=[]).push(c));let z=Object.values(groups).sort((a,b)=>b.length-a.length||b[0].r-a[0].r),rs=Object.keys(groups).map(Number).sort((a,b)=>a-b),st=cs.length>=(trees().includes(45)?4:5)&&rs.length===cs.length&&([rs,rs.includes(14)?[1,...rs.filter(x=>x!==14)]:rs].some(a=>a.slice(1).every((v,i)=>v-a[i]<=(trees().includes(44)?2:1)))),fl=cs.length>=(trees().includes(45)?4:5)&&[0,1,2,3].some(s=>cs.every(c=>hasSuit(c,s)));if(z[0].length===5)return [fl?12:10,cs];if(fl&&z[0].length===3&&z[1]?.length===2)return [11,cs];if(st&&fl)return [cs.length===5&&rs[0]===10?9:8,cs];if(z[0].length===4)return [7,z[0]];if(z[0].length===3&&z[1]?.length===2)return [6,[...z[0],...z[1]]];if(fl)return [5,cs];if(st)return [4,cs];if(z[0].length===3)return [3,z[0]];if(z[0].length===2&&z[1]?.length===2)return [2,[...z[0],...z[1]]];return [z[0].length===2?1:0,z[0]]}
+function fv(id){if(id===15)return 25*g.level;return m(F[id].base+g.seeds[id]*F[id].growth)}function desc(x){if(x.type==='tree'||x.type==='tool')return x.desc;if(x.type==='seed'&&x.id===15)return 'Upgrade an owned fruit variety by 10 levels.';if(x.type==='seed')return 'Permanent +'+x.growth+' to '+F[x.id].name+' effect';if(x.type==='veggie')return x.kind==='add'?'+'+x.value+' card damage':x.kind==='mult'?'+'+m(x.value-1)+' card multiplier':'+'+m(x.value-1)+' attack multiplier when card scores';let v=fv(x.id);return ['money','earn'].includes(x.kind)?'Gain '+v+' gold when applied to a held card':x.kind==='add'?'+'+v+' attack damage':x.kind==='card'?'+'+v+' per scoring card':x.kind==='bonus'?'×'+v+' hand bonus':'×'+v+' attack damage'}
+function calc(){if(!g.sel.length)return null;let [h,c]=classify(g.sel.map(i=>g.deck[i])),raw=0,extra=0,bonus=B[h]*(boss()===13?.5:1),k=1,vegMult=1,face=c.find(x=>!debuff(x)&&faceCard(x));let season=[0,1,2,3].find(s=>!g.seasons.includes(s)&&c.some(x=>hasSuit(x,s)&&!debuff(x)));let blocked=(boss()===8&&g.bh.includes(h))||(boss()===12&&g.sel.length!==5)||(boss()===18&&season===undefined);c=c.filter(x=>!debuff(x));for(let x of c){let d=((boss()===15?1:x.r)+(boss()===7?0:x.add))*(boss()===7?1:x.m);raw+=d;vegMult+=boss()===7?0:x.g-1;for(let j of trees()){let a=0;if(j>=1&&j<=4&&hasSuit(x,[3,1,0,2][j-1]))a=6;if(j===5&&faceCard(x))a=5;if(j===6&&x.r<=10&&x.r%2===0)a=6;if(j===7&&((x.r<=10&&x.r%2===1)||x.r===14))a=6;if(j===8&&x.r===14)a=20;if(j===9&&[14,2,3,5,8].includes(x.r))a=12;if(j===10&&faceCard(x))a=12;if(j===11&&faceCard(x))a=15;if(j===12&&[4,10].includes(x.r))a=25;if(j===19&&hasSuit(x,1))a=18;if(j===21&&x===face)a=d;if(j===26&&[12,13].includes(x.r))k*=1.5;extra+=a}}for(let j of trees()){if(j===0)extra+=10;if(j===13)extra+=g.pile.length;if(j===14)extra+=g.d*12;if(j===15&&!g.d)extra+=35;if(j===16&&g.sel.length<=3)extra+=40;if(j===17)extra+=g.hist[h]*8;if(j===18&&h===1)k*=2;if(j===22&&g.a===1)k*=3;if(j===23&&boss()!==7)k*=1+g.deck.filter(x=>!x.deleted&&x.mods.length).length*.05;if(j===24&&g.bh.includes(h))k*=3;if(j===25&&[5,8,9,11,12].includes(h))k*=2.5;if(j===37)extra+=4*Math.max(0,52-live().length);if(j===38)extra+=2*Math.max(0,live().length-52);if(j===48&&[0,1,2,3].every(s=>g.sel.some(i=>hasSuit(g.deck[i],s))))k*=2;if(j===49&&g.a===1)k*=2;if(j===57)k*=3;if(j===50&&!g.fruitUsed&&!g.sel.some(i=>g.deck[i].mods.length))k*=2}for(let t of (boss()===6?[]:g.life)){if(t.id===34)extra+=t.power;if([35,27,46,51].includes(t.id))k*=t.power}for(let t of (boss()===5?[]:g.temp)){if(!c.some(x=>x.id===t.card))continue;let f=F[t.id],v=fv(f.id);if(f.kind==='add')extra+=v;if(f.kind==='card')extra+=v*c.length;if(f.kind==='mult')k*=v;if(f.kind==='bonus')bonus*=v}k*=vegMult;if(boss()===19)k*=.75;return {h,c,raw,extra,bonus,k,season,blocked,damage:blocked?0:Math.max(0,Math.round((raw+extra+bonus)*k))}}
+function remove(){g.temp=g.temp.filter(t=>!g.sel.includes(t.card));g.held=g.held.filter(i=>!g.sel.includes(i));g.sel=[];fill(boss()===10?g.held.length+3:8)}function attack(){let a=calc();if(!a||a.blocked||g.phase!=='combat')return;if(boss()===18)g.seasons.push(a.season);let overkill=Math.max(0,a.damage-g.hp);g.attacksMade++;for(let t of g.life)if(t.id===51&&boss()!==6&&!t.seen.includes(a.h)){t.seen.push(a.h);t.power+=.5}for(let t of g.temp)if(a.c.some(c=>c.id===t.card)&&F[t.id].kind==='earn')g.gold+=fv(t.id);g.hp=Math.max(0,g.hp-a.damage);g.a--;g.total+=a.damage;g.best=Math.max(g.best,a.damage);eventLog(HN[a.h]+' dealt '+a.damage+' damage');g.hist[a.h]++;g.bh.push(a.h);let n=trees().filter(j=>j===20).length;if(n)a.c.forEach(c=>{c.add+=2*n;c.mods.push('Giant Sequoia +'+2*n)});g.temp=[];g.armed=[];g.fruitUsed=false;g.log=HN[a.h]+' dealt '+fmt(a.damage)+' damage!';if(boss()===17&&!trees().includes(39))g.sel.forEach(i=>{if(g.deck[i].mods.length&&Math.random()<.2){eventLog("Caterpillar stripped "+label(g.deck[i]));compost(g.deck[i])}});if(boss()===11&&!trees().includes(39)&&live().length>8&&Math.random()<.2){let i=g.sel[Math.floor(Math.random()*g.sel.length)];g.deck[i].deleted=true;g.log+=' Destroyed '+label(g.deck[i])+'.';eventLog(g.log)}remove();g.gold+=trees().filter(j=>j===30).length*a.c.filter(c=>[12,13].includes(c.r)).length;
+if(g.hp&&g.a===0){
+ if(trees().includes(32)&&g.hp<=g.max*.75){uproot(32);g.hp=0;g.log+=' Tree of Life saved you!';}
+ else if(trees().includes(33)){uproot(33);g.a=4;g.d=boss()===9?1:3;if(boss()===18)g.seasons=[];g.pile=shuffle(g.deck.filter(c=>!c.deleted).map(c=>c.id));g.held=[];g.sel=[];fill();g.log+=' Phoenix Tree restored your attacks!';}
+}
+if(!g.hp){let reward=5+Math.floor(g.level/2)+g.a*2+(g.level%5===0?6:0)+3*trees().filter(j=>j===29).length;reward+=trees().filter(j=>j===53).length*g.d+trees().filter(j=>j===54).length*(g.attacksMade===1?5:0)+trees().filter(j=>j===55).length*Math.min(20,Math.floor(overkill/100))+trees().filter(j=>j===42).length*Math.min(10,Math.floor(g.gold*.1));g.gold+=reward;if(g.level%5===0){g.boss++;g.free=true;for(let j of trees())if(j===47)g.v.push(9)}g.phase='victory';g.log+=' Earned '+reward+' gold.';record=Math.max(record,g.level);
+for(let t of [...g.life]){if(t.id===27){t.power+=.05;continue}if(![34,35].includes(t.id))continue;t.power-=t.id===34?15:.25;if(t.power<=(t.id===34?0:1)){g.life.splice(g.life.indexOf(t),1);uproot(t.id)}}
+}else if(!g.a)g.phase='lost';render()}
+function uproot(id){let i=g.j.indexOf(id);if(i>=0)g.j.splice(i,1);g.uprooted.push(J[id].name);g.log+=' '+J[id].name+' uprooted.'}
+function cashFruit(i){if(g.f[i]!==12||g.phase==='lost')return;g.gold+=fv(12);g.f.splice(i,1);g.armed=g.armed.filter(x=>x!==i).map(x=>x>i?x-1:x);render()}
+function weighted(a){a=a.filter(x=>x.r<5);let w=a.map(x=>W[x.r]/a.filter(y=>y.r===x.r).length),n=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<a.length;i++){n-=w[i];if(n<=0)return a[i]}return a.at(-1)}const categories=[J,F,V,S,T], packetNames=['Grove','Fruit','Vegetable','Seed','Propagation'];
+const packetKind=p=>p.kind||(p.xl?'xl':'standard');
+const packetTitle=p=>packetKind(p)==='treasure'?'Treasure Packet':(packetKind(p)==='mega'?'Mega ':packetKind(p)==='xl'?'XL ':'')+packetNames[p.cat]+' Packet';
+const packetSize=p=>({standard:3,xl:5,mega:6,treasure:2}[packetKind(p)]||3);
+const packetPicks=p=>packetKind(p)==='mega'?2:1;
+const packetPrice=p=>packetKind(p)==='treasure'?25:price({price:packetKind(p)==='mega'?18:packetKind(p)==='xl'?12:6});
+function packetCategory(){let roll=Math.random();return roll<.15?4:Math.min(3,Math.floor((roll-.15)/.2125))}
+function newPacket(){let roll=Math.random();if(roll<.03)return {kind:'treasure',sold:false};return {kind:roll<.10?'mega':roll<.30?'xl':'standard',cat:packetCategory(),sold:false}}
+function stock(fresh=false){g.shop=[J,J,...Array.from({length:2},()=>categories[Math.floor(Math.random()*5)])].map(a=>({...weighted(a),sold:false}));let mythics=categories.map(a=>a.find(x=>x.r===5)).filter(()=>Math.random()<.005);for(let x of mythics){let i=g.shop.findIndex((y,i)=>y.r!==5&&(x.type==='tree'?i<2:i>=2));if(i<0)i=g.shop.findIndex(y=>y.r!==5);if(i>=0)g.shop[i]={...x,sold:false}}if(fresh||!g.packets)g.packets=Array.from({length:2},newPacket);}
+function packetOptions(p){
+ if(packetKind(p)==='treasure'){
+  const all=categories.flat(),out=[];
+  for(let i=0;i<2;i++){
+   let roll=Math.random(),r=roll<.60?3:roll<.90?4:5;
+   let pool=all.filter(x=>x.r===r&&!out.some(y=>y.type===x.type&&y.id===x.id));
+   out.push({...pool[Math.floor(Math.random()*pool.length)]});
+  }
+  return out;
+ }
+ let pool=categories[p.cat].filter(x=>x.r<5),out=[];
+ for(let i=0;i<packetSize(p)&&pool.length;i++){let w=pool.map(x=>[55,28,12,4,1][x.r]/pool.filter(y=>y.r===x.r).length),n=Math.random()*w.reduce((a,b)=>a+b,0),k=0;while(k<w.length-1&&(n-=w[k])>0)k++;out.push(pool.splice(k,1)[0]);}
+ return out;
+}
+function openPacket(i){let p=g.packets?.[i];if(g.phase!=="shop"||g.openPacket||!p||p.sold||g.gold<packetPrice(p))return;g.gold-=packetPrice(p);p.sold=true;g.openPacket={title:packetTitle(p),kind:packetKind(p),remaining:packetPicks(p),options:packetOptions(p)};eventLog("Opened "+packetTitle(p));render()}
+function choosePacket(i){let p=g.openPacket,x=p?.options[i];if(g.phase!=='shop'||!x||full(x))return;grant(x);p.options.splice(i,1);p.remaining=(p.remaining??1)-1;if(p.remaining<=0||!p.options.length)g.openPacket=null;eventLog("Packet choice: "+x.name);render()}
+function packetUI(){return `<section><b>Packets</b><div class="grid">${(g.packets||[]).map((p,i)=>`<div class="item ${packetKind(p)==='treasure'?'treasure-packet':packetKind(p)==='mega'?'mega-packet':''}"><b>${packetKind(p)==='treasure'?'💎 ':packetKind(p)==='mega'?'📦 ':''}${packetTitle(p)}</b><small>Choose ${packetPicks(p)} of ${packetSize(p)}</small>${packetKind(p)==='treasure'?'<span>60% Epic · 30% Legendary · 10% Mythic per item. All categories. No voucher discount.</span>':''}${btn(p.sold?'Opened':packetPrice(p)+' gold','packet:'+i,p.sold||g.gold<packetPrice(p))}</div>`).join('')}</div></section>`}
+function grant(x){if(x.type==='tree'){g.j.push(x.id);if([27,34,35,46,51].includes(x.id))g.life.push({id:x.id,power:x.id===34?60:x.id===35?2:x.id===27?1.5:1,seen:[]})}if(x.type==='fruit')g.f.push(x.id);if(x.type==='seed'){if(x.id===15)g.primordial=(g.primordial||0)+1;else g.seeds[x.id]++;}if(x.type==='veggie')g.v.push(x.id);if(x.type==='tool')g.tools.push(x.id)}const price=x=>g.voucher?Math.max(1,Math.ceil(x.price*.25)):x.price;const full=x=>x.type==='tree'&&g.j.length>=6;function buy(i,free=false){let x=g.shop[i];if(!x||x.sold||full(x)||(free?(!g.free||x.r===5):g.gold<price(x)))return;if(free)g.free=false;else g.gold-=price(x);x.sold=true;grant(x);eventLog('Purchased '+x.name);render()}
+const btn=(t,a,d=false,c='')=>`<button data-act="${a}" class="${c}" ${d?'disabled':''}>${t}</button>`;function item(x,b=''){return `<div class="item"><b class="r${x.r}">${x.emoji||'🌳'} ${x.name}</b><small>${R[x.r]} · ${x.type}</small><span>${desc(x)}</span>${b}</div>`}function shearing(){return pending?.kind==='tool'&&g.tools[pending.i]===0}
+function shearLimit(){return Math.min(2,Math.max(0,live().length-8))}
+function toggleShear(id){if(!shearing()||!g.held.includes(id)||g.deck[id]?.deleted)return;let ids=pending.targets??=[];if(ids.includes(id))pending.targets=ids.filter(x=>x!==id);else if(ids.length<shearLimit())ids.push(id)}
+function confirmShears(){if(g.phase!=='combat'||!shearing())return;let ids=[...new Set(pending.targets||[])],k=pending.i;if(!ids.length||ids.length>shearLimit()||!ids.every(x=>g.held.includes(x)&&!g.deck[x].deleted))return;let names=ids.map(x=>label(g.deck[x])+' #'+(x+1));for(let x of ids){g.deck[x].deleted=true;g.held=g.held.filter(y=>y!==x);g.sel=g.sel.filter(y=>y!==x);g.temp=g.temp.filter(t=>t.card!==x);g.pile=g.pile.filter(y=>y!==x)}g.tools.splice(k,1);eventLog('Shears removed '+names.join(', '));g.log='Shears removed '+names.join(', ')+'.';fill();finishTarget()}
+function shearPanel(){let ids=pending.targets||[];return `<section class="gold"><b>✂️ Shears ×${pending.left} · ${ids.length}/${shearLimit()} selected</b><p>Tap the exact cards to mark them. This permanently removes the selected cards, including their enchantments.</p><div class="shear-list">${ids.map(id=>{let c=g.deck[id];return `<div><b>${label(c)} · #${id+1}</b> · ${fmt((c.r+c.add)*c.m)} card damage · ×${m(c.g)} ATK · ${c.mods.length} enhancements</div>`}).join('')}</div><div class="row">${btn('Confirm removal','confirmShears',!ids.length,'danger')}${btn('Cancel','cancel')}</div></section>`}
+// All artwork lives inside the game. Cache by visible rank, suit and wild state.
+const artCache=new Map()
+const ink8=['#17191e','#be1c24','#151b19','#c12220']
+const pip8=[
+'M0 -18C-6 -10 -16 -6 -16 2C-16 12 -6 13 -2 7L-5 17H5L2 7C6 13 16 12 16 2C16 -6 6 -10 0 -18Z',
+'M0 17C-5 11 -17 3 -17 -6C-17 -17 -6 -20 0 -11C6 -20 17 -17 17 -6C17 3 5 11 0 17Z',
+'M0 -18A9 9 0 0 0 -6 -2A9 9 0 1 0 -2 8L-5 17H5L2 8A9 9 0 1 0 6 -2A9 9 0 0 0 0 -18Z',
+'M0 -19Q7 -8 16 0Q7 8 0 19Q-7 8 -16 0Q-7 -8 0 -19Z',
+'M0 -19L5 -6 19 -6 8 3 12 17 0 9 -12 17 -8 3 -19 -6 -5 -6Z']
+function flower8(s,n){
+ const h=n===1?118:123,rad=n===1?0:n===2?32:n===3?37:n===4?36:40
+ const width=n===1?2.55:n===2?1.68:n===3?1.43:n===4?1.53:Math.min(1.26,6.65/n)
+ const height=n===1?2.78:n<4?1.65:n===4?1.83:1.57
+ let petals=''
+ for(let j=0;j<n;j++){
+   const k=s===4?[1,0,3,2][j%4]:s
+   const shape=n===1&&s===4?4:k
+   petals+=`<g class="petal" transform="rotate(${360*j/n+(n===2?-60:0)}) translate(0 ${-rad}) scale(${k===2&&n>1?width*.82:width} ${k===2&&n>1?height*.88:height})">
+   <path stroke="#9b7129" stroke-width="1.4" d="M0 12V${rad/(k===2?height*.88:height)}" /> <path fill="url(#p${k})" d="${pip8[shape]}"/>
+   <g clip-path="url(#clip${shape})">
+    <path fill="#fff" opacity=".18" d="M-15 -4Q-10 -17 0 -14Q-9 -9 -15 1Z"/>
+    <path fill="none" stroke="${k%2?'#ffc382':'#b8c6c2'}" stroke-width=".65" opacity=".67" d="M0 17Q-1 4 0 -8M0 14Q-3 4 -11 1M0 14Q2 5 10 0"/>
+   </g></g>`
+ }
+ return `<path d="M95 271Q66 248 85 206Q96 182 90 ${h}" fill="none" stroke="#304d24" stroke-width="4"/>
+ <path d="M81 235Q79 202 35 206Q42 234 81 235" fill="#8c9043"/>
+ <path d="M83 222C97 176 129 194 158 175Q151 221 83 222" fill="#204b30"/>
+ <path d="M81 235Q65 216 40 208M83 222Q101 205 144 188M109 206L116 195M115 203L133 204M62 218L62 227" fill="none" stroke="#e3c57b" stroke-width="1.5"/>
+ ${n===1?'<path fill="#c28b24" d="M90 172Q68 149 61 153Q83 144 90 162Q99 145 119 153Q103 155 90 172"/>':''}
+ <g transform="translate(90 ${n===2?131:h})">${petals}${n!==1?'<circle r="7.8" fill="url(#sun)" stroke="#906316"/><path stroke="#865218" stroke-width="2.4" stroke-linecap="round" d="M-3 -2h.1M3 -1h.1M0 3h.1"/>':''}</g>`
+}
+function court8(r,s){
+ const king=r===13,queen=r===12,robe=['#23394d','#942437','#10482e','#a2331e','#54337b'][s]
+ const gold='#e6b44a',paper='#fff3d9'
+ const hat=king?`<path fill="${gold}" d="M52 62L46 32L61 44L72 28L83 43L95 28L105 44L119 32L114 62Z"/>
+ <path d="M50 49H116"/><path stroke-dasharray="1 12" stroke-width="5" d="M57 55H114"/>`:
+ queen?`<path fill="${gold}" d="M52 66L47 44Q63 57 63 36L76 47L85 25L95 47L107 36Q107 54 118 44L113 66Z"/><path d="M52 56H114"/><path fill="${robe}" d="M85 44L91 53L85 62L79 53Z"/>`:
+ `<path fill="${robe}" d="M51 68Q32 61 48 43Q85 21 116 51L110 65Z"/><path fill="${gold}" d="M51 60L115 52L112 64L53 72Z"/><path fill="${paper}" d="M68 54Q39 45 47 10Q69 22 68 54Z"/><path d="M68 54L51 25"/>`
+ return `<g stroke="#181813" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="${paper}">
+ ${queen?`<path fill="${gold}" d="M53 62Q29 93 38 110Q42 130 19 150Q53 157 76 124V65Z"/><path fill="none" d="M55 81Q45 99 51 111T40 133"/>`:''}
+ <path d="M57 58Q73 96 45 123L102 147L88 105L101 113L112 110L112 101L116 98L112 92L121 89L111 73L111 57Z"/>
+ <path d="M90 104L77 94L90 111Z" fill="#171713"/>
+ <path d="M107 74L97 77L102 79Z M112 98H105M94 73Q101 68 109 70" fill="none"/>
+ <path d="M56 60Q86 88 100 62M57 66L69 72L58 84M61 93L73 81Q69 74 76 74Q81 74 81 82" fill="none"/>
+ ${queen?'<circle cx="74" cy="89" r="4" fill="#dbab43"/>':''}
+ ${hat}
+ <path fill="${robe}" d="M13 277V175Q14 138 48 119L99 141Q111 158 104 182L104 277Z"/>
+ <path fill="${gold}" d="M19 150Q48 138 99 187L103 181Q53 129 32 132ZM13 182Q42 159 83 195L75 201Q44 176 13 199Z"/>
+ <path fill="${gold}" d="M45 121L56 116L104 166V180Z"/>
+ <path fill="${robe}" d="M13 277V211Q18 178 68 199L71 218Q61 223 61 277"/>
+ <path fill="${gold}" d="M27 277V216Q29 189 67 201L68 207Q40 199 40 224V277"/>
+ <path d="M134 222L136 131" stroke="#375326" stroke-width="4"/>
+ <path fill="#315d35" stroke-width="1" d="M134 166Q116 163 112 150Q132 149 134 166M134 158Q135 142 158 144Q154 156 134 158"/>
+ <path transform="translate(136 128) scale(1.19)" stroke="none" fill="${s===4?robe:ink8[s]}" d="${pip8[s]}"/>
+ <circle cx="136" cy="129" r="4" fill="${gold}" stroke-width="1"/>
+ <path d="M59 197Q82 201 106 181Q121 169 145 172Q151 178 140 180L125 182L138 182Q142 186 136 189L125 190L136 190Q139 195 132 197L121 198Q100 200 66 218Z"/>
+ </g>`
+}
+function botanical8(c){
+ const s=c.wild?4:c.s,r=c.r,key=r+'-'+s
+ if(artCache.has(key))return artCache.get(key)
+ const face=r>=11&&r<=13, tone=s===4?'#72338d':ink8[s]
+ const corner=`<g fill="${tone}"><text x="23" y="37" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="${r===10?33:40}">${ranks[r-2]}</text><path transform="translate(23 55) scale(.77)" d="${pip8[s]}"/></g>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 290" width="180" height="290">
+ <defs><radialGradient id="paper"><stop stop-color="#fff9ea"/><stop offset="1" stop-color="#f8ebd1"/></radialGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdf68"/><stop offset="1" stop-color="#bc7816"/></linearGradient>
+ ${pip8.map((d,k)=>`<clipPath id="clip${k}"><path d="${d}"/></clipPath><linearGradient id="p${k}" x2="1" y2="1"><stop stop-color="${k%2?'#ee4935':'#42464b'}"/><stop offset=".64" stop-color="${ink8[k]||'#77338a'}"/><stop offset="1" stop-color="${k%2?'#83101c':'#08080b'}"/></linearGradient>`).join('')}</defs>
+ <rect width="180" height="290" fill="${s===4?'#f4eaff':'url(#paper)'}"/>
+ ${face?court8(r,s):flower8(s,r===14?1:r)}
+ ${corner}<g transform="rotate(180 90 145)">${corner}</g></svg>`
+ const uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ artCache.set(key,uri)
+ return uri
+}
+function card(c,mode){
+ const temp=g.temp.filter(t=>t.card===c.id),color=c.g>1?'global':c.m>1?'power':c.mods.length?'ench':''
+ const selected=mode==='select'&&g.sel.includes(c.id),cut=mode==='use'&&shearing(),marked=cut&&pending.targets?.includes(c.id)
+ const damage=fmt((c.r+c.add)*c.m),suit=c.wild?'Wild':['Spades','Hearts','Clubs','Diamonds'][c.s]
+ const counts=new Map()
+ for(const t of temp)counts.set(t.id,(counts.get(t.id)||0)+1)
+ const boosts=[...counts].map(([id,n])=>F[id].emoji+(n>1?'×'+n:'')).join(' ')
+ return `<button data-act="${mode}:${c.id}" class="botCard ${selected?'picked':''} ${marked?'marked':''} ${debuff(c)&&g.phase==='combat'?'debuff':''}" ${mode==='select'||cut?'aria-pressed="'+!!(selected||marked)+'"':''}>
+ <span class="botFace ${color}"><img alt="${ranks[c.r-2]} ${suit}" src="${botanical8(c)}">${c.mods.length?'<span class="tag">✦'+c.mods.length+'</span>':''}</span>
+ <span class="botDamage">${cut?'#'+(c.id+1)+' · ':''}⚔ ${damage}${c.g>1?'<span>×'+m(c.g)+' ATK</span>':''}</span>
+ ${boosts?'<span class="boosts">'+boosts+'</span>':''}
+ </button>`
+}
+
+const E=[['Mossling','🌿'],['Ember Fox','🦊'],['Stone Golem','🗿'],['Venom Serpent','🐍'],['Storm Drake','🐲'],['Frost Wraith','❄️'],['Iron Sentinel','⚙️'],['Void Moth','🦋'],['Solar Titan','☀️']],BO=[['Harvest King','👑'],['Obsidian Dragon','🐉'],['Hollow Emperor','💀'],['Celestial Hydra','🌌']];
+function combat(){let a=calc(),e=g.level%5===0?bosses[g.bossId]:E[(g.level-1)%9];return `${g.intro?`<section class="center"><h1>${e[1]} ${e[0]}</h1><h2>${e[2]}</h2>${btn("Begin battle","intro",false,"primary")}</section>`:""}<div class="arena"><aside><section class="center"><small>${g.level%5===0?'BOSS':'ENEMY'}</small><div style="font-size:55px">${e[1]}</div><b class="big">${e[0]}</b>${boss()>=0?`<small>${e[2]}</small>${boss()===18?`<small>Used: ${g.seasons.map(s=>suits[s]).join(" ")||"None"}</small>`:""}`:""}<div class="row"><b>HP</b><b>${fmt(g.hp)} / ${fmt(g.max)}</b></div><div class="bar"><i style="width:${100*g.hp/g.max}%"></i></div></section><section class="row"><b>⚔ ${g.a} attacks</b><b>↻ ${g.d} discards</b><b>${g.pile.length} in pile</b></section></aside><div class="tabletop"><div class="treebar">${g.j.map((id,i)=>btn("🌳 "+J[id].name+(treePower(i)?`<small>${treePower(i)}</small>`:""),"tree:"+i,false,"r"+J[id].r)).join("")||"<small>No trees yet</small>"}</div><div class="row"><b>Your hand</b><small>${g.sel.length}/5 selected</small></div>${shearing()?shearPanel():pending?stackPrompt():''}<div class="cards">${g.held.map(i=>card(g.deck[i],pending?'use':'select')).join('')}</div><div class="row">${btn('Sort rank','rank')}${btn('Sort suit','suit')}${btn('Clear','clear')}</div><section><div class="row"><b>${a?HN[a.h]:'Select cards'}</b><b class="big gold">${a?fmt(a.damage):0} DMG</b></div><small>${a?a.c.map(label).join(' ')+' scoring · ('+fmt(a.raw)+' + '+fmt(a.bonus)+' + '+fmt(a.extra)+') × '+m(a.k):'Attack preview'}</small></section><div class="grid">${btn('Attack','attack',!a||a.blocked||!!pending,'primary')}${btn('Discard','discard',!a||!g.d||!!pending,'danger')}</div><section>${g.log}</section><b>Quick use</b><div class="quickStacks">${stacks('fruit','Fruits',true)}${stacks('veggie','Vegetables',true)}${stacks('tool','Tools',true)}</div></div></div>`}
+const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function enchantmentList(c){let groups=new Map();for(let name of c.mods||[]){let growth=/^Giant Sequoia \+(\d+)$/.exec(name),key=growth?'Giant Sequoia':name,group=groups.get(key)||{count:0,sequoia:0};group.count++;if(growth)group.sequoia+=+growth[1];groups.set(key,group);}return groups.size?`<b>Enhancements · ${c.mods.length}</b><div class="mod-list">${[...groups].map(([name,group])=>{let v=V.find(x=>x.name===name),total=group.sequoia?'+'+fmt(group.sequoia)+' card damage':v?(v.kind==='add'?'+'+fmt(v.value*group.count)+' card damage':v.kind==='mult'?'+'+m((v.value-1)*group.count)+' card multiplier':'+'+m((v.value-1)*group.count)+' attack multiplier'):'';return `<div><span>${escapeText(name)} ×${group.count}</span><small>${total}</small></div>`}).join('')}</div>`:'<p>No enhancements</p>'}
+function treeLife(i){let id=g.j[i];return g.life.filter(t=>t.id===id)[g.j.slice(0,i).filter(j=>j===id).length]}
+function sequoiaGrowth(){return live().reduce((sum,c)=>sum+(c.mods||[]).reduce((n,x)=>n+(Number(/^Giant Sequoia \+(\d+)$/.exec(x)?.[1])||0),0),0)}
+function treePower(i){let id=g.j[i],t=treeLife(i),a=g.sel?.length?calc():null,disabled=g.phase==='combat'&&boss()===6;let value='';
+ if(id===13)value='+'+g.pile.length+' damage';
+ else if(id===14)value='+'+g.d*12+' damage';
+ else if(id===15)value=g.d===0?'+35 damage':'Inactive · discards remain';
+ else if(id===17)value=a?'+'+g.hist[a.h]*8+' damage · '+HN[a.h]:'Best hand bonus: +'+Math.max(...g.hist)*8;
+ else if(id===20)value='+'+fmt(sequoiaGrowth())+' surviving deck bonus (all copies)';
+ else if(id===22)value=g.a===1?'×3 · final attack':'×3 on final attack';
+ else if(id===23)value='×'+m(1+live().filter(c=>c.mods.length).length*.05)+' · '+live().filter(c=>c.mods.length).length+' enhanced cards'+(g.phase==='combat'&&boss()===7?' (disabled by Blight)':'');
+ else if(id===24)value=a?(g.bh.includes(a.h)?'×3 · repeated hand':'×1 · new hand'):'×3 when repeating a hand';
+ else if(id===37)value='+'+4*Math.max(0,52-live().length)+' damage · '+live().length+' cards';
+ else if(id===38)value='+'+2*Math.max(0,live().length-52)+' damage · '+live().length+' cards';
+ else if(id===42)value='+'+Math.min(10,Math.floor(g.gold*.1))+' gold at current balance';
+ else if(id===49)value=g.a===1?'×2 · final attack':'×2 on final attack';
+ else if(id===50)value=!g.fruitUsed&&!g.sel.some(i=>g.deck[i].mods.length)?'×2 eligible':'Inactive this selection';
+ else if(id===53)value='+'+g.d+' gold if victorious now';
+ else if(id===54)value=g.attacksMade===0?'+5 gold if one-hit victory':'One-hit bonus unavailable';
+ else if(id===55)value=a?'+'+Math.min(20,Math.floor(Math.max(0,a.damage-g.hp)/100))+' gold if victorious now':'Up to +20 gold overkill';
+ else if(t)value=(id===34?'+'+m(t.power):'×'+m(t.power))+(id===51?' · '+t.seen.length+'/'+HN.length+' hands':'');
+ return value?(disabled?'Disabled · ':'')+value:'';
+}
+function treeChecklist(i){let t=treeLife(i);if(g.j[i]!==51||!t)return '';return `<b>Hand progress · ${t.seen.length}/${HN.length}</b><div class="checklist">${HN.map((n,k)=>`<small class="${t.seen.includes(k)?'done':'missing'}">${t.seen.includes(k)?'✓':'○'} ${n}</small>`).join('')}</div><small>Maximum ×${m(1+.5*HN.length)} per Yggdrasil.</small>`}
+// Group for display only. Keep the original inventory arrays and save format.
+function supply(kind){
+  return kind==='fruit'?[g.f,F]:kind==='veggie'?[g.v,V]:[g.tools,T]
+}
+function blocked(kind,id){
+  return g.phase!=='combat'||(kind==='fruit'&&boss()===5)||
+    (kind==='tool'&&(id===6||(id===0&&live().length<=8)||(id===3&&g.held.every(i=>g.deck[i].wild))))
+}
+function stacks(kind,title,quick=false){
+  const [bag,defs]=supply(kind),counts=new Map()
+  for(const id of bag) counts.set(id,(counts.get(id)||0)+1)
+  const rows=Array.from(counts,([id,n])=>{
+    const x=defs[id],off=!!pending||blocked(kind,id),key=kind+':'+id
+    const actions=kind==='tool'&&id===6?'<small>Used automatically · One per shop</small>':
+      '<div class="stackButtons">'+btn('Use One','one:'+key,off)+btn('Use All','all:'+key,off||n===1)+'</div>'
+    if(quick)return `<div class="quickStack"><b class="r${x.r}">×${n} ${x.emoji} ${x.name}</b>${actions}</div>`
+    return `<div class="item stack"><div><b class="r${x.r}"><span class="qty">×${n}</span> ${x.emoji} ${x.name}</b><small>${R[x.r]} · ${x.type}</small><span>${desc(x)}</span></div>${actions}</div>`
+  })
+  if(quick)return rows.join("")
+  return `<section><b>${title} · ${bag.length}</b><div class="stacks">${rows.join('')}</div></section>`
+}
+function startStack(kind,id,all){
+  const [bag,defs]=supply(kind),i=bag.indexOf(id)
+  if(pending||i<0||!defs[id]||blocked(kind,id))return
+  pending={kind,id,i,left:all?bag.filter(v=>v===id).length:1}
+  tab='battle'
+  render()
+  document.querySelector?.('.shear-list, .stackPrompt')?.closest('section')?.scrollIntoView({block:'center'})
+}
+function stackPrompt(){
+  const p=pending,x=supply(p.kind)[1][p.id]
+  const step=p.kind==='tool'&&[1,3].includes(p.id)
+  const prompt=p.kind==='tool'&&p.id===8?(p.source===undefined?'Choose a source card':'Choose a different destination card'):
+    step?'Choose a card for each use':p.left>1?'Choose one card for the whole stack':'Choose a held card'
+  return `<section class="gold stackPrompt"><b>×${p.left} ${x.name}</b> · ${prompt}. ${btn('Cancel','cancel')}</section>`
+}
+function finishTarget(){
+  const p=pending
+  p.left--
+  p.i=g.tools.indexOf(p.id)
+  p.targets=[]
+  if(!p.left||p.i<0||blocked('tool',p.id))pending=null
+  render()
+}
+function applyStack(i,rank,suit){
+  const p=pending
+  if(!p||!g.held.includes(i)||blocked(p.kind,p.id))return
+  const [bag,defs]=supply(p.kind),id=p.id,x=defs[id],c=g.deck[i]
+  if(p.kind==='tool'){
+    if(id===0){toggleShear(i);render();return}
+    if(id===3&&c.wild)return
+    if(id===8){
+      if(p.source===undefined){p.source=i;render();return}
+      if(p.source===i||!g.held.includes(p.source))return
+    }
+    if(id===5&&rank===undefined){
+      const d=document.getElementById('detail')
+      d.innerHTML=`<h2>Genetic Blueprint ×${p.left}</h2><label>Rank <select id="br">${ranks.map((r,i)=>`<option value="${i+2}">${r}</option>`).join('')}</select></label><label> Suit <select id="bs">${suits.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>${btn('Create '+p.left+(p.left===1?' copy':' copies'),'blueprint:'+i)}<form method="dialog"><button>Cancel</button></form>`
+      d.showModal();return
+    }
+  }
+  // Limit attempts to the initial count even when a tree preserves fruit.
+  for(let n=0;n<p.left;n++){
+    const k=bag.indexOf(id)
+    if(k<0)break
+    if(p.kind==='veggie'){
+      if(x.kind==='add')c.add+=x.value
+      if(x.kind==='mult')c.m+=x.value-1
+      if(x.kind==='global')c.g+=x.value-1
+      c.mods.push(x.name)
+      eventLog('Applied '+x.name+' to '+label(c))
+      bag.splice(k,1)
+    }else if(p.kind==='fruit'){
+      if(id===12)g.gold+=fv(id)
+      else g.temp.push({id,card:i})
+      g.fruitUsed=true
+      g.gold+=2*trees().filter(j=>j===52).length
+      if(!trees().filter(j=>j===43).some(()=>Math.random()<.25))bag.splice(k,1)
+    }else if(id===8){
+      const src=g.deck[p.source]
+      c.add+=src.add;c.m+=src.m-1;c.g+=src.g-1
+      c.mods.push(...src.mods)
+      bag.splice(k,1)
+      for(const t of g.life)if(t.id===46)t.power+=.1
+      eventLog('Gene Therapy: '+label(src)+' → '+label(c))
+    }else{
+      toolUse(i,k,rank,suit)
+      if(id===1||id===3)return finishTarget()
+    }
+  }
+  pending=null
+  render()
+}
+
+function inventory(){return `<section><b>Primordial Seeds · ${g.primordial||0}</b>${g.primordial?([...new Set(g.f)].filter(id=>F[id].growth>0).map(id=>btn('Upgrade '+F[id].name+' +10 levels','primordial:'+id)).join('')||'<p>No eligible fruit owned.</p>'):''}</section><section><b>Trees · ${g.j.length}/6</b><div class="grid">${g.j.map((i,k)=>item(J[i],btn('Inspect / Prune','tree:'+k)+(treePower(k)?'<small>'+treePower(k)+'</small>':''))).join('')}</div></section>${stacks('fruit','Fruits')}${stacks('veggie','Vegetables')}${stacks('tool','Tools')}<section><b>Pruned trees</b><p>${g.pruned.join(' · ')||'None'}</p></section><section><b>Uprooted trees</b><p>${g.uprooted.join(' · ')||'None'}</p></section><section><b>Seed upgrades</b>${F.map(f=>`<div class="row"><span class="r${f.r}">${f.emoji} ${f.name}</span><small>Lv ${g.seeds[f.id]+1} · ${desc(f)}</small></div>`).join('')}</section>`}
+function render(){migrate();save();let body;if(tab==='inventory')body=inventory();else if(tab==='deck')body=`<section><b>Your deck · ${g.deck.filter(c=>!c.deleted).length} cards</b><p><small>Tap a card to inspect or compost its enhancements.</small></p><div class="deck">${g.deck.filter(c=>!c.deleted).map(c=>card(c,'inspect')).join('')}</div></section>`;else if(tab==='history')body=`<section><h2>Run history</h2>${g.events.slice().reverse().map(e=>`<p>Level ${e.level}: ${e.message}</p>`).join('')}</section>`;else if(tab==='codex')body=`<section><b>Hand bonuses</b><p><small>HP curve: ${g.hpCurve==='accelerating'?'Accelerating (20% to 40% by level band)':'Legacy (20% normal-level growth)'} · Bosses +25% above previous normal level.</small></p>${HN.map((n,i)=>`<div class="row"><span>${n}</span><b>+${B[i]}</b></div>`).join('')}</section>`+[['Trees',J],['Fruits',F],['Seeds',S],['Vegetables',V],['Tools',T],['Bosses',bosses.map((b,id)=>({id,name:b[0],emoji:b[1],desc:b[2],type:'tool',r:2}))]].map(([n,a])=>`<details><summary>${n} · ${a.length}</summary><div class="grid">${a.map(x=>item(x)).join('')}</div></details>`).join('');else if(g.phase==='combat')body=combat();else if(g.phase==='shop'&&g.openPacket)body=`<section><h2>${g.openPacket.title||"Packet"}</h2><p class="gold">Choose ${g.openPacket.remaining??1} item${(g.openPacket.remaining??1)===1?"":"s"} remaining</p><div class="grid">${g.openPacket.options.map((x,i)=>item(x,btn(full(x)?'Prune a tree first':'Choose','pick:'+i,full(x)))).join('')}</div><p>Prune a tree to free a slot, or skip without refund.</p>${g.j.map((id,i)=>btn('Prune / inspect '+J[id].name,'tree:'+i)).join('')}${btn((g.openPacket.remaining??1)>1?'Skip packet':'Skip remaining choice','skipPacket')}</section>`;else if(g.phase==='shop')body=`<section><h2>The Harvest Shop</h2>${g.voucher?'<p class="gold">Market Voucher: 75% off (except Treasure Packets)!</p>':''}${(g.level+1)%5===0?`<p class="gold">Next boss: ${bosses[g.nextBoss].join(" · ")}</p>`:""}${g.free?'<p class="gold">Boss reward: choose one item for free!</p>':''}<div class="grid">${g.shop.map((x,i)=>item(x,btn(x.sold?'Sold':full(x)?'Grove full':g.gold<price(x)?'Need '+price(x)+' gold':price(x)+' gold','buy:'+i,x.sold||full(x)||g.gold<price(x),'primary')+(g.free&&!x.sold&&x.r!==5?btn('Claim free','free:'+i,full(x),'primary'):''))).join('')}</div><div class="grid" style="margin-top:12px">${btn('Reroll · '+(3+g.rerolls),'reroll',g.gold<3+g.rerolls)}${btn('Next battle →','next',false,'primary')}</div>${packetUI()}</section>`;else body=`<section class="center"><div style="font-size:50px">${g.phase==='victory'?'🏆':'💀'}</div><h2>${g.phase==='victory'?'Enemy defeated!':'Run complete'}</h2><p>${g.log}</p>${g.phase==='victory'?btn('Enter shop','shop',false,'primary'):`<p>Levels cleared: ${g.level-1} · Enemy HP: ${fmt(g.hp)}</p>${btn('New run','reset',false,'primary')}`}</section>`;$.innerHTML=`<small>THE HARVEST UNDERWORLD · V8.0</small><h1>🌱 GARDEN MAFIA</h1><div class="row"><b>Level ${g.level}${g.level%5===0?' · BOSS':''}</b><b class="gold">🪙 ${g.gold} gold</b></div><div class="tabs">${[['battle',g.phase==='shop'?'Shop':'Battle'],['inventory','Orchard '+(g.j.length+g.f.length+g.v.length+g.tools.length)],['deck','Deck'],['codex','Codex'],['history','History']].map(([a,t])=>btn(t,'tab:'+a,false,tab===a?'active':'')).join('')}</div>${body}<section class="row"><small>Best hit: ${fmt(g.best)} · Total: ${fmt(g.total)} · Record: ${record}</small><small>${saveOK?'Local save enabled':'Local save unavailable'}</small></section><div class="row">${btn('Export save','export')}${btn('Import save','import',!canImport())}${btn('Restart','restart')}</div>`}
+$.onclick=e=>{let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,p]=b.dataset.act.split(':'),i=+p;if(a==='intro')g.intro=false;if(g.intro&&['attack','discard','select'].includes(a))return;if(a==='select'&&g.phase==='combat'){if(g.sel.includes(i))g.sel=g.sel.filter(x=>x!==i);else if(g.sel.length<5)g.sel.push(i)}if(a==='clear')g.sel=[];if(a==='rank')g.held.sort((a,b)=>g.deck[b].r-g.deck[a].r||g.deck[a].s-g.deck[b].s);if(a==='suit')g.held.sort((a,b)=>g.deck[a].s-g.deck[b].s||g.deck[b].r-g.deck[a].r);if(a==='attack')return attack();if(a==='discard'&&g.d&&g.sel.length){g.d--;remove();g.log='Discarded and drew replacements.'}if(a==='tab'){tab=p;target=-1;pending=null}if(a==='shop'){g.voucher=g.tools.includes(6);if(g.voucher)g.tools.splice(g.tools.indexOf(6),1);g.phase='shop';g.rerolls=0;stock(true)}if(a==='skipPacket'){g.openPacket=null;eventLog('Skipped packet');render();return}if(a==='primordial'&&g.primordial>0&&g.f.includes(i)){g.seeds[i]+=10;g.primordial--;eventLog('Primordial Seed upgraded '+F[i].name);render();return}if(a==='packet')return openPacket(i);if(a==='pick')return choosePacket(i);if(a==='buy')return buy(i);if(a==='free')return buy(i,true);if(a==='reroll'&&g.gold>=3+g.rerolls){g.gold-=3+g.rerolls++;stock()}if(a==='next'&&!g.openPacket){g.voucher=false;g.free=false;g.level++;return battle()}if(a==='one'||a==='all')return startStack(p,+b.dataset.act.split(':')[2],a==='all');
+if(a==='cancel'){pending=null;target=-1}if(a==='confirmShears')return confirmShears();
+if(a==='use'&&pending)return applyStack(i);
+if(a==='inspect'){let c=g.deck[i],d=document.getElementById('detail');d.innerHTML=`<h2>${label(c)}</h2><p>Base ${c.r} · Bonus +${c.add} · Card ×${m(c.m)} · Attack ×${m(c.g)}</p><p>Card damage: (${c.r} + ${c.add}) × ${m(c.m)} = ${fmt((c.r+c.add)*c.m)}</p>${enchantmentList(c)}${btn('Compost (free)','compost:'+i,!c.mods.length,'danger')}<form method="dialog"><button>Close</button></form>`;d.showModal()}
+if(a==='tree'){let x=J[g.j[i]],d=document.getElementById('detail');d.innerHTML=`<h2 class="r${x.r}">${x.name}</h2><p>${x.desc}</p><p>${treePower(i)}</p>${treeChecklist(i)}<p>Prune for ${Math.floor(x.price/2)} gold. This copy is permanently removed.</p>${btn('Prune · +'+Math.floor(x.price/2)+' gold','prune:'+i,false,'danger')}<form method="dialog"><button>Close</button></form>`;d.showModal()}
+if(a==='reset'||a==='restart'&&confirm('Abandon this run?'))return reset();if(a==='export'){let u=URL.createObjectURL(new Blob([JSON.stringify({g,record})],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='garden-mafia-save.json';l.click();URL.revokeObjectURL(u)}if(a==='import'&&canImport()){let f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=async()=>{const previous=g,oldRecord=record;try{let x=JSON.parse(await f.files[0].text());if(x.g.runId&&x.g.runId===g.runId)throw Error();if(x.g.deck.length<52||!Array.isArray(x.g.held)||!Array.isArray(x.g.j))throw Error();if(!canImport()||!confirm('Replace this run with your saved game?'))return;g=x.g;migrate();g.life??=[];g.tools??=[];g.temp??=[];g.pruned??=[];g.armed=[];g.uprooted??=[];g.free??=false;while(g.seeds.length<F.length)g.seeds.push(0);g.shop?.forEach(x=>{if(x.type==='joker')Object.assign(x,J[x.id])});record=Math.max(record,x.record||0);tab='battle';target=-1;render()}catch(e){g=previous;record=oldRecord;render();alert('Invalid save file')}};f.click()}render()};document.getElementById('detail').addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,p]=b.dataset.act.split(':'),i=+p;if(a==='blueprint'){let k=pending?.i,rank=+document.getElementById('br').value,suit=+document.getElementById('bs').value;document.getElementById('detail').close();return applyStack(i,rank,suit)}if(a==='compost'){let c=g.deck[i];c.add=0;c.m=1;c.g=1;c.mods=[];g.temp=g.temp.filter(t=>t.card!==i)}if(a==='prune'){let id=g.j[i];if(id===undefined)return;if([27,34,35,46,51].includes(id)){let k=g.j.slice(0,i).filter(j=>j===id).length,t=g.life.filter(t=>t.id===id)[k];if(t)g.life.splice(g.life.indexOf(t),1)}g.j.splice(i,1);g.gold+=Math.floor(J[id].price/2);g.pruned.push(J[id].name);eventLog('Pruned '+J[id].name)}document.getElementById('detail').close();render()});try{let x;try{x=JSON.parse(localStorage.getItem('garden-mafia-v7.2'))}catch(e){}if(!x?.g)x=JSON.parse(localStorage.getItem('garden-mafia-v7.2-backup'));if(!x?.g)x=JSON.parse(localStorage.getItem('garden-mafia-v7.1')||localStorage.getItem('garden-mafia-v7.1-backup'));if(x?.g?.deck?.length>=52){g=x.g;migrate();g.life??=[];g.tools??=[];g.temp??=[];g.pruned??=[];g.armed=[];g.uprooted??=[];g.free??=false;while(g.seeds.length<F.length)g.seeds.push(0);g.shop?.forEach(x=>{if(x.type==='joker')Object.assign(x,J[x.id])});record=x.record||0;render()}else reset()}catch(e){reset()}
+</script></html>

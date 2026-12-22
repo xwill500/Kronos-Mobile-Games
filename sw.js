@@ -1,0 +1,21 @@
+// Increment this version whenever a cached file changes.
+const prefix = 'kronos-launcher:' + self.registration.scope + ':';
+const current = prefix + '1';
+const files = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./garden-mafia/icon-192.png'];
+self.addEventListener('install', event => event.waitUntil(
+  caches.open(current).then(cache => cache.addAll(files.map(url => new Request(url,{cache:'reload'}))))
+));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key.startsWith(prefix) && key !== current) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  const root = self.registration.scope;
+  if (request.method !== 'GET' || !url.href.startsWith(root)) return;
+  const path = url.pathname === new URL(root).pathname ? './index.html' : files.find(file => new URL(file,root).pathname === url.pathname);
+  if (path) event.respondWith(caches.open(current).then(cache => cache.match(path)).then(hit => hit || fetch(request)));
+});
