@@ -1,6 +1,6 @@
 // Increment this version whenever a cached file changes.
 const prefix = 'mystery-manor:' + self.registration.scope + ':';
-const current = prefix + '1.1';
+const current = prefix + '1.2';
 const files = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(current).then(cache => cache.addAll(files.map(url => new Request(url,{cache:'reload'}))))
