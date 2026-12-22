@@ -31,6 +31,7 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 <nav aria-label="Games">
 <a href="./garden-mafia/"><span class="icon"><img src="./garden-mafia/icon-192.png" alt=""></span>Garden Mafia</a>
 <a href="./mystery-manor/"><span class="icon"><img src="./mystery-manor/icon-192.png" alt=""></span>Mystery Manor</a>
+<a href="./barterers-fortune/"><span class="icon"><img src="./barterers-fortune/icon.svg" alt=""></span>Barterer's Fortune</a>
 </nav>
 </main>
 <script>
@@ -39,6 +40,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(console.error)
   navigator.serviceWorker.register('./garden-mafia/sw.js').catch(console.error)
   navigator.serviceWorker.register('./mystery-manor/sw.js').catch(console.error)
+  navigator.serviceWorker.register('./barterers-fortune/sw.js').catch(console.error)
 }
 </script>
 </body>
