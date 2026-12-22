@@ -30,6 +30,7 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 <h1>Kronos Mobile Games</h1>
 <nav aria-label="Games">
 <a href="./garden-mafia/"><span class="icon"><img src="./garden-mafia/icon-192.png" alt=""></span>Garden Mafia</a>
+<a href="./mystery-manor/"><span class="icon"><img src="./mystery-manor/icon-192.png" alt=""></span>Mystery Manor</a>
 </nav>
 </main>
 <script>
@@ -37,6 +38,7 @@ if ('serviceWorker' in navigator) {
   // Each game owns its own cache and update cycle. Prepare it for offline launch.
   navigator.serviceWorker.register('./sw.js').catch(console.error)
   navigator.serviceWorker.register('./garden-mafia/sw.js').catch(console.error)
+  navigator.serviceWorker.register('./mystery-manor/sw.js').catch(console.error)
 }
 </script>
 </body>
