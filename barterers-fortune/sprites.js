@@ -178,3 +178,5 @@ r(8,57,35,6,wood);r(117,57,35,6,wood);for(let i=0;i<3;i++){let x=10+i*11;r(x,44,
 }
 
 function kingSprite(c){character(c,["The King","Sovereign","Crownsgate",0,4,"#733643","#e4c27a","bare","full",2,0]);const x=c.getContext("2d");x.imageSmoothingEnabled=false;for(const [a,b,w,h,col] of [[12,3,24,9,"#473320"],[13,5,22,6,"#cda343"],[13,1,4,6,"#ecc767"],[22,0,4,7,"#ecc767"],[31,1,4,6,"#ecc767"],[13,9,22,2,"#f5d78f"],[16,6,3,3,"#9e4253"],[23,6,3,3,"#568e82"],[30,6,3,3,"#9e4253"]]){x.fillStyle=col;x.fillRect(a,b,w,h)}}
+
+function foolSprite(c){character(c,["Barnaby","Village Fool","Oakbridge",0,1,"#6c7851","#d3b26c","cap","none",1,1]);const x=c.getContext("2d");x.imageSmoothingEnabled=false;for(const [a,b,w,h,col] of [[17,19,6,4,"#f4e6cb"],[26,19,6,4,"#f4e6cb"],[21,20,2,3,ink],[26,20,2,3,ink],[18,17,5,1,"#6c4231"],[26,16,5,1,"#6c4231"],[20,29,8,2,"#633a30"],[21,29,6,1,"#e4d9bc"],[21,31,6,1,"#aa6656"],[8,47,5,5,"#a98b61"],[35,53,4,4,"#a98b61"]]){x.fillStyle=col;x.fillRect(a,b,w,h)}}
