@@ -6,4 +6,4 @@ Open the launcher online and let all three service workers finish installing bef
 
 Each game gets its own directory, manifest, service worker, cache prefix and local storage keys. Bump the version in the affected worker when changing cached assets. Close all tabs and installed windows for that scope to allow a waiting update to activate. When changing a launcher icon, refresh the launcher cache version too.
 
-Mystery Manor v1.0 is a standalone eight-player missing-artifact deduction game with its own saves and board. Older Royal Manor case files are not compatible.
+Mystery Manor v1.1 is a standalone eight-player missing-artifact deduction game with color-based suspects, a corridor movement board, a separate detective notebook and its own saves. Older Royal Manor and Mystery Manor v1.0 case files are not compatible; existing local saves are retained under their original keys.
