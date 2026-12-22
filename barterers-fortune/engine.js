@@ -1,20 +1,20 @@
-// The Barterer's Fortune 0.5 — pure game engine. Sprites and catalogue are defined first.
+// The Barterer's Fortune 0.6 — pure game engine. Sprites and catalogue are defined first.
 const REGIONS=["Oakbridge","Ashford","Ironhaven","Port Meridian","Eldergrove","Crownsgate"];
 const exportsByTown=[[],["Wheat","Apples","Grapes","Cheese","Honey","Wool","Linen","Cotton"],["Coal","Copper","Iron","Tin","Silver","Gold Ingot","Iron Tools","Fine Sword","Armor"],["Saffron","Coffee","Olive Oil","Silk","Pearls","Incense","Fine Wine"],["Timber","Honey","Clay","Leather","Amber","Wool"],["Velvet","Golden Brocade","Porcelain","Perfume","Ruby","Diamond","Tapestry","Jeweled Crown","Royal Scepter"]];
-const importsByTown=[[],["Iron","Iron Tools","Copper","Pottery"],["Wheat","Apples","Grapes","Cheese","Leather","Wool","Silk"],["Iron","Timber","Copper","Iron Tools"],["Iron Tools","Textiles","Pottery","Dyed Cloth"],["Perfume","Fine Wine","Silk","Tapestry","Ruby","Diamond","Antiquities"]];
+const importsByTown=[[],["Iron","Iron Tools","Copper","Pottery"],["Wheat","Apples","Grapes","Cheese","Leather","Wool","Silk"],["Iron","Timber","Copper","Iron Tools"],["Iron Tools","Textiles","Pottery","Dyed Cloth"],["Fine Wine","Silk","Gold Ingot","Silver","Antiquities"]];
 const GOODS=Object.fromEntries(catalogue.map(([cat,name,value])=>[name,{cat,value}]));
 const RECIPES=[
 {output:"Pottery",inputs:{"Clay":2},fee:3,roles:["Potter"]},
-{output:"Fine Wine",inputs:{"Grapes":3},fee:5,roles:["Winemaker","Vintner"]},
+{output:"Fine Wine",inputs:{"Grapes":3},fee:5,roles:["Winemaker"]},
 {output:"Fine Sword",inputs:{"Timber":1,"Iron":2},fee:14,roles:["Blacksmith"]},
-{output:"Tapestry",inputs:{"Dyed Cloth":2,"Silk":1},fee:50,roles:["Weaver","Clothier","Silk merchant"]},
+{output:"Tapestry",inputs:{"Dyed Cloth":2,"Silk":1},fee:50,roles:["Weaver","Silk merchant"]},
 {output:"Jeweled Crown",inputs:{"Gold Ingot":1,"Ruby":1},fee:100,roles:["Jeweler"]},
 {output:"Royal Scepter",inputs:{"Gold Ingot":2,"Diamond":1},fee:175,roles:["Jeweler"]}];
 const CLASSES=[[0,"Commoner"],[100,"Tradesman"],[500,"Burgher"],[1500,"Esteemed Merchant"],[4000,"Patrician"],[10000,"Aristocrat"],[25000,"Nobility"],[50000,"Magnate"]];
 const cap={home:[50,20],caravan:[20,10]},clamp=(n,l,h)=>Math.max(l,Math.min(h,n)),rand=(a,b)=>a+Math.floor(random()*(b-a+1)),pick=a=>a[rand(0,a.length-1)],copy=o=>JSON.parse(JSON.stringify(o));
 function hash(str){let h=2166136261;for(let c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 // An isolated RNG stream for each day/location, merchant, and dialogue.
-const SPECIAL_SEEDS=new Set(("GOLDRUSH RICHGIRL SHOPAHOLIC INHERITANCE PICKPOCKET ROYALDEBT INFLATION BLACKFRIDAY PENNYPINCHER WINDOWSHOPPER BARNABY BARNABYVERSE COUNTRYFOOL EGGSBENEDICT ROYALUP MONOPOLY MERCANTILISM TRADITION TRUSTISSUES FAMILYDISCOUNT ARTISAN HOARDER MINIMALIST NOMAD GROUNDED ROADTRIP DRUNKARD OAKBRIDGE ASHFORD IRONHAVEN PORTMERIDIAN ELDERGROVE CROWNSGATE SMARTICLES HAGGLERS CHARITY").split(" "));
+const SPECIAL_SEEDS=new Set(("GOLDRUSH RICHGIRL SHOPAHOLIC INHERITANCE PICKPOCKET ROYALDEBT INFLATION BLACKFRIDAY PENNYPINCHER WINDOWSHOPPER BARNABY BARNABYVERSE COUNTRYFOOL EGGSBENEDICT ROYALUP MONOPOLY MERCANTILISM TRADITION TRUSTISSUES FAMILYDISCOUNT ARTISAN HOARDER MINIMALIST NOMAD GROUNDED ROADTRIP DRUNKARD OAKBRIDGE ASHFORD IRONHAVEN PORTMERIDIAN ELDERGROVE CROWNSGATE SMARTICLES HAGGLERS CHARITY QUALITYCONTROL TOURISTTRAP").split(" "));
 const normalizeSeed=v=>String(v??"").trim().toUpperCase().slice(0,64);
 const rule=(s,name)=>s?.seeded===true&&s.seed===name;
 const seedCode=()=>("R-"+Math.floor(Math.random()*0x100000000).toString(36)+"-"+Math.floor(Math.random()*0x100000000).toString(36)).toUpperCase();
@@ -48,13 +48,50 @@ function classOf(v){return CLASSES.filter(([n])=>v>=n).at(-1)[1]}
 function scores(s){return {liquid:s.gold,total:s.gold+worth(s.home)+worth(s.caravan)+worth(s.trophies)-debt(s),debt:debt(s),prestige:classOf(worth(s.trophies)),trophyValue:worth(s.trophies),days:s.day,mode:s.mode,trophies:qty(s.trophies),seed:s.seed||null,seeded:s.seeded===true,ending:s.ending||null}}
 function stats(id){let h=hash(merchants[id][0]);return {flex:20+h%76,persist:15+(h>>>8)%81}}
 function roleCategories(role){if(/cloth|weav|silk|fur|wool/i.test(role))return ["Textiles"];if(/smith|iron|miner|metal|tool|armor|stone/i.test(role))return ["Raw materials","Manufactured goods"];if(/jewel|luxury|gem|royal|art collector|antiqu|curio/i.test(role))return ["Luxury goods","Antiquities"];if(/potter|household/i.test(role))return ["Manufactured goods","Raw materials"];if(/spice|farm|grain|dairy|honey|herbal|provision|wine|vintner|forag/i.test(role))return ["Agriculture","Luxury goods"];if(/wood/i.test(role))return ["Raw materials"];return ["Agriculture","Raw materials","Textiles","Manufactured goods","Luxury goods","Antiquities"]}
+// Profession profiles: goods supplied at a discount, and goods sought for use or resale.
+const PROFESSION_TRADE={
+ "Weaver":[["Linen","Dyed Cloth","Tapestry"],["Wool","Cotton","Silk"]],
+ "Antiquarian":[["Ancient Coin","Fossil","Ancient Scroll","Ancient Statuette"],["Diamond","Ruby","Ornate Chalice","Ceremonial Dagger","Jeweled Crown","Royal Scepter"]],
+ "General trader":[[],[]],
+ "Household merchant":[["Pottery","Glassware","Rope","Linen"],["Cheese","Honey","Olive Oil","Iron Tools"]],
+ "Potter":[["Pottery","Porcelain"],["Clay","Coal","Timber"]],
+ "Dairy merchant":[["Cheese"],["Wheat","Pottery","Rope"]],
+ "Farmer":[["Wheat","Apples","Grapes"],["Iron Tools","Rope","Leather"]],
+ "Grain dealer":[["Wheat"],["Rope","Linen","Iron Tools"]],
+ "Wool merchant":[["Wool","Linen"],["Rope","Iron Tools","Pottery"]],
+ "Blacksmith":[["Iron Tools","Fine Sword"],["Iron","Coal","Timber"]],
+ "Miner":[["Coal","Copper","Iron","Tin","Silver","Gold Ingot"],["Iron Tools","Rope","Wheat","Cheese"]],
+ "Metals broker":[["Copper","Iron","Tin","Silver","Gold Ingot"],["Coal","Rope","Iron Tools"]],
+ "Toolmaker":[["Iron Tools","Rope"],["Iron","Timber","Leather"]],
+ "Armorer":[["Armor","Fine Sword"],["Iron","Leather","Coal"]],
+ "Maritime importer":[["Coffee","Saffron","Olive Oil","Silk","Pearls"],["Timber","Rope","Iron Tools"]],
+ "Spice trader":[["Coffee","Saffron","Incense"],["Pottery","Glassware","Silk"]],
+ "Gem dealer":[["Amber","Pearls","Ruby","Diamond"],["Gold Ingot","Silver","Ivory Carving"]],
+ "Silk merchant":[["Silk","Velvet","Golden Brocade"],["Dyed Cloth","Cotton","Tapestry"]],
+ "Ship supplier":[["Rope","Timber","Iron Tools"],["Iron","Leather","Linen","Cheese"]],
+ "Herbalist":[["Honey","Incense","Olive Oil"],["Pottery","Glassware","Saffron"]],
+ "Wood merchant":[["Timber"],["Iron Tools","Rope","Iron"]],
+ "Winemaker":[["Fine Wine"],["Grapes","Pottery","Timber"]],
+ "Forager":[["Honey","Amber","Apples","Fossil"],["Rope","Iron Tools","Leather"]],
+ "Luxury broker":[["Velvet","Golden Brocade","Perfume","Jeweled Crown","Royal Scepter"],["Silk","Fine Wine","Diamond","Ruby","Gold Ingot"]],
+ "Jeweler":[["Jeweled Crown","Royal Scepter","Ornate Chalice"],["Gold Ingot","Silver","Ruby","Diamond","Pearls"]],
+ "Perfumer":[["Perfume"],["Olive Oil","Incense","Saffron","Glassware"]],
+ "Art collector":[["Ivory Carving","Tapestry","Ancient Statuette"],["Ancient Scroll","Fossil","Ancient Coin","Diamond","Ruby","Golden Brocade","Royal Scepter","Jeweled Crown"]],
+ "Fur merchant":[["Leather","Wool"],["Iron Tools","Rope","Dyed Cloth"]]
+};
+function professionTrade(id){return PROFESSION_TRADE[merchants[id][1]]||[[],[]]}
+// A merchant has four stable, hidden preferences per run. Independent of day and market RNG.
+function preferences(s,id){return withRandom(s,"preferences|"+id,()=>{let pool=Object.keys(GOODS),out={};for(let v of [.25,.15,-.15,-.25]){let k=pool.splice(rand(0,pool.length-1),1)[0];out[k]=v}return out})}
+function questionRule(s){return rule(s,"COUNTRYFOOL")||rule(s,"QUALITYCONTROL")}
+function noBuyback(s){return rule(s,"SHOPAHOLIC")||rule(s,"COUNTRYFOOL")}
+function touristEligible(s,m=current(s)){return rule(s,"TOURISTTRAP")&&m&&!m.fool&&!m.touristUsed&&!qty(s.offer.buy)&&qty(s.offer.sell)===1}
 function selectWeighted(items,weights){let n=random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<items.length;i++){n-=weights[i];if(n<0)return items[i]}return items.at(-1)}
 function dayCount(){return selectWeighted([4,5,6,7],[40,30,20,10])}
 function activeKey(s){return s.town===0&&!rule(s,"NOMAD")?"home":"caravan"}
-function makeEncounter(s,id){let m=merchants[id],orig=REGIONS.indexOf(m[2]),cats=roleCategories(m[1]),exported=exportsByTown[orig],demand=importsByTown[s.town],stock={},ask={},bid={},loyal=s.loyalty[id]||0;let names=Object.keys(GOODS);let sw=names.map(k=>{let v=GOODS[k].value;return k==="Gold Ingot"?0:(cats.includes(GOODS[k].cat)?5:0.6)*(exported.includes(k)?5:1)*Math.max(.15,Math.min(3,70/v))});
+function makeEncounter(s,id){let m=merchants[id],orig=REGIONS.indexOf(m[2]),cats=roleCategories(m[1]),exported=exportsByTown[orig],demand=importsByTown[s.town],stock={},ask={},bid={},loyal=s.loyalty[id]||0;let names=Object.keys(GOODS),[supply,interest]=professionTrade(id),prefs=preferences(s,id);let sw=names.map(k=>{let v=GOODS[k].value;return k==="Gold Ingot"?0:(supply.includes(k)?10:cats.includes(GOODS[k].cat)?2:0.6)*(exported.includes(k)?5:1)*Math.max(.15,Math.min(3,70/v))});
  let stockCount=rand(5,8);for(let i=0;i<stockCount;i++){let k=selectWeighted(names,sw);let v=GOODS[k].value;stock[k]=(stock[k]||0)+(exported.includes(k)?(v>200?1:v>65?rand(2,4):rand(4,10)):(v>200?1:v>65?rand(1,2):rand(2,7)))}
  // Guarantee specialization-relevant regional stock without guaranteeing any particular item.
- let core=exported.filter(k=>k!=="Gold Ingot"&&cats.includes(GOODS[k].cat));if(core.length&&!core.some(k=>stock[k])){let k=selectWeighted(core,core.map(k=>Math.max(.15,Math.min(3,70/GOODS[k].value))));stock[k]=GOODS[k].value>200?1:GOODS[k].value>65?rand(2,4):rand(4,10)}
+ let core=(supply.length?supply:exported.filter(k=>cats.includes(GOODS[k].cat))).filter(k=>k!=="Gold Ingot");if(core.length&&!core.some(k=>stock[k])){let k=selectWeighted(core,core.map(k=>Math.max(.15,Math.min(3,70/GOODS[k].value))));stock[k]=GOODS[k].value>200?1:GOODS[k].value>65?rand(2,4):rand(4,10)}
  // Gold is deliberately rare even in its source region; at most one ingot.
  let goldChance=orig===2&&cats.includes("Raw materials")?.10:m[1]==="Jeweler"?.05:.005;
  if(random()<goldChance)stock["Gold Ingot"]=1;
@@ -63,8 +100,16 @@ function makeEncounter(s,id){let m=merchants[id],orig=REGIONS.indexOf(m[2]),cats
  let gold=rand(180,420)+Math.round(s.day*5)+(orig===5?rand(450,1500):0)+(cats.includes("Antiquities")?rand(350,1700):0);
  // A few specialist buyers have sufficient cash for exceptional pieces.
  if(cats.includes("Antiquities")&&/antiqu|art collector|curio|jewel|luxury|gem|royal/i.test(m[1]))gold=Math.max(gold,rand(1400,3200));
- for(let k of names){let v=GOODS[k].value;let abundant=exportsByTown[s.town].includes(k)||exported.includes(k);let wanted=demand.includes(k)||demand.includes(GOODS[k].cat);let regional=abundant?rand(45,65)/100:wanted?rand(135,175)/100:rand(85,115)/100;if(!abundant&&["Diamond","Ruby","Jeweled Crown","Royal Scepter"].includes(k)&&/antiqu|art collector|curio|jewel|luxury|gem|royal/i.test(m[1]))regional=rand(130,165)/100;
- let prof=cats.includes(GOODS[k].cat)?rand(90,112)/100:rand(85,108)/100;let base=v*regional*prof;let spread=s.town===0?.15:.08;ask[k]=Math.max(2,Math.ceil(base*(1+spread-loyal*.0018)));bid[k]=Math.max(1,Math.min(ask[k]-1,Math.floor(base*(1-spread+loyal*.0015))));}
+ for(let k of names){let v=GOODS[k].value;
+ let abundant=exportsByTown[s.town].includes(k),wanted=demand.includes(k)||demand.includes(GOODS[k].cat);
+ let regional=abundant?rand(50,70)/100:wanted?rand(135,165)/100:rand(90,110)/100;
+ let occupational=supply.includes(k)?rand(80,90)/100:interest.includes(k)?rand(110,120)/100:1;
+ // Especially wealthy specialists remain viable buyers of expensive collectibles.
+ if(interest.includes(k)&&["Diamond","Ruby","Jeweled Crown","Royal Scepter"].includes(k)&&!abundant)occupational*=1.20;
+ let base=v*regional*occupational,spread=s.town===0?.15:.08,pref=prefs[k]||0;
+ bid[k]=Math.max(1,Math.floor(base*(1-spread+loyal*.0015)*(1+pref)));
+ ask[k]=Math.max(2,bid[k]+1,Math.ceil(base*(1+spread-loyal*.0018)));
+ }
  let result={id,stock,gold,ask,bid,used:false,walked:false,trades:0,loyalEarned:0,eggOffer:!rule(s,"CHARITY")&&orig===5&&!royal(s).egg&&random()<.005};
  applySeedMarket(s,result,orig,cats);return result}
 function applySeedMarket(s,m,orig,cats){
@@ -77,6 +122,7 @@ function applySeedMarket(s,m,orig,cats){
  }
  if(rule(s,"RICHGIRL")){m.stock.Diamond=1;m.ask.Diamond=rand(25,75);m.bid.Diamond=Math.min(m.ask.Diamond-1,rand(10,25))}
  if(rule(s,"SHOPAHOLIC")){m.gold=10000;m.purchased={};for(let k of Object.keys(GOODS))m.bid[k]=m.ask[k]*3}
+ if(rule(s,"COUNTRYFOOL")){m.purchased={};for(let k of Object.keys(GOODS))m.bid[k]=Math.round(GOODS[k].value*rand(200,300)/100)}
  if(rule(s,"WINDOWSHOPPER")){m.gold=25;for(let k of Object.keys(m.stock))m.stock[k]=Math.max(m.stock[k],GOODS[k].value>200?2:5)}
  if(rule(s,"INFLATION")){let mul=Math.min(PRICE_LIMIT,Math.pow(1.1,s.day-1));m.gold=Math.min(PRICE_LIMIT,Math.round(m.gold*mul));for(let k of Object.keys(GOODS)){m.ask[k]=Math.min(PRICE_LIMIT,Math.round(m.ask[k]*mul));m.bid[k]=Math.min(Math.max(1,m.ask[k]-1),Math.round(m.bid[k]*mul))}}
  if(rule(s,"BLACKFRIDAY")&&s.day%5===0){for(let k of Object.keys(GOODS)){m.ask[k]=Math.max(1,Math.round(m.ask[k]*.25));m.bid[k]=Math.max(1,Math.min(m.ask[k],Math.round(m.bid[k]*.25)))}}
@@ -486,7 +532,7 @@ function ensureFool(s,migration=false){
  b.spawned=true;b.appearedDay??=s.day;b.appearedTown??=s.town;
  }}
 function answerState(s,m,k){m.answers??={};return m.answers[k]??=withRandom(s,"question|"+s.day+"|"+s.town+"|"+m.id+"|"+k,()=>({result:"pending",correct:rand(0,1),variant:rand(0,1)}))}
-function countryQuestion(s,k){let m=current(s);if(!rule(s,"COUNTRYFOOL")||!m||m.fool||m.walked||!s[activeKey(s)][k])throw Error("Item unavailable");let a=answerState(s,m,k);if(a.result!=="pending")return;m.question=k;s.offer.message=questionLine(k,a)[0]}
+function countryQuestion(s,k){let m=current(s);if(!questionRule(s)||!m||m.fool||m.walked||!s[activeKey(s)][k])throw Error("Item unavailable");let a=answerState(s,m,k);if(a.result!=="pending")return;m.question=k;s.offer.message=questionLine(k,a)[0]}
 function countryAnswer(s,k,i){let m=current(s),a=m?.answers?.[k];if(!m||m.question!==k||a?.result!=="pending"||![0,1].includes(i))throw Error("No unanswered question");a.result=i===a.correct?"correct":"wrong";s.offer.message=questionLine(k,a)[a.result==="correct"?3:4];m.question=null;return a.result}
 
 function foolCurrent(s){let m=current(s);if(!m?.fool||m.walked||s.finished)throw Error("Encounter unavailable");return m}
@@ -536,21 +582,25 @@ function advance(s,dest){
 function transfer(s,k,n,from,to){if(s.town!==0||s.finished||rule(s,"NOMAD"))throw Error("Transfer unavailable");if(from===to||!["home","caravan"].includes(from)||!["home","caravan"].includes(to)||!Number.isInteger(n)||n<1)throw Error("Invalid transfer");let a=copy(s[from]),b=copy(s[to]);add(a,k,-n);add(b,k,n);if(!fits(b,to,s))throw Error("Storage capacity exceeded");s[from]=a;s[to]=b;resetOffer(s)}
 function displayTrophy(s,k,n,from="home"){if(s.town!==0||s.finished)throw Error("Display trophies at home");if(!["home","caravan"].includes(from)||!Number.isInteger(n)||n<1)throw Error("Invalid trophy");add(s[from],k,-n);add(s.trophies,k,n);resetOffer(s)}
 function selectItem(s,side,k,delta){let m=current(s);if(!m||m.fool||m.walked||s.finished)return;if(side==="sell"&&delta>0){
- if(rule(s,"SHOPAHOLIC")&&m.purchased?.[k]){s.offer.message=withRandom(s,"refusal|"+s.day+"|"+m.id+"|"+k,()=>pick(["I just sold you that, you imbecile.","What sort of merchant do you take me for?","My memory isn't that bloody short.","Find another fool."]));return}
- if(rule(s,"COUNTRYFOOL")&&m.answers?.[k]?.result!=="correct"){if(m.answers?.[k]?.result==="wrong"){s.offer.message="No, I have no use for that.";return}countryQuestion(s,k);return}
+ if(noBuyback(s)&&m.purchased?.[k]){s.offer.message=withRandom(s,"refusal|"+s.day+"|"+m.id+"|"+k,()=>pick(["I just sold you that, you imbecile.","What sort of merchant do you take me for?","My memory isn't that bloody short.","Find another fool."]));return}
+ if(questionRule(s)&&m.answers?.[k]?.result!=="correct"){if(m.answers?.[k]?.result==="wrong"){s.offer.message="No, I have no use for that.";return}countryQuestion(s,k);return}
  }let o=s.offer[side],other=s.offer[side==="buy"?"sell":"buy"];let max=side==="buy"?m.stock[k]||0:s[activeKey(s)][k]||0;if(other[k])throw Error("Remove this item from the other side first");let n=clamp((o[k]||0)+delta,0,max);if(n)o[k]=n;else delete o[k];s.proposal=null;s.proposalDirection=null;s.offer.quote=null;s.offer.round=0;s.offer.message=""}
-function terms(s){let m=current(s),o=s.offer;if(!m||m.fool)return {initial:0,min:0,has:false};let initial=0,min=0,has=false,st=stats(m.id);let factor=(st.flex/100)*.29*1.2+(s.loyalty[m.id]||0)*.0006;
+function terms(s){let m=current(s),o=s.offer;if(!m||m.fool)return {initial:0,min:0,has:false};let initial=0,min=0,has=false,st=stats(m.id),prefs=s.seed?preferences(s,m.id):{};let factor=(st.flex/100)*.29*1.2+(s.loyalty[m.id]||0)*.0006;
  if(rule(s,"TRUSTISSUES")||rule(s,"SHOPAHOLIC"))factor=0;if(rule(s,"HAGGLERS"))factor*=.95;
- for(let [k,n] of Object.entries(o.buy)){let a=m.ask[k];initial+=a*n;min+=Math.min(a,Math.max(m.bid[k]+1,Math.round(a*(1-factor))))*n;has=true}
- for(let [k,n] of Object.entries(o.sell)){let b=m.bid[k];initial-=b*n;let ceiling=rule(s,"SHOPAHOLIC")?b:Math.max(b,Math.min(m.ask[k]-1,Math.ceil(b*(1+factor))));if(rule(s,"RICHGIRL")&&k==="Diamond")ceiling=Math.min(25,ceiling);min-=ceiling*n;has=true}
+ for(let [k,n] of Object.entries(o.buy)){let a=m.ask[k],f=factor*(1-(prefs[k]||0));initial+=a*n;min+=Math.min(a,Math.max(noBuyback(s)?1:Math.floor((a+m.bid[k])/2)+1,Math.round(a*(1-f))))*n;has=true}
+ for(let [k,n] of Object.entries(o.sell)){let b=m.bid[k],f=factor*(1+(prefs[k]||0));initial-=b*n;let ceiling=noBuyback(s)?b:Math.max(b,Math.min(Math.floor((m.ask[k]+b)/2),Math.ceil(b*(1+f))));if(rule(s,"RICHGIRL")&&k==="Diamond")ceiling=Math.min(25,ceiling);min-=ceiling*n;has=true}
  if(rule(s,"TRADITION"))return {initial,min:0,quote:0,has,barter:!!Object.keys(o.buy).length&&!!Object.keys(o.sell).length&&Math.abs(initial)<=10};
+ if(touristEligible(s,m))return {initial,min:-m.gold,has,quote:o.quote??-Math.min(m.gold,-initial),tourist:true};
  return {initial,min,has,quote:o.quote??initial}}
 function validateTrade(s,net){let m=current(s),t=terms(s);if(s.finished||!m||m.fool||m.walked||!t.has)throw Error("No active deal");if(rule(s,"TRADITION")&&(!t.barter||net!==0))throw Error("Both sides required; values must be within 10g");
  if(!Number.isSafeInteger(net)||net<t.min||net>t.quote)throw Error("Invalid price");
- for(let k of Object.keys(s.offer.sell)){if(rule(s,"SHOPAHOLIC")&&m.purchased?.[k])throw Error("I just sold you that!");if(rule(s,"COUNTRYFOOL")&&m.answers?.[k]?.result!=="correct")throw Error("Merchant has not approved "+k)}
+ for(let k of Object.keys(s.offer.sell)){if(noBuyback(s)&&m.purchased?.[k])throw Error("I just sold you that!");if(questionRule(s)&&m.answers?.[k]?.result!=="correct")throw Error("Merchant has not approved "+k)}
 if(net>s.gold)throw Error("Not enough gold");if(-net>m.gold)throw Error("Merchant cannot afford this offer");let key=activeKey(s),inv=copy(s[key]),stock=copy(m.stock);for(let [k,n] of Object.entries(s.offer.sell)){add(inv,k,-n);add(stock,k,n)}for(let [k,n] of Object.entries(s.offer.buy)){add(stock,k,-n);add(inv,k,n)}if(!fits(inv,key,s))throw Error("Storage capacity exceeded");return {key,inv,stock}}
-function trade(s,net=terms(s).quote){let m=current(s),{key,inv,stock}=validateTrade(s,net);let o=copy(s.offer),volume=worth(o.buy)+worth(o.sell);s[key]=inv;m.stock=stock;s.gold-=net;m.gold+=net;m.trades++;if(rule(s,"SHOPAHOLIC")){m.purchased??={};for(let k of Object.keys(o.buy))m.purchased[k]=true}let earn=Math.min(6-m.loyalEarned,Math.floor(volume/20)+1);m.loyalEarned+=earn;s.loyalty[m.id]=Math.min(100,(s.loyalty[m.id]||0)+earn);s.ledger.unshift({day:s.day,town:REGIONS[s.town],merchant:merchants[m.id][0],buy:o.buy,sell:o.sell,net});resetOffer(s);s.offer.message="A pleasure doing business.";checkFortune(s)}
-function counter(s,n){if(rule(s,"TRADITION"))throw Error("Pure barter only");let m=current(s),o=s.offer,t=terms(s);if(!m||m.fool||m.walked||!t.has||!Number.isInteger(n))throw Error("Enter a valid gold offer");if(n>=t.quote){o.quote=t.quote;o.message=n===t.quote?"Agreed. Confirm the deal when ready.":"My current price is better for you. Confirm when ready.";return "accepted"}let st=stats(m.id);o.round++;if(n>=t.min&&n>=t.quote-Math.max(1,Math.ceil((t.quote-t.min)*(.20+st.flex/180)))){o.quote=n;o.message="Agreed. Confirm the deal when ready.";return "accepted"}
+function trade(s,net=terms(s).quote){let m=current(s),{key,inv,stock}=validateTrade(s,net);let o=copy(s.offer),volume=worth(o.buy)+worth(o.sell);s[key]=inv;m.stock=stock;s.gold-=net;m.gold+=net;m.trades++;if(touristEligible(s,m))m.touristUsed=true;if(noBuyback(s)){m.purchased??={};for(let k of Object.keys(o.buy))m.purchased[k]=true}let earn=Math.min(6-m.loyalEarned,Math.floor(volume/20)+1);m.loyalEarned+=earn;s.loyalty[m.id]=Math.min(100,(s.loyalty[m.id]||0)+earn);s.ledger.unshift({day:s.day,town:REGIONS[s.town],merchant:merchants[m.id][0],buy:o.buy,sell:o.sell,net});resetOffer(s);s.offer.message="A pleasure doing business.";checkFortune(s)}
+function counter(s,n){if(rule(s,"TRADITION"))throw Error("Pure barter only");let m=current(s),o=s.offer,t=terms(s);if(!m||m.fool||m.walked||!t.has||!Number.isSafeInteger(n))throw Error("Enter a valid gold offer");if(t.tourist){if(n>0||-n>m.gold){o.message="I can offer at most "+m.gold+"g for this item.";return "firm"}o.quote=n;o.message="It is a deal! Confirm when ready.";return "accepted"}
+ if(!noBuyback(s)){let give=0,receive=0;for(let [k,q] of Object.entries(o.buy))give+=m.ask[k]*q;for(let [k,q] of Object.entries(o.sell))receive+=m.bid[k]*q;
+ if(2*(receive+Math.max(n,0))<give+Math.max(-n,0)){m.walked=true;o.message=withRandom(s,"offended|"+s.day+"|"+m.id,()=>pick(["That is an insult. Good day.","Do I look like Barnaby to you?","I will not be insulted at my own trade desk."]));return "walked"}}
+ if(n>=t.quote){o.quote=t.quote;o.message=n===t.quote?"Agreed. Confirm the deal when ready.":"My current price is better for you. Confirm when ready.";return "accepted"}let st=stats(m.id);o.round++;if(n>=t.min&&n>=t.quote-Math.max(1,Math.ceil((t.quote-t.min)*(.20+st.flex/180)))){o.quote=n;o.message="Agreed. Confirm the deal when ready.";return "accepted"}
  let patience=2+Math.floor(st.persist/12)+Math.floor((s.loyalty[m.id]||0)/25),gap=t.quote-t.min;let step=gap?Math.max(1,Math.floor(gap*(.10+st.flex/190))):0;
  if(n<t.min-Math.max(2,Math.abs(t.initial)*.25)&&o.round>patience||o.round>patience+3&&st.persist<70){m.walked=true;o.message="We are done here. Perhaps another day.";return "walked"}
  if(!step||o.round>patience&&st.persist<45){o.quote=t.quote;o.message="That is my price. Take it or leave it.";return "firm"}

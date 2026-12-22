@@ -80,7 +80,7 @@ function commodity(c,name){const {r,p,e,l}=painter(c);const shadow=()=>e(3,26,26
 }
 // Each definition is [name, trade, town, skin palette, hair palette, coat, trim, headwear, facial hair, build, expression].
 const merchants=[
-["Edmund","Clothier","Oakbridge",0,0,"#56706b","#b7ab7b","cap","stubble",0,0],
+["Edmund","Weaver","Oakbridge",0,0,"#56706b","#b7ab7b","cap","stubble",0,0],
 ["Beatrice","Antiquarian","Oakbridge",1,1,"#803c4a","#d3aa6b","braid","none",1,1],
 ["Lucian","General trader","Oakbridge",2,2,"#66587d","#bc9a69","hood","mustache",0,2],
 ["Marta","Household merchant","Oakbridge",3,3,"#6e774e","#e0c392","scarf","none",2,0],
@@ -104,17 +104,17 @@ const merchants=[
 ["Alder","Wood merchant","Eldergrove",0,4,"#5b6046","#c3a36c","bare","full",2,0],
 ["Celia","Winemaker","Eldergrove",2,1,"#986742","#e4c37f","bonnet","none",1,1],
 ["Fenwick","Forager","Eldergrove",3,2,"#505b3d","#b2a576","hood","stubble",1,2],
-["Ysabel","Curio dealer","Eldergrove",0,0,"#59415c","#d4b875","scarf","none",0,0],
+["Ysabel","Antiquarian","Eldergrove",0,0,"#59415c","#d4b875","scarf","none",0,0],
 ["Lady Eveline","Luxury broker","Crownsgate",0,3,"#853f52","#e5c27d","jewel","none",0,2],
 ["Cassian","Jeweler","Crownsgate",2,0,"#455478","#dec083","cap","goatee",0,0],
 ["Rosalind","Perfumer","Crownsgate",1,1,"#784d7c","#cbb8a4","jewel","none",1,1],
 ["Magnus","Art collector","Crownsgate",3,4,"#55465f","#cbb079","bare","full",2,0],
-["Vesper","Royal purveyor","Crownsgate",2,2,"#394d50","#e2c178","turban","mustache",1,2] ,["Alaric","Ironmonger","Oakbridge",3,1,"#475a63","#bda779","bare","goatee",1,2],
+["Vesper","Luxury broker","Crownsgate",2,2,"#394d50","#e2c178","turban","mustache",1,2] ,["Alaric","Metals broker","Oakbridge",3,1,"#475a63","#bda779","bare","goatee",1,2],
 ["Faye","Weaver","Oakbridge",2,3,"#793d50","#deb781","bonnet","none",0,1],
-["Piers","Vintner","Ashford",0,2,"#684c55","#baa36b","cap","mustache",1,0],
+["Piers","Winemaker","Ashford",0,2,"#684c55","#baa36b","cap","mustache",1,0],
 ["Bess","Potter","Ashford",3,0,"#775c3d","#cdbb9a","scarf","none",2,1],
 ["Nils","Blacksmith","Ironhaven",2,1,"#60564d","#c39563","cap","full",1,0],
-["Asha","Stone merchant","Ironhaven",3,3,"#4a6472","#b9a17b","scarf","none",0,2],
+["Asha","Miner","Ironhaven",3,3,"#4a6472","#b9a17b","scarf","none",0,2],
 ["Adrian","Winemaker","Port Meridian",1,1,"#715553","#d9ba75","cap","goatee",0,1],
 ["Safiya","Weaver","Port Meridian",3,4,"#5d477a","#d2b68c","turban","none",1,0],
 ["Juniper","Potter","Eldergrove",0,1,"#6c584d","#bca77f","bonnet","none",0,1],
@@ -180,3 +180,4 @@ r(8,57,35,6,wood);r(117,57,35,6,wood);for(let i=0;i<3;i++){let x=10+i*11;r(x,44,
 function kingSprite(c){character(c,["The King","Sovereign","Crownsgate",0,4,"#733643","#e4c27a","bare","full",2,0]);const x=c.getContext("2d");x.imageSmoothingEnabled=false;for(const [a,b,w,h,col] of [[12,3,24,9,"#473320"],[13,5,22,6,"#cda343"],[13,1,4,6,"#ecc767"],[22,0,4,7,"#ecc767"],[31,1,4,6,"#ecc767"],[13,9,22,2,"#f5d78f"],[16,6,3,3,"#9e4253"],[23,6,3,3,"#568e82"],[30,6,3,3,"#9e4253"]]){x.fillStyle=col;x.fillRect(a,b,w,h)}}
 
 function foolSprite(c){character(c,["Barnaby","Village Fool","Oakbridge",0,1,"#6c7851","#d3b26c","cap","none",1,1]);const x=c.getContext("2d");x.imageSmoothingEnabled=false;for(const [a,b,w,h,col] of [[17,19,6,4,"#f4e6cb"],[26,19,6,4,"#f4e6cb"],[21,20,2,3,ink],[26,20,2,3,ink],[18,17,5,1,"#6c4231"],[26,16,5,1,"#6c4231"],[20,29,8,2,"#633a30"],[21,29,6,1,"#e4d9bc"],[21,31,6,1,"#aa6656"],[8,47,5,5,"#a98b61"],[35,53,4,4,"#a98b61"]]){x.fillStyle=col;x.fillRect(a,b,w,h)}}
+

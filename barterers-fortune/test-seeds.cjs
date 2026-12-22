@@ -6,7 +6,7 @@ function regular(s){return s.queue.filter(m=>!m.fool)}
 function fixture(seed,mode="campaign"){let a=newRun(mode,seed);return a}
 function mustFail(f,m){let failed=false;try{f()}catch{failed=true}check(failed,m)}
 function market(s){return JSON.stringify(s.queue.map(m=>[m.id,m.stock,m.ask,m.bid,m.gold,m.eggOffer]))}
-check(SPECIAL_SEEDS.size===36,"36 special seeds");
+check(SPECIAL_SEEDS.size===38,"38 special seeds");
 check(Object.keys(FOOL_EXTRA).length===48&&catalogue.every(g=>FOOL_EXTRA[g[1]].length===5&&FOOL_EXTRA[g[1]][0]!==FOOL_LINES[g[1]][0]),"96 dialogue questions");
 let a=fixture("ordinary-test"),b=fixture("ORDINARY-TEST");check(market(a)===market(b),"case insensitive deterministic start");
 for(let i=0;i<18;i++){let dest=i%6;a.gold=b.gold=100000;while(current(a))dismiss(a);advance(a,dest);advance(b,dest);check(market(a)===market(b),"phase independent deterministic markets "+i)}
