@@ -1,0 +1,13 @@
+{
+  "id":"./",
+  "name":"Motori Imperiale",
+  "short_name":"Motori",
+  "description":"Automotive design and business simulation",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"portrait-primary",
+  "background_color":"#10161c",
+  "theme_color":"#11171d",
+  "icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]
+}

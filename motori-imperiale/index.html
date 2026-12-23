@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#11171d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Motori Imperiale</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#10161c;--panel:#182129;--panel2:#202b34;--line:#31404d;--muted:#a3afba;--text:#e9edf0;--accent:#ddbd79;--accent2:#b99450;--positive:#99d3ac;--error:#f3a8a5}
+*{box-sizing:border-box}html{background:var(--bg);min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;color:var(--text)}body{margin:0;min-height:100vh}button,input,select{font:inherit}button{color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-height:42px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{background:var(--accent);color:#151719;border-color:var(--accent);font-weight:750}button.ghost{background:transparent;border-color:var(--line)}button.danger{color:var(--error);border-color:#674143;background:#312427}button.small{font-size:12px;min-height:36px;padding:7px 10px}button.icon-button{margin-left:auto;background:transparent;font-size:22px;width:42px;padding:5px}button+button{margin-left:5px}input,select{width:100%;max-width:100%;background:#101920;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font-size:16px;min-height:45px}input[type=color]{padding:4px;min-height:45px}input[type=range]{accent-color:var(--accent);padding:0;border:0;background:transparent;min-height:36px}h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:650;letter-spacing:-.025em;line-height:1.2}h2{font-size:18px;letter-spacing:-.02em;line-height:1.3}h3{font-size:15px;letter-spacing:-.015em;line-height:1.3}p{line-height:1.55}#app{max-width:780px;margin:auto;min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom))}header{padding:calc(15px + env(safe-area-inset-top)) 15px 12px;background:linear-gradient(150deg,#24303b,#171e26 68%);border-bottom:1px solid var(--line)}.mast{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;flex:0 0 auto;width:45px;height:45px;border:1px solid #b99c64;border-radius:10px;background:linear-gradient(145deg,#28343e,#10171c);color:var(--accent);font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:-.08em}.eyebrow{font-size:10px;letter-spacing:.19em;font-weight:700;color:var(--accent);margin-bottom:4px}.topline{display:flex;gap:18px;margin-top:15px}.topline .metric{padding:0;background:none;flex:1;min-width:0}.topline .metric strong{font-size:20px}.brandstats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:13px}.brandstats>div{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;font-size:11px;color:var(--muted)}.brandstats strong{font-size:12px;color:var(--text)}.brandstats .track{grid-column:1/-1}.track{height:5px;border-radius:20px;overflow:hidden;background:#374450}.track>div,.track>i{height:100%;display:block;background:var(--accent);border-radius:inherit}.track.large{height:8px;margin:9px 0}.metric{background:#111a21;border:1px solid #293640;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:5px}.metric span{color:var(--muted);font-size:11px;line-height:1.25}.metric strong{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.topline .metric{border:0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.metrics .metric{min-width:0}nav{display:flex;overflow:auto;gap:0;scrollbar-width:none;padding:8px 10px;background:var(--bg);position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}nav::-webkit-scrollbar{display:none}nav button{background:transparent;border:0;color:var(--muted);padding:9px 11px;font-size:12px;white-space:nowrap;min-height:39px}nav button.active{background:var(--panel2);color:var(--accent)}nav button+button{margin:0}main{display:grid;gap:13px;padding:15px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.panel>h2{margin-bottom:12px}.panel>h3{margin:12px 0 8px}.panel>p{margin:8px 0}.panel>button{margin-top:10px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 12px}.section-head>h2,.section-head>h3{min-width:0;overflow-wrap:anywhere}.tag{font-size:11px;color:var(--accent);background:#282d30;border:1px solid #574e3b;border-radius:6px;padding:4px 7px;white-space:nowrap}.muted{font-size:12px;color:var(--muted);line-height:1.5}.warning{color:#f0cb8c;font-size:13px;padding:10px;background:#302a20;border-radius:8px}.success{color:var(--positive);font-size:13px}.pair{display:flex;justify-content:space-between;align-items:baseline;gap:15px;font-size:13px;padding:9px 0;border-bottom:1px solid #2d3a45}.pair span{color:var(--muted)}.pair strong{text-align:right;overflow-wrap:anywhere;max-width:65%;font-variant-numeric:tabular-nums}.facility{display:flex;align-items:center;gap:12px;margin:5px 0 12px}.facility-icon{width:48px;height:48px;display:grid;place-items:center;background:#293746;color:var(--accent);border:1px solid #44545e;border-radius:9px;font-size:31px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}.field{display:flex;flex-direction:column;gap:6px;color:#c3cbd3;font-size:12px;min-width:0}.field>span{font-weight:550}.field input,.field select{min-width:0}.readonly{padding:12px;background:#151e25;border-radius:8px;font-size:15px;border:1px solid var(--line);min-height:45px}.split{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}.split button{flex:1;min-width:100px;margin:0}.vehicle-stage,.carstrip{background:radial-gradient(ellipse at 50% 50%,#344653,#222d37 69%,#131c24);border:1px solid #3a4b58;border-radius:12px;overflow:hidden;position:relative}.vehicle-stage .stage-over{display:flex;justify-content:space-between;font-size:10px;color:#b7c3cd;padding:10px 12px;letter-spacing:.04em;text-transform:uppercase}.car{display:block;width:100%;max-width:510px;margin:auto;height:auto;image-rendering:pixelated}#designer{touch-action:none;cursor:grab}.carstrip .car{max-width:400px}.rating-list{display:grid;gap:8px;margin:12px 0}.rating{display:grid;grid-template-columns:83px minmax(0,1fr) 28px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.rating b{color:var(--text);text-align:right}.rating .track{height:7px}.stepbar{display:flex;overflow:auto;gap:5px;padding-bottom:9px;margin-bottom:10px;scrollbar-width:none}.stepbar button{font-size:11px;white-space:nowrap;min-height:36px;padding:7px 9px;margin:0}.stepbar .active{color:var(--accent);border-color:var(--accent2)}.stack{display:grid;gap:12px}.model .muted{margin-top:7px}.model-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.model-actions button{margin:0;flex:1}.research-row{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:10px 0;border-bottom:1px solid #2d3a45}.research-row strong{font-size:13px}.research-row p{margin-top:4px}.research-row button{flex:none}.market-row{padding:11px 0;border-bottom:1px solid #2d3a45}.trend{display:grid;grid-template-columns:100px minmax(0,1fr) 30px;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}.department{padding:8px 0 14px;border-bottom:1px solid #2d3a45}.department .section-head{margin-bottom:2px}.department button{margin-top:8px}.report{padding-left:17px;font-size:13px;color:#d2dbe3;line-height:1.6}.achievement{padding:10px 0;color:var(--accent);border-bottom:1px solid var(--line)}.scroll-table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--muted)}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:780px;width:100%;background:#1c2731f5;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 15px calc(12px + env(safe-area-inset-bottom));z-index:4}footer>div{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}footer strong{font-weight:550;font-size:13px;color:var(--text)}footer button{flex:none}.notice{margin:10px 15px 0;padding:10px 13px;background:#24372c;border:1px solid #486c51;border-radius:9px;color:var(--positive);display:flex;align-items:center;justify-content:space-between;gap:5px}.notice.bad{background:#38272b;border-color:#674148;color:var(--error)}.notice-close{border:0;background:none;padding:0 6px;min-height:28px;color:inherit;font-size:20px}.welcome{padding:calc(60px + env(safe-area-inset-top)) 20px 20px;max-width:470px;margin:auto}.welcome .big{width:82px;height:82px;font-size:42px;margin-bottom:28px}.welcome h1{font-size:37px;line-height:1.1}.welcome p{color:var(--muted);margin:14px 0 24px}.welcome button{width:100%;margin:12px 0 0}.result{text-align:center}.result .score{font-size:36px;font-weight:700;color:var(--accent);margin-top:15px}.result>button{display:block;width:100%;margin:10px 0}.save-alert{color:var(--error);padding:10px 15px}#modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#000a;z-index:10}#modal[hidden]{display:none}.dialog{width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:14px;background:var(--panel);border:1px solid #475764;padding:18px;box-shadow:0 10px 35px #0006}.dialog>p{margin:12px 0}.dialog>button{margin:10px 0}.dialog h3{margin-top:13px}#file-import{display:none}@media(min-width:600px){main{padding:20px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.model .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){main{padding:10px}.panel{padding:12px}.topline .metric strong{font-size:17px}.form-grid{gap:8px}.field select{padding:9px 5px;font-size:14px}.rating{grid-template-columns:75px 1fr 24px}.tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hub-return{display:inline-block;color:var(--muted);font-size:12px;text-decoration:none;padding:0 0 12px;min-height:30px}.hub-return:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style></head>
+<body><div id="app"></div><div id="modal" hidden role="dialog" aria-modal="true"></div><input type="file" id="file-import" accept=".json,application/json">
+<noscript>JavaScript is required to play Motori Imperiale.</noscript>
+<script>
+'use strict';
+const GAME=(()=>{
+const VERSION=1, START=650000, CAMPAIGN=40, DEPOSIT=.20, DEADLINE=4, SHOW_COST=25000, RESEARCH_COST=3500;
+const bodies={
+hatchback:{label:'Hatchback',styles:['City','Sport','Retro'],sizes:['Compact'],price:23000,volume:340,base:[43,48,74,79,72,64,28]},
+sedan:{label:'Sedan',styles:['Executive','Sportback','Classic'],sizes:['Compact','Midsize','Full-size'],price:39000,volume:320,base:[50,65,72,62,70,68,48]},
+coupe:{label:'Coupe',styles:['Grand tourer','Sport','Muscle'],sizes:['Compact','Midsize','Performance'],price:65000,volume:155,base:[70,54,65,49,40,61,60]},
+suv:{label:'SUV',styles:['Boxy luxury','Sport utility','Off-road'],sizes:['Midsize','Full-size','Heavy-duty'],price:55000,volume:315,base:[49,66,71,45,88,72,55]},
+pickup:{label:'Pickup',styles:['Single cab','Crew cab','Adventure'],sizes:['Full-size','Heavy-duty'],price:49000,volume:230,base:[52,45,75,39,87,65,38]},
+wagon:{label:'Wagon',styles:['Family','Sport touring','Classic'],sizes:['Midsize','Full-size'],price:43000,volume:170,base:[51,61,72,59,86,69,48]},
+convertible:{label:'Convertible',styles:['Roadster','Touring','Retro'],sizes:['Compact','Midsize','Performance'],price:72000,volume:90,base:[66,59,62,51,35,57,66]},
+supercar:{label:'Supercar',styles:['Track','Grand touring','Hypercar'],sizes:['Performance'],price:320000,volume:23,base:[83,43,52,24,20,60,78]}
+};
+const stats=['Performance','Comfort','Reliability','Efficiency','Practicality','Safety','Luxury'];
+const segments={
+hatchback:[['Economy',[1,2,4,5,4,3,0],.8],['Sport',[5,2,3,2,2,3,2],1.2]],
+sedan:[['Family',[1,4,4,3,4,5,1],.85],['Executive',[3,5,3,2,2,4,5],1.4]],
+coupe:[['Enthusiast',[5,2,3,2,1,3,2],.85],['Luxury',[3,5,3,1,1,3,5],1.4]],
+suv:[['Family',[1,4,4,3,5,5,1],.85],['Luxury',[3,5,3,1,3,4,5],1.55]],
+pickup:[['Commercial',[2,1,5,3,5,3,0],.78],['Recreational',[4,3,4,1,5,3,2],1.25]],
+wagon:[['Family',[1,4,4,3,5,5,1],.8],['Performance',[5,3,3,2,4,3,2],1.45]],
+convertible:[['Leisure',[3,4,3,3,1,3,2],.85],['Luxury',[4,5,2,1,0,2,5],1.5]],
+supercar:[['Performance',[5,1,3,0,0,3,3],.85],['Collector',[4,2,2,0,0,2,5],2.0]]
+};
+const engines={
+'I3':[.8,1.8,72,3,''],'I4':[1,3,77,4,''],'I5':[2,3.5,80,5,'i5'],'I6':[2,4.5,85,6,''],
+'Flat 4':[1.5,3,78,4,'flat4'],'Flat 6':[2.5,4.5,88,6,'flat6'],'V6':[2,4.5,83,6,''],'V8':[3,8,86,8,''],
+'V10':[4,8.5,89,10,'v10'],'V12':[4,9,93,12,'v12'],'V16':[7,12,95,16,'v16']
+};
+const inductions={'Naturally aspirated':[1,1,''],'Turbocharged':[1.4,1.35,''],'Supercharged':[1.45,1.4,'supercharger'],'Twin-turbocharged':[1.7,1.65,'twinTurbo'],'Twincharged':[1.9,2,'twincharged'],'Quad-turbocharged':[2.1,2.5,'quadTurbo']};
+const tuning=['Reliability','Conservative','Balanced','Sport','Maximum power'];
+const tunes=[[.85,15],[.93,8],[1,0],[1.1,-10],[1.2,-22]];
+const research={
+supercharger:['Supercharging',18000,0],i5:['Inline 5',22000,0],flat4:['Flat 4',25000,0],flat6:['Flat 6',42000,1],v10:['V10',65000,1],v12:['V12',75000,1],v16:['Experimental V16',170000,1,'v12'],
+twinTurbo:['Twin-turbocharging',42000,0],twincharged:['Twincharging',75000,1,'supercharger'],quadTurbo:['Quad-turbocharging',130000,1,'twinTurbo'],
+carbon:['Carbon fiber',90000,1],composite:['Advanced composites',160000,1,'carbon'],monocoque:['Monocoque engineering',85000,1],dualClutch:['Dual-clutch transmissions',35000,0],advancedAuto:['Advanced automatics',40000,0],sequential:['Sequential gearbox',45000,1],multiLink:['Multi-link suspension',35000,0],air:['Air suspension',50000,1],active:['Active suspension',110000,1,'multiLink'],performanceBrakes:['Performance brakes',20000,0],ceramic:['Carbon ceramic brakes',75000,1,'performanceBrakes'],luxury:['Level 4 equipment',45000,1],bespoke:['Level 5 equipment',105000,1,'luxury'],
+ev1:['Single electric motor',55000,1],ev2:['Dual electric motors',75000,1,'ev1'],ev3:['Triple electric motors',115000,1,'ev2'],ev4:['Quad electric motors',175000,1,'ev3'],hybridMild:['Mild hybrid',42000,1],hybridFull:['Full hybrid',65000,1,'hybridMild'],hybridPlug:['Plug-in hybrid',85000,1,'hybridFull'],hybridPerformance:['Performance hybrid',110000,1,'hybridFull']
+};
+const tiers=[
+['Personal Workshop',0,5,10,0],['Independent Garage',120000,25,55,3],['Small Production Facility',450000,150,300,12],['Assembly Plant',1600000,1000,1700,40],['Industrial Factory',6500000,5000,8000,120],['Advanced Manufacturing Complex',23000000,25000,38000,400],['Global Production Facility',85000000,100000,150000,1200]
+];
+const departments=['Design','Engineering','Production','Marketing'];
+const categories=['chassis','engine','transmission','drivetrain','suspension','brakes','interior','safety','technology'];
+const names={chassis:'Chassis',engine:'Powertrain',transmission:'Transmission',drivetrain:'Drivetrain',suspension:'Suspension',brakes:'Brakes',interior:'Interior',safety:'Safety',technology:'Technology'};
+const componentDefs={
+architecture:{'Body-on-frame':[2300,[-3,-2,7,-5,7,4,0],''],'Unibody':[1900,[1,3,3,3,3,4,0],''],'Spaceframe':[3900,[7,0,1,4,-2,3,2],''],'Monocoque':[8500,[11,2,1,7,-2,6,5],'monocoque']},
+material:{'Steel':[1,[0,0,2,-3,0,2,0],''],'High-strength steel':[1.25,[1,0,2,0,0,4,0],''],'Aluminum':[1.75,[4,0,0,4,0,1,3],''],'Carbon fiber':[3.6,[9,0,0,8,0,4,7],'carbon'],'Advanced composites':[5.1,[12,1,1,10,0,5,9],'composite']},
+transmission:{Manual:[600,[4,-5,6,2,0,0,-3],'',5,7],Automatic:[1200,[0,5,3,0,0,0,2],'',4,8],CVT:[1350,[-3,5,1,6,0,0,1],'',1,1],'Dual-clutch':[2200,[9,1,-2,3,0,0,4],'dualClutch',6,8],'Advanced automatic':[2600,[4,9,0,4,0,0,5],'advancedAuto',9,10],Sequential:[3100,[12,-6,-2,-1,0,0,1],'sequential',6,7],'Single-speed':[900,[3,4,5,5,0,0,1],'ev1',1,1]},
+drivetrain:{FWD:[750,[-3,0,3,5,2,0,0],''],RWD:[1050,[4,0,2,1,0,0,1],''],AWD:[1850,[7,1,-1,-3,4,3,3],''],'4WD':[1800,[2,-2,3,-5,9,2,0],'']},
+suspension:{'Torsion beam':[550,[-3,-4,4,2,1,0,-2],''],'Solid axle':[900,[-1,-5,6,-2,7,0,-1],''],'MacPherson strut':[900,[1,1,3,1,0,1,0],''],'Double wishbone':[1750,[6,3,1,-1,0,1,2],''],'Multi-link':[2300,[5,7,0,-1,0,1,4],'multiLink'],'Air suspension':[3500,[2,13,-3,-2,3,1,9],'air'],'Active suspension':[6200,[10,12,-3,-3,2,3,10],'active']},
+brakes:{Drum:[400,[-6,0,2,0,0,-5,-2],''],'Solid disc':[650,[-2,0,2,0,0,0,0],''],'Ventilated disc':[1000,[2,0,1,0,0,3,0],''],'Performance disc':[1900,[6,0,0,0,0,6,2],'performanceBrakes'],'Carbon ceramic':[6500,[10,0,0,1,0,8,6],'ceramic']}
+};
+const equip={
+interior:{'Basic':[650,[0,-12,2,0,0,0,-15],''],'Standard':[1400,[0,0,1,0,0,0,0],''],'3A Durable premium':[2600,[0,4,5,0,4,0,4],''],'3B Comfort premium':[2600,[0,8,0,0,0,0,8],''],'4A Sport luxury':[5100,[1,7,0,0,0,0,14],'luxury'],'4B Executive luxury':[5100,[0,13,0,0,0,0,17],'luxury'],'5 Bespoke':[12500,[0,19,0,0,0,0,24],'bespoke']},
+safety:{'Essential':[500,[0,0,1,0,0,-8,0],''],'Standard':[1100,[0,0,0,0,0,0,0],''],'3A Structural protection':[2200,[0,0,2,0,0,10,0],''],'3B Electronic assistance':[2200,[0,3,-1,0,0,8,3],''],'4A Passive safety':[4200,[0,0,2,0,0,16,1],'luxury'],'4B Active safety':[4200,[0,5,-2,0,0,14,5],'luxury'],'5 Comprehensive':[7800,[0,6,0,0,0,22,6],'bespoke']},
+technology:{'Essential':[350,[0,-3,3,0,0,-2,-6],''],'Conventional':[900,[0,1,1,0,0,1,0],''],'3A Safety technology':[2100,[0,2,-1,0,0,8,2],''],'3B Comfort technology':[2100,[0,7,-1,0,0,1,8],''],'4A Intelligent driving':[4200,[1,5,-2,1,0,12,5],'luxury'],'4B Luxury digital':[4200,[0,10,-2,0,0,2,13],'luxury'],'5 Comprehensive':[8500,[1,12,-2,2,0,15,17],'bespoke']}
+};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), money=n=>Math.round(n), copy=x=>JSON.parse(JSON.stringify(x));
+function rng(s){s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296}
+function id(s,p){return p+(++s.seq)}
+function newState(company='Imperiale Automotive',difficulty='Standard',seed=Date.now()){
+const initial=difficulty==='Hard'?550000:difficulty==='Relaxed'?900000:START;
+return {version:VERSION,company:String(company).slice(0,45),difficulty,cash:initial,q:1,phase:'active',campaignEnded:false,completed:null,factory:0,brand:{awareness:0,reputation:0,prestige:0},departments:Object.fromEntries(departments.map(x=>[x,{head:0,budget:0,morale:100}])),tech:[],research:[],costResearch:{},parts:{},models:[],draft:null,marketing:{amount:0,target:'brand'},show:null,report:[],history:[],market:Object.fromEntries(Object.keys(bodies).map(k=>[k,[1,1]])),rng:seed>>>0,seq:0,totalSold:0,revenue:0,achievements:[],forecast:{},funding:initial};
+}
+function defaultDraft(s,body='sedan'){
+return {id:id(s,'d'),name:'',body,style:0,paint:'#527f98',wheels:'Five-spoke',front:'Standard',rear:'Standard',fenders:'Standard',spoiler:'None',trim:'Chrome',lights:'Slim LED',geometry:{},size:bodies[body].sizes[0],stage:'design',step:0,configs:{
+chassis:{architecture:'Unibody',material:'Steel',source:'own'},engine:{mode:'Combustion',configuration:'I4',displacement:2,induction:'Naturally aspirated',tune:2,motors:1,motorPower:100,battery:60,hybrid:'Mild hybrid',source:'own'},
+transmission:{type:'Automatic',gears:6,source:'own'},drivetrain:{type:'FWD',source:'own'},suspension:{type:'MacPherson strut',tune:'Balanced',source:'own'},brakes:{type:'Ventilated disc',source:'own'},interior:{type:'Standard',source:'own'},safety:{type:'Standard',source:'own'},technology:{type:'Conventional',source:'own'}},parent:null,relation:null};
+}
+function draftFor(s,model,relation){const d=copy(model.design);d.id=id(s,'d');d.name=relation==='Trim'?model.name+' GT':relation==='Generation'?model.name+' II':model.name+' Facelift';d.parent=model.id;d.relation=relation;d.stage='design';d.step=0;return d}
+function available(s,key){return !key||s.tech.includes(key)}
+function component(s,d,cat){
+let c=d.configs[cat],cost=0,dev=0,need=[],effects=Array(7).fill(0),desc='',hp=0,torque=0;
+function add(row,f=1){cost+=row[0]*f;row[1].forEach((v,i)=>effects[i]+=v);if(row[2])need.push(row[2])}
+if(cat==='chassis'){
+let a=componentDefs.architecture[c.architecture],m=componentDefs.material[c.material];if(!a||!m)throw Error('Invalid chassis');
+add(a);cost*=m[0];m[1].forEach((v,i)=>effects[i]+=v);if(m[2])need.push(m[2]);let mult={Compact:.8,Midsize:1,'Full-size':1.35,'Heavy-duty':1.6,Performance:1.2}[d.size]||1;
+cost*=mult;dev=cost*3;desc=d.size+' '+c.material+' '+c.architecture;
+}else if(cat==='engine'){
+let mode=c.mode;
+if(mode!=='Electric'){
+let e=engines[c.configuration],i=inductions[c.induction],t=tunes[c.tune];if(!e||!i||!t)throw Error('Invalid engine');
+const disp=clamp(+c.displacement,e[0],e[1]);hp=money(disp*e[2]*i[0]*t[0]);torque=money(disp*95*i[0]*t[0]);cost=(750+e[3]*210+disp*440)*i[1]*(1+Math.max(0,c.tune-2)*.09);if(e[4])need.push(e[4]);if(i[2])need.push(i[2]);effects[0]=clamp((hp-150)/20,-8,27);effects[2]=t[1]*.65+3-(i[0]-1)*7;effects[3]=clamp(7-disp*2.2-(i[0]-1)*7,-20,7);desc=disp.toFixed(1)+'L '+c.configuration+' '+c.induction+' · '+tuning[c.tune];
+}
+if(mode==='Electric'){
+let motors=clamp(+c.motors,1,4),power=clamp(+c.motorPower,60,300),battery=clamp(+c.battery,30,150);
+hp=money(motors*power*1.341);torque=money(motors*power*2.7);cost=motors*(1500+power*24)+battery*95;need.push('ev'+motors);effects[0]=clamp((hp-150)/20,-5,32);effects[1]=4;effects[2]=4-motors;effects[3]=18;effects[4]=battery<50?-5:Math.min(3,(battery-50)/20);desc=motors+' motor EV · '+battery+' kWh';
+}
+if(mode==='Hybrid'){
+const hy={'Mild hybrid':['hybridMild',20,1300,5],'Full hybrid':['hybridFull',60,3800,12],'Plug-in hybrid':['hybridPlug',100,6500,16],'Performance hybrid':['hybridPerformance',200,10500,5]}[c.hybrid];need.push(hy[0]);hp+=hy[1];torque+=hy[1]*2;cost+=hy[2];effects[0]+=hy[1]/25;effects[3]+=hy[3];effects[2]-=3;desc+=' · '+c.hybrid;
+}
+dev=cost*4;
+}else if(cat==='transmission'){
+let v=componentDefs.transmission[c.type];add(v);let g=clamp(+c.gears,v[3],v[4]);let extra=v[4]>1?Math.max(0,g-4):0;cost+=extra*extra*70+extra*120;effects[0]+=Math.sqrt(extra)*3;effects[1]+=Math.sqrt(extra)*3;effects[3]+=Math.sqrt(extra)*4;effects[2]-=extra*.9;dev=cost*2;desc=c.type+(v[4]>1?' · '+g+' gears':'');
+}else if(cat==='suspension'){
+add(componentDefs.suspension[c.type]);let t={'Comfort':[-3,8,0,0,0,0,1],'Balanced':[0,0,0,0,0,0,0],'Sport':[8,-5,0,-1,0,0,0],'Off-road':[-2,-2,2,-1,9,1,0]}[c.tune];t.forEach((v,i)=>effects[i]+=v);dev=cost*2;desc=c.type+' · '+c.tune;
+}else{
+add((componentDefs[cat]||equip[cat])[c.type]);dev=cost*1.6;desc=c.type;
+}
+if(cat==='engine')desc+=' · '+hp+' hp';
+let spec=cat==='chassis'?{architecture:c.architecture,material:c.material,size:d.size}:cat==='engine'?(c.mode==='Electric'?{mode:c.mode,motors:+c.motors,motorPower:+c.motorPower,battery:+c.battery}:{mode:c.mode,configuration:c.configuration,displacement:+c.displacement,induction:c.induction,tune:+c.tune,...(c.mode==='Hybrid'?{hybrid:c.hybrid}:{})}):cat==='transmission'?{type:c.type,gears:+c.gears}:cat==='suspension'?{type:c.type,tune:c.tune}:{type:c.type};
+const locked=need.filter(k=>!available(s,k)), key=cat+':'+JSON.stringify(spec);
+const own=c.source==='own';
+cost=money(cost*(1-(s.costResearch[cat]||0)*.06));
+dev=own&&!s.parts[key]?money(dev*(1-deptBenefit(s,'Engineering'))):0;
+return {cat,key,desc,unit:money(cost*(own?1:1.45)),dev,locked:own?locked:[],own,effects,hp,torque};
+}
+function estimate(s,d){
+const p=categories.map(k=>component(s,d,k));
+const base=bodies[d.body].base.slice();const style=Number(d.style)||0;
+const mods=[[0,0,0,0,0,0,0],[5,-2,-1,-2,-2,0,2],[0,4,1,-1,2,0,4]][style]||[0,0,0,0,0,0,0];
+// Only body and substyle, never paint, trim or geometry, influence market attributes.
+mods.forEach((v,i)=>base[i]+=v);p.forEach(r=>r.effects.forEach((v,i)=>base[i]+=v));const values=base.map(v=>Math.round(clamp(v,1,100)));
+const sizeCost={Compact:1000,Midsize:1750,'Full-size':2750,'Heavy-duty':3600,Performance:4200}[d.size]||1600;
+const bodyCost=money(sizeCost*(d.body==='supercar'?2.1:1)+p.reduce((a,r)=>a+r.unit,0)*.12);
+const unit=p.reduce((a,r)=>a+r.unit,0)+bodyCost;const dev=p.reduce((a,r)=>a+r.dev,0);
+const designCost=money((d.parent?4000:11000)*(d.body==='supercar'?2:1)*(1-deptBenefit(s,'Design')));
+return {parts:p,stats:values,unit,dev,designCost,total:unit+dev+designCost,hp:p[1].hp,torque:p[1].torque,work:clamp(Math.ceil(unit/12500),1,10),locked:p.flatMap(r=>r.locked),valid:bodies[d.body].sizes.includes(d.size)&&!(d.configs.engine.mode==='Electric'&&d.configs.transmission.type!=='Single-speed')&&!(d.configs.engine.mode!=='Electric'&&d.configs.transmission.type==='Single-speed')};
+}
+function prototype(s){let d=s.draft;if(!d||!d.name.trim())throw Error('Name your vehicle first.');let e=estimate(s,d);if(!e.valid)throw Error('Choose compatible chassis and transmission.');if(e.locked.length)throw Error('Research locked components or source them externally.');if(s.cash<e.total)throw Error('Insufficient funds for prototype.');if(stock(s)+1>capacity(s))throw Error('Factory storage is full.');
+s.cash-=e.total;e.parts.forEach(p=>{if(p.own)s.parts[p.key]={category:p.cat,description:p.desc,created:s.q}});
+const old=s.models.find(m=>m.id===d.parent);let m={id:id(s,'m'),name:d.name.trim().slice(0,48),design:copy(d),status:'concept',stats:e.stats,hp:e.hp,torque:e.torque,cost:e.unit,dev:e.dev+e.designCost,work:e.work,price:money(Math.max(e.unit*1.38,bodies[d.body].price*(e.stats[6]/100*.5+.65))),inventory:0,prototype:1,queued:0,orders:[],sold:0,revenue:0,created:s.q,launch:0,interest:0,priceQuarter:0,parent:d.parent,relation:d.relation,generation:old?(d.relation==='Generation'?old.generation+1:old.generation):1,history:[]};
+m.design.stage='design';m.design.step=0;s.models.push(m);s.draft=null;return m}
+function launch(s,m){if(m.status!=='concept')throw Error('Only a concept can launch.');m.status='active';m.launch=s.q;m.inventory+=m.prototype;m.prototype=0;if(m.relation==='Facelift'&&m.parent){let old=s.models.find(x=>x.id===m.parent);if(old&&old.status==='active')old.status='discontinued'}return m}
+function deptBenefit(s,dep){const d=s.departments[dep];return Math.min(.35,d.head*.035)*Math.min(1,d.head?d.budget/(d.head*12500):0)*d.morale/100}
+function stock(s){return s.models.reduce((a,m)=>a+m.inventory+m.queued+m.prototype,0)}
+function capacity(s){return tiers[s.factory][2]+s.departments.Production.head*Math.max(1,Math.floor(tiers[s.factory][2]/100))}
+function workLimit(s){return tiers[s.factory][3]+Math.floor(s.departments.Production.head*Math.max(3,Math.floor(tiers[s.factory][3]/60))*Math.max(.25,Math.min(1,s.departments.Production.budget/Math.max(1,s.departments.Production.head*12500)))*s.departments.Production.morale/100)}
+function usedWork(s){return s.models.reduce((a,m)=>a+m.queued*m.work,0)}
+function queue(s,m,qty){qty=Math.floor(qty);if(m.status!=='active'||!(qty>0))throw Error('Select an active model and a positive batch.');if(qty>maxBatch(s,m))throw Error('Batch exceeds cash, storage or production points.');s.cash-=qty*m.cost;m.queued+=qty}
+function maxBatch(s,m){return Math.max(0,Math.floor(Math.min(s.cash/m.cost,capacity(s)-stock(s),(workLimit(s)-usedWork(s))/m.work)))}
+function price(s,m,val){val=money(val);if(!Number.isFinite(val)||val<100||val>100000000)throw Error('Enter a valid price.');if(m.priceQuarter===s.q)throw Error('Price already adjusted this quarter.');m.price=val;m.priceQuarter=s.q}
+function orderCount(m){return m.orders.reduce((n,o)=>n+o.qty,0)}
+function salesPotential(s,m,seg,concept=false){
+let b=bodies[m.design.body],a=segments[m.design.body][seg],weights=a[1],fit=m.stats.reduce((n,v,i)=>n+v*weights[i],0)/weights.reduce((n,v)=>n+v,0)/100;
+let budget=b.price*a[2]*(.75+.55*fit)*(1+s.brand.prestige/180*(a[2]>1?1:.3));
+const priceFit=Math.exp(-Math.max(0,m.price/budget-.78)*2.35)*Math.min(1.18,Math.pow(budget/Math.max(100,m.price),.38));
+const visibility=.055+.55*s.brand.awareness/100+.18*m.interest/100+.12*s.brand.reputation/100;
+const age=m.launch?Math.max(0,s.q-m.launch):0;
+const aging=Math.max(.28,1-age*.025);
+const overlap=Math.max(1,s.models.filter(x=>x.status==='active'&&x.design.body===m.design.body&&x.id!==m.id).length+1);
+const styleFit=m.design.style===seg+1?1.10:m.design.style===0?1.04:.95;
+let demand=b.volume/2*s.market[m.design.body][seg]*visibility*Math.pow(fit,1.6)*priceFit*aging*styleFit/Math.sqrt(overlap);
+if(concept)demand*=.15;
+if(s.difficulty==='Relaxed')demand*=1.2;if(s.difficulty==='Hard')demand*=.82;
+return Math.max(0,demand);
+}
+function forecast(s,m){let f=[0,1].map(i=>({name:segments[m.design.body][i][0],demand:salesPotential(s,m,i,m.status==='concept')}));return {groups:f.map(x=>({...x,low:Math.max(0,Math.floor(x.demand*.75)),high:Math.ceil(x.demand*1.25)})),total:Math.round(f.reduce((a,x)=>a+x.demand,0))}}
+function marketResearch(s,m){if(s.cash<RESEARCH_COST)throw Error('Insufficient cash.');s.cash-=RESEARCH_COST;s.forecast[m.id]={q:s.q,...forecast(s,m)}}
+function startResearch(s,key){let r=research[key];if(!r||available(s,key)||s.research.some(x=>x.key===key))throw Error('Research already available or queued.');if(r[3]&&!available(s,r[3]))throw Error('Research the prerequisite first.');if(s.cash<r[1])throw Error('Insufficient research funds.');s.cash-=r[1];if(r[2])s.research.push({key,due:s.q});else s.tech.push(key)}
+function reduceCost(s,cat){let n=s.costResearch[cat]||0;if(n>=5||s.research.some(x=>x.key==='cost:'+cat))throw Error('Already at limit or researching.');let cost=15000*(n+1);if(s.cash<cost)throw Error('Insufficient cash.');s.cash-=cost;s.research.push({key:'cost:'+cat,due:s.q})}
+function upgrade(s){let t=tiers[s.factory+1];if(!t)throw Error('Maximum facility.');if(s.cash<t[1])throw Error('Insufficient funds.');s.cash-=t[1];s.factory++}
+function setDept(s,dep,head,budget){if(!departments.includes(dep))throw Error('Unknown department.');let d=s.departments[dep];head=Math.floor(+head);budget=money(+budget);if(!Number.isFinite(head)||!Number.isFinite(budget)||head<0||budget<0)throw Error('Invalid department allocation.');
+const total=Object.entries(s.departments).reduce((a,[k,v])=>a+(k===dep?0:v.head),0)+head;if(total>tiers[s.factory][4])throw Error('Factory staff limit exceeded.');d.head=head;d.budget=budget;if(!head)d.morale=100}
+function marketing(s,moneyAmount,target){let amount=money(+moneyAmount);if(amount<0||!Number.isFinite(amount))throw Error('Invalid budget.');s.marketing={amount,target}}
+function show(s,m){if(s.show)throw Error('Already booked this quarter.');if(!m||m.status==='discontinued')throw Error('Choose a concept or active model.');if(s.cash<SHOW_COST)throw Error('Insufficient funds.');s.cash-=SHOW_COST;s.show=m.id}
+function finish(s,reason){s.phase=reason;s.campaignEnded=true;let assets=s.models.reduce((a,m)=>a+(m.inventory+m.queued+m.prototype)*m.cost,0);s.completed={company:s.company,difficulty:s.difficulty,reason,quarters:s.q,netWorth:money(s.cash+assets),sold:s.totalSold,revenue:s.revenue,brand:copy(s.brand),score:money(Math.max(0,s.cash+assets)+s.totalSold*100+s.brand.prestige*10000+s.brand.reputation*5000),date:new Date().toISOString()}}
+function continueEndless(s){if(s.phase!=='complete')throw Error('Only completed campaigns can continue.');s.phase='endless';s.q=CAMPAIGN+1}
+function bankrupt(s){if(stock(s)>0)return false;const active=s.models.filter(m=>m.status==='active');if(active.length)return s.cash<Math.min(...active.map(m=>m.cost));const fallback=defaultDraft({...s,seq:s.seq},'hatchback');fallback.name='Starter';for(const c of Object.values(fallback.configs))c.source='external';return s.cash<estimate(s,fallback).total}
+function advance(s){
+if(!['active','endless'].includes(s.phase))throw Error('Campaign ended.');const bill=Object.values(s.departments).reduce((a,d)=>a+(d.head?d.budget:0),0)+s.marketing.amount;
+if(bill>Math.max(0,s.cash))throw Error('Reduce quarterly budgets to fit available cash.');
+s.cash-=bill;let log=[],sales=0,revenue=0,deposits=0,refunds=0,production=0;
+for(let dep of departments){let d=s.departments[dep];if(d.head){let ratio=d.budget/(d.head*12500);d.morale=clamp(d.morale+(ratio<1?-18:8),0,100);if(d.morale<40){let leave=Math.max(1,Math.ceil(d.head*.2));d.head=Math.max(0,d.head-leave);log.push(dep+': '+leave+' employee(s) resigned.');d.morale=55}}}
+const mark=s.marketing.amount;let markTarget=s.models.find(m=>m.id===s.marketing.target);if(mark>0){let factor=1+Math.min(.45,s.departments.Marketing.head*.025)*s.departments.Marketing.morale/100;let gain=Math.log1p(mark/5000)*2.1*factor;s.brand.awareness=clamp(s.brand.awareness+gain,0,100);if(markTarget)markTarget.interest=clamp(markTarget.interest+gain*2.5,0,100);log.push('Marketing reached new customers.')}
+let shown=s.models.find(m=>m.id===s.show);if(shown){let quality=shown.stats.reduce((a,b)=>a+b,0)/7,gain=(3+quality/11)*(0.65+rng(s)*.9);s.brand.awareness=clamp(s.brand.awareness+gain,0,100);shown.interest=clamp(shown.interest+gain*3.6,0,100);if(shown.stats[0]>82||shown.stats[6]>80)s.brand.prestige=clamp(s.brand.prestige+gain*.3,0,100);log.push('Auto show: '+shown.name+' gained '+gain.toFixed(1)+' awareness.');}
+s.show=null;
+let done=s.research.filter(x=>x.due<=s.q);for(let r of done){if(r.key.startsWith('cost:')){let k=r.key.slice(5);s.costResearch[k]=(s.costResearch[k]||0)+1;for(const m of s.models){let e=estimate(s,m.design);m.cost=e.unit;m.work=e.work;}log.push(names[k]+' manufacturing cost research completed.')}else{s.tech.push(r.key);log.push(research[r.key][0]+' research finished.')}}s.research=s.research.filter(x=>x.due>s.q);
+for(let m of s.models){
+if(m.queued){m.inventory+=m.queued;production+=m.queued;m.queued=0}
+let delivered=0,retail=0,modelRev=0,recognized=0;
+if(m.status==='concept'){
+if(m.interest>2||shown===m){const count=Math.min(8,Math.max(0,Math.floor((salesPotential(s,m,0,true)+salesPotential(s,m,1,true))*(.7+rng(s)*.6))));if(count&&orderCount(m)<24){const n=Math.min(count,24-orderCount(m));let deposit=money(m.price*DEPOSIT);m.orders.push({qty:n,deposit,price:m.price,deadline:s.q+DEADLINE});deposits+=n*deposit;s.cash+=n*deposit;log.push(m.name+': '+n+' preorders received.')}}}
+if(m.status!=='concept'&&m.inventory>0){for(let o of m.orders){let n=Math.min(o.qty,m.inventory);if(n){o.qty-=n;m.inventory-=n;delivered+=n;let r=n*(o.price-o.deposit);modelRev+=r;recognized+=n*o.price;s.cash+=r;}}}
+m.orders=m.orders.filter(o=>{if(o.qty<=0)return false;if(s.q>=o.deadline){let refund=o.qty*o.deposit;s.cash-=refund;refunds+=refund;s.brand.reputation=clamp(s.brand.reputation-o.qty*2,0,100);log.push(m.name+': '+o.qty+' overdue preorder(s) refunded.');return false}return true});
+if(m.status!=='concept'&&m.inventory>0){let raw=(salesPotential(s,m,0)+salesPotential(s,m,1))*(.8+rng(s)*.4);let n=Math.min(m.inventory,Math.floor(raw)+(rng(s)<raw%1?1:0));if(m.status==='discontinued')n=Math.min(n,Math.ceil(raw*.35));retail=n;m.inventory-=n;let r=n*m.price;s.cash+=r;modelRev+=r;recognized+=r}
+let n=retail+delivered;if(n){m.sold+=n;s.totalSold+=n;sales+=n;m.revenue+=recognized;s.revenue+=recognized;revenue+=modelRev;let reliability=m.stats[2];s.brand.reputation=clamp(s.brand.reputation+Math.min(4,Math.sqrt(n)*.37)*(reliability>=55?1:-1),0,100);s.brand.awareness=clamp(s.brand.awareness+Math.min(1.8,Math.sqrt(n)*.2),0,100);if(m.stats[6]>=70||m.design.body==='supercar')s.brand.prestige=clamp(s.brand.prestige+Math.min(2,Math.sqrt(n)*.25),0,100);}
+m.interest=Math.max(0,m.interest-4);m.history.push({q:s.q,sold:n,revenue:modelRev,price:m.price,stock:m.inventory});}
+for(let k of Object.keys(s.market))for(let i=0;i<2;i++)s.market[k][i]=clamp(s.market[k][i]+(rng(s)-.5)*.075,.65,1.55);
+if(s.totalSold>=1&&!s.achievements.includes('First delivery'))s.achievements.push('First delivery');if(s.totalSold>=100&&!s.achievements.includes('Century of sales'))s.achievements.push('Century of sales');if(s.cash>=1000000&&!s.achievements.includes('Millionaire marque'))s.achievements.push('Millionaire marque');if(s.tech.length>=10&&!s.achievements.includes('Innovation leader'))s.achievements.push('Innovation leader');if(s.brand.prestige>=80&&!s.achievements.includes('Prestigious marque'))s.achievements.push('Prestigious marque');
+s.report={q:s.q,sales,revenue,deposits,refunds,production,expenses:bill,notes:log,cash:s.cash};s.history.push({...s.report,brand:copy(s.brand)});if(bankrupt(s))finish(s,'bankrupt');else if(s.q===CAMPAIGN&&!s.campaignEnded)finish(s,'complete');else s.q++;
+return s.report;
+}
+return{VERSION,START,CAMPAIGN,DEPOSIT,DEADLINE,SHOW_COST,RESEARCH_COST,bodies,stats,segments,engines,inductions,tuning,tunes,research,tiers,departments,categories,names,componentDefs,equip,clamp,money,copy,newState,defaultDraft,draftFor,available,component,estimate,prototype,launch,stock,capacity,workLimit,usedWork,queue,maxBatch,price,orderCount,forecast,marketResearch,startResearch,reduceCost,upgrade,setDept,marketing,show,finish,continueEndless,bankrupt,advance};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=GAME;
+'use strict';
+const CAR=(()=>{
+// Rear is left, front is right. Every silhouette owns its valid editable nodes.
+const forms={
+hatchback:[[[12,20],[25,13],[59,12],[85,26],[107,31],[119,36]],[[12,25],[32,13],[61,11],[88,25],[106,31],[120,37]],[[11,17],[24,12],[62,12],[84,27],[110,31],[121,36]]],
+sedan:[[[9,35],[26,34],[44,19],[63,16],[84,25],[108,31],[121,36]],[[9,36],[28,31],[47,17],[66,15],[85,25],[108,31],[121,36]],[[9,35],[28,35],[43,18],[64,17],[83,28],[112,32],[121,36]]],
+coupe:[[[9,37],[28,34],[45,20],[62,16],[80,26],[108,33],[122,38]],[[9,39],[24,35],[46,24],[64,19],[82,29],[110,35],[122,39]],[[9,36],[27,33],[43,20],[65,19],[79,27],[110,32],[122,37]]],
+suv:[[[10,26],[15,10],[52,9],[82,12],[95,26],[112,29],[122,35]],[[10,31],[27,17],[54,10],[80,14],[96,28],[113,31],[122,36]],[[9,20],[15,7],[52,7],[85,10],[96,27],[114,28],[122,34]]],
+pickup:[[[9,35],[53,35],[55,14],[72,12],[85,26],[112,32],[122,36]],[[9,35],[37,35],[42,14],[67,11],[87,27],[111,30],[122,35]],[[9,32],[35,32],[41,11],[67,9],[87,25],[112,28],[122,34]]],
+wagon:[[[9,26],[19,14],[52,13],[82,21],[96,29],[112,32],[122,36]],[[9,30],[29,16],[55,13],[82,23],[97,29],[112,32],[122,37]],[[9,24],[19,12],[54,12],[81,24],[97,29],[113,32],[122,36]]],
+convertible:[[[9,37],[28,36],[43,33],[62,34],[78,22],[106,33],[122,37]],[[9,36],[30,35],[46,31],[64,32],[79,20],[108,32],[122,36]],[[9,35],[28,34],[45,31],[62,32],[80,22],[110,32],[122,36]]],
+supercar:[[[7,40],[25,35],[43,26],[61,18],[81,29],[108,35],[123,39]],[[7,38],[28,34],[45,23],[62,17],[82,27],[108,32],[123,37]],[[7,40],[24,37],[46,24],[64,19],[85,30],[111,34],[124,39]]]
+};
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function geometry(d){
+let p=(forms[d.body]||forms.sedan)[+d.style||0].map(([x,y])=>[x,y]);
+const long=['sedan','coupe','supercar','convertible'].includes(d.body);
+let idx=long?{rear:1,C:2,B:3,A:4,hood:5}:d.body==='hatchback'?{C:1,B:2,A:3,hood:4}:{C:1,B:2,A:3,hood:5};
+if(d.body==='pickup')idx={...(d.style===0?{}:{C:2}),B:3,A:4,hood:5};
+if(d.body==='convertible')idx={rear:1,A:4,hood:5};
+let anchors={};for(const [k,i] of Object.entries(idx)){let v=clamp(Number(d.geometry?.[k])||0,-4,4);p[i][1]+=v;anchors[k]={x:p[i][0],y:p[i][1]}}
+return {p,anchors}
+}
+function shade(hex,f){let n=parseInt((/^#[a-fA-F0-9]{6}$/.test(hex)?hex:'#527f98').slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(x=>Math.round(clamp(f>0?x+(255-x)*f:x*(1+f),0,255)).toString(16).padStart(2,'0')).join('')}
+function draw(canvas,d,handles=false){
+if(!canvas||!d)return;let ctx=canvas.getContext('2d');if(!ctx)return;
+canvas.width=128;canvas.height=64;ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,128,64);
+const {p,anchors}=geometry(d),tall=['pickup','suv'].includes(d.body),ax=[28,99],cy=50,r=tall?10:9,pin=d.paint||'#527f98',lo=shade(pin,-.4),mid=shade(pin,-.18),hi=shade(pin,.35),trim={Chrome:'#bdc9cd','Gloss black':'#161c22','Body color':pin,Bronze:'#b39b63'}[d.trim]||'#bdc9cd';
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const poly=(ps,c)=>{ctx.fillStyle=c;for(let y=Math.floor(Math.min(...ps.map(v=>v[1])));y<Math.ceil(Math.max(...ps.map(v=>v[1])));y++){let a=[];for(let i=0;i<ps.length;i++){let [x1,y1]=ps[i],[x2,y2]=ps[(i+1)%ps.length];if((y1<=y+.5&&y2>y+.5)||(y2<=y+.5&&y1>y+.5))a.push(x1+(y+.5-y1)*(x2-x1)/(y2-y1))}a.sort((a,b)=>a-b);for(let i=0;i+1<a.length;i+=2)rect(a[i],y,Math.round(a[i+1])-Math.round(a[i]),1,c)}};
+function line(x,y,X,Y,c){x=Math.round(x);y=Math.round(y);X=Math.round(X);Y=Math.round(Y);let dx=Math.abs(X-x),sx=x<X?1:-1,dy=-Math.abs(Y-y),sy=y<Y?1:-1,e=dx+dy;while(true){rect(x,y,1,1,c);if(x===X&&y===Y)break;let z=2*e;if(z>=dy){e+=dy;x+=sx}if(z<=dx){e+=dx;y+=sy}}}
+function disk(x,y,rad,c,cap=100){for(let dy=-rad;dy<=Math.min(rad,cap-y);dy++){let w=Math.floor(Math.sqrt(rad*rad-dy*dy));rect(x-w,y+dy,2*w+1,1,c)}}
+rect(12,60,105,1,'#0d131b99');rect(19,61,91,1,'#0d131b55');
+let shape=[...p,[124,42],[122,49],[8,49],[5,44],[5,p[0][1]+6]];
+poly(shape,'#10171d');poly(shape.map(([x,y],i)=>[x+(x<64?1:-1),y+(i<p.length?1:-1)]),pin);
+poly([...p.map(([x,y])=>[x,y+1]),[122,40],[100,40],[20,40],[7,42]],shade(pin,.14));
+poly([[7,43],[121,42],[121,48],[9,48]],mid);line(10,41,116,40,hi);
+let a=anchors.A,b=anchors.B,c=anchors.C;
+if(d.body==='convertible'){line(a.x,a.y,a.x-5,36,trim);line(a.x+1,a.y,a.x+10,36,'#94b7c8');poly([[a.x,a.y+2],[a.x+7,34],[a.x-4,34]],'#5b7d93');}
+else{
+let left=c?{x:c.x,y:c.y}:d.body==='pickup'?{x:p[2][0],y:p[2][1]}:{x:p[1][0],y:p[1][1]};
+if(a&&b&&left){let wins=[[left.x+3,left.y+3],[b.x,b.y+3],[a.x-1,a.y+3],[Math.min(103,a.x+6),37],[left.x+1,37]];if(d.body==='sedan'||d.body==='coupe'||d.body==='supercar')wins[4]=[left.x-6,37];poly(wins,'#1d2e3c');poly(wins.map(([x,y])=>[x+(x<(a.x+left.x)/2?1:-1),y+1]),'#577386');for(let i=0;i<wins.length;i++)line(...wins[i],...wins[(i+1)%wins.length],trim);line(b.x,b.y+3,b.x+1,37,'#1a242d');line(b.x+1,b.y+3,b.x+2,37,'#1a242d');line(left.x+6,left.y+5,left.x+1,35,'#8caabc');}
+}
+if(d.body==='pickup'){let x=d.style===0?53:37;line(10,p[1][1],x,p[1][1],trim);line(x,p[1][1],x,47,lo)}
+if(b&&d.body!=='coupe'&&d.body!=='supercar'){line(b.x,38,b.x,47,lo);rect(b.x-8,40,4,1,trim)}
+if(a){line(a.x+4,38,a.x+1,47,lo);rect(a.x-6,40,4,1,trim);rect(a.x+4,35,4,2,trim)}
+let front=p[p.length-1][1],rear=p[0][1];
+if(d.front==='Sport'){poly([[116,42],[124,41],[125,49],[114,49],[109,47]],'#151d24');rect(117,44,7,2,'#080d13')}
+else if(d.front==='Luxury'){rect(116,44,7,2,trim)}
+else if(d.front==='Rugged'){rect(116,42,9,7,'#28333c');rect(118,47,7,2,'#82909a')}
+else rect(118,43,5,3,lo);
+if(d.rear==='Diffuser'){poly([[5,43],[14,45],[18,49],[5,49]],'#152028');rect(6,47,6,2,trim)}
+else if(d.rear==='Chrome'){rect(5,45,10,2,trim)}
+else if(d.rear==='Rugged'){rect(4,43,10,6,'#28333c')}
+else rect(5,44,7,3,lo);
+rect(7,clamp(rear+5,34,40),5,2,'#e65257');
+if(d.lights==='Rectangular')rect(117,Math.min(40,front+1),5,4,'#d4eaf4');
+else if(d.lights==='Classic dual'){rect(115,Math.min(40,front+1),3,3,'#efe1b3');rect(120,Math.min(40,front+1),2,3,'#efe1b3')}
+else{rect(113,Math.min(40,front+1),9,1,'#e6f5ff');if(d.lights==='Split LED')rect(117,Math.min(43,front+4),5,1,'#b1d9ee')}
+line(40,47,87,47,trim);
+for(let x of ax){let f=d.fenders||'Standard',fr=r+(f==='Widebody'?4:f==='Standard'?1:2);disk(x,cy,fr,f==='Black cladding'?'#303941':f==='Standard'?lo:hi,49);disk(x,cy,r+1,'#111820',49);disk(x,cy,r,'#11161c');disk(x,cy,r-1,'#303740');disk(x,cy,r-2,'#1a2027');let wr=d.wheels==='Off-road'?r-5:r-3;disk(x,cy,wr,'#9aa8b0');disk(x,cy,wr-1,'#303d48');if(d.wheels==='Aero disc'){disk(x,cy,wr-1,'#a7b1b8');line(x-wr+1,cy,x+wr-1,cy,'#626f7c')}else{let spokes=d.wheels==='Mesh'?12:d.wheels==='Off-road'?8:5;for(let i=0;i<spokes;i++){let a=i*2*Math.PI/spokes;line(x,cy,x+Math.cos(a)*(wr-1),cy+Math.sin(a)*(wr-1),d.wheels==='Off-road'?'#b2a27e':'#d1dce0')}}disk(x,cy,1,'#c9d3d9')}
+let sy=anchors.rear?.y??p[0][1],sx=anchors.rear?.x??p[0][0];if(d.spoiler==='Lip'){rect(Math.max(6,sx-12),sy-1,13,2,trim)}else if(d.spoiler==='Wing'){let x=Math.max(8,sx-12);rect(x,sy-7,19,2,trim);rect(x+3,sy-5,2,5,trim);rect(x+14,sy-5,2,5,trim)}else if(d.spoiler==='Roof'){let c=anchors.C||anchors.B||anchors.A;if(c){rect(Math.max(5,c.x-9),c.y-1,12,2,trim);rect(c.x-3,c.y+1,2,2,trim)}}
+if(handles){for(let [k,v] of Object.entries(anchors)){disk(v.x,v.y,3,'#131c25');disk(v.x,v.y,2,'#f2cf84');ctx.fillStyle='#fff';ctx.font='4px sans-serif';ctx.textAlign='center';ctx.fillText(k==='hood'?'H':k==='rear'?'R':k,v.x,v.y-5)}}
+}
+return{geometry,draw};
+})();
+'use strict';
+(()=>{
+const G=GAME, $=s=>document.querySelector(s), root=$('#app'), KEY='motori-imperiale-v1', BACK=KEY+':backup', LB=KEY+':leaderboard', UNLOCK=KEY+':unlock';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n||0)).toLocaleString('en-US'), num=n=>Math.round(n||0).toLocaleString('en-US'), pct=n=>Math.round(n)+'%';
+const labelQ=q=>'Year '+Math.ceil(q/4)+' · Q'+((q-1)%4+1);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const safeGet=k=>{try{return localStorage.getItem(k)}catch{return null}},safeSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+function validate(x){if(!x||x.version!==G.VERSION||!Number.isFinite(x.cash)||!Number.isInteger(x.q)||x.q<1||!G.tiers[x.factory]||!Array.isArray(x.models)||!Array.isArray(x.tech)||!Array.isArray(x.research)||!Array.isArray(x.history)||!Array.isArray(x.achievements)||!x.brand||!x.departments||!x.marketing||!x.parts||!x.market||!x.costResearch||!x.forecast||!['active','endless','complete','bankrupt','abandoned'].includes(x.phase))throw Error('Invalid or unsupported save file.');
+for(let k of ['awareness','reputation','prestige'])if(!Number.isFinite(x.brand[k]))throw Error('Invalid brand data.');
+for(let d of G.departments)if(!x.departments[d]||!Number.isInteger(x.departments[d].head)||!Number.isFinite(x.departments[d].budget))throw Error('Invalid staff data.');
+const ids=new Set();for(let m of x.models){if(!m.id||ids.has(m.id)||!m.design||!G.bodies[m.design.body]||!Array.isArray(m.stats)||m.stats.length!==7||!Array.isArray(m.orders)||!Array.isArray(m.history)||!['active','concept','discontinued'].includes(m.status)||!['cost','price','work','inventory','queued','prototype','sold','revenue'].every(k=>Number.isFinite(m[k])&&m[k]>=0))throw Error('Invalid model data.');ids.add(m.id);G.estimate(x,m.design)}
+if(x.draft)G.estimate(x,x.draft);for(let k of Object.keys(G.bodies))if(!Array.isArray(x.market[k])||x.market[k].length!==2)throw Error('Invalid market data.');return x}
+let state=null,tab='Overview',notice='',error=false,selected='',researchFilter='All',stored=false;
+function load(){for(let key of [KEY,BACK]){try{let raw=safeGet(key);if(raw){let p=JSON.parse(raw);return validate(p)}}catch{}}return null}
+state=load();if(state)selected=state.models[0]?.id||'';
+function save(){if(!state)return;const raw=JSON.stringify(state),old=safeGet(KEY);if(old&&old!==raw){try{validate(JSON.parse(old));safeSet(BACK,old)}catch{}}stored=safeSet(KEY,raw)}
+function logCompletion(){if(!state.completed)return;let list=[];try{list=JSON.parse(safeGet(LB)||'[]')}catch{}if(!Array.isArray(list))list=[];if(!list.some(x=>x.date===state.completed.date)){list.push(state.completed);list.sort((a,b)=>b.score-a.score);safeSet(LB,JSON.stringify(list.slice(0,25)))}if(state.completed.reason==='complete')safeSet(UNLOCK,'yes')}
+function flash(t,e=false){notice=t;error=e}
+function action(fn,msg){try{fn();save();if(msg)flash(msg)}catch(e){flash(e.message,true)}render()}
+const button=(txt,act,cls='',extra='')=>'<button type="button" class="'+cls+'" data-act="'+act+'" '+extra+'>'+esc(txt)+'</button>';
+const field=(label,html)=>'<label class="field"><span>'+esc(label)+'</span>'+html+'</label>';
+const opt=(value,list)=>list.map(x=>{const a=typeof x==='string'?[x,x]:x;return '<option value="'+esc(a[0])+'"'+(String(a[0])===String(value)?' selected':'')+'>'+esc(a[1])+'</option>'}).join('');
+const select=(key,value,options,attrs='')=>'<select data-field="'+esc(key)+'" '+attrs+'>'+opt(value,options)+'</select>';
+const input=(key,value,min=0,max=100000000,step=1,attrs='')=>'<input data-field="'+esc(key)+'" type="number" inputmode="decimal" min="'+min+'" max="'+max+'" step="'+step+'" value="'+esc(value)+'" '+attrs+'>';
+const info=(a,b)=>'<div class="pair"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>';
+const stat=(a,b)=>'<div class="metric"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>';
+const tag=a=>'<span class="tag">'+esc(a)+'</span>';
+const section=(title,content)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+content+'</section>';
+function statsHtml(values){return '<div class="rating-list">'+G.stats.map((n,i)=>'<div class="rating"><span>'+n+'</span><div class="track"><div style="width:'+G.clamp(values[i],0,100)+'%"></div></div><b>'+values[i]+'</b></div>').join('')+'</div>'}
+function header(){return '<header><a class="hub-return" href="../">← Arcade</a><div class="mast"><div class="brand-mark">MI</div><div><div class="eyebrow">MOTORI IMPERIALE</div><h1>'+esc(state.company)+'</h1></div><button type="button" class="icon-button" data-act="data" aria-label="Save and backup settings">⚙</button></div><div class="topline">'+stat('Available cash',fmt(state.cash))+stat('Quarter',labelQ(state.q))+'</div><div class="brandstats">'+Object.entries(state.brand).map(([k,v])=>'<div><span>'+cap(k)+'</span><strong>'+Math.round(v)+'</strong><div class="track"><i style="width:'+G.clamp(v,0,100)+'%"></i></div></div>').join('')+'</div></header>'}
+function nav(){return '<nav aria-label="Departments">'+['Overview','Studio','Factory','Research','Market','Business','Records'].map(x=>'<button type="button" data-tab="'+x+'" class="'+(tab===x?'active':'')+'">'+x+'</button>').join('')+'</nav>'}
+function quarterReport(){let r=state.report;if(!r||!r.q)return '<p class="muted">Your first quarterly report will appear here.</p>';return '<div class="metrics">'+stat('Units sold',num(r.sales))+stat('Units produced',num(r.production))+stat('Cash sales / balances',fmt(r.revenue))+stat('Preorder deposits',fmt(r.deposits))+stat('Operating spend',fmt(r.expenses))+stat('Refunds',fmt(r.refunds))+'</div>'+(r.notes?.length?'<ul class="report">'+r.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')}
+function overview(){let facility=G.tiers[state.factory];return '<div class="section-head"><h2>Company overview</h2>'+tag(state.phase==='endless'?'Endless':'Campaign')+'</div>'+section('Your factory','<div class="facility"><div class="facility-icon">▥</div><div><h3>'+esc(facility[0])+'</h3><p class="muted">Tier '+(state.factory+1)+' of '+G.tiers.length+'</p></div></div><div class="metrics">'+stat('Storage',G.stock(state)+' / '+G.capacity(state))+stat('Production points left',num(G.workLimit(state)-G.usedWork(state)))+stat('Models',state.models.length)+stat('Lifetime deliveries',num(state.totalSold))+'</div>')+section('Quarterly report',quarterReport())+(!state.models.length?section('First vehicle','<p>Design your body, choose its engineering components, and construct a first vehicle. Then launch it or present the concept at an auto show.</p>'+button('Open design studio','gotoStudio','primary')):'')+section('Campaign progress','<div class="pair"><span>'+labelQ(state.q)+'</span><strong>'+Math.min(G.CAMPAIGN,state.q-1)+' / '+G.CAMPAIGN+' completed</strong></div><div class="track large"><div style="width:'+Math.min(100,(state.q-1)/G.CAMPAIGN*100)+'%"></div></div>')}
+function designFields(d){
+const styles=G.bodies[d.body].styles;
+return '<div class="section-head"><h2>Exterior design</h2>'+tag('Stage 1 / 3')+'</div><div class="vehicle-stage"><div class="stage-over"><span>'+esc(G.bodies[d.body].label)+' · '+esc(styles[d.style])+'</span><span>128px sprite</span></div><canvas id="designer" class="car" aria-label="Vehicle exterior and draggable control points"></canvas></div><p class="muted">Drag the gold handles vertically. Appearance edits never change market demand or engineering ratings.</p><div class="form-grid">'+field('Model name','<input data-field="draft-name" maxlength="48" placeholder="Name your model" value="'+esc(d.name)+'">')+field('Body style',select('body',d.body,Object.entries(G.bodies).map(([k,v])=>[k,v.label])))+field('Substyle',select('style',d.style,styles.map((x,i)=>[i,x])))+field('Paint','<input type="color" data-field="paint" value="'+esc(d.paint)+'">')+field('Wheels',select('wheels',d.wheels,['Five-spoke','Mesh','Aero disc','Off-road']))+field('Front bumper',select('front',d.front,['Standard','Sport','Luxury','Rugged']))+field('Rear bumper',select('rear',d.rear,['Standard','Diffuser','Chrome','Rugged']))+field('Fenders',select('fenders',d.fenders,['Standard','Body-color flares','Black cladding','Widebody']))+field('Spoiler',select('spoiler',d.spoiler,['None','Lip','Wing','Roof']))+field('Trim finish',select('trim',d.trim,['Chrome','Gloss black','Body color','Bronze']))+field('Headlights',select('lights',d.lights,['Slim LED','Rectangular','Classic dual','Split LED']))+'</div><div class="section-head"><h3>Geometry</h3>'+button('Reset shape','resetGeometry','small')+'</div><div class="form-grid">'+Object.keys(CAR.geometry(d).anchors).map(k=>field(({A:'A-pillar',B:'B-pillar',C:'C-pillar',rear:'Rear deck',hood:'Hood'})[k],'<input type="range" min="-4" max="4" step="1" data-field="geom:'+k+'" value="'+(d.geometry[k]||0)+'">')).join('')+'</div><div class="split">'+button('Cancel draft','discardDraft','ghost')+button('Engineering →','toEngineering','primary')+'</div>';
+}
+function lockedLabel(k,s){return G.available(state,k)?s:s+' · Research / source'}
+function compOptions(cat){return Object.entries(G.componentDefs[cat]||G.equip[cat]).map(([n,v])=>[n,lockedLabel(v[2],n)])}
+function engineeringFields(d){
+let i=d.step,cat=G.categories[i],c=d.configs[cat],e=G.estimate(state,d),part=e.parts[i];
+let h='<div class="section-head"><h2>Engineering</h2>'+tag('Stage 2 / 3')+'</div><div class="stepbar">'+G.categories.map((k,j)=>'<button data-act="step" data-index="'+j+'" class="'+(j===i?'active':'')+'">'+(j+1)+' '+G.names[k]+'</button>').join('')+'</div><h3>'+G.names[cat]+'</h3><div class="form-grid">';
+const cf=(key,label,options)=>field(label,select('comp:'+key,c[key],options));
+if(cat==='chassis'){h+=field('Size class',select('size',d.size,G.bodies[d.body].sizes))+cf('architecture','Architecture',compOptions('architecture'))+cf('material','Material',compOptions('material'))}
+else if(cat==='engine'){h+=cf('mode','Powertrain',['Combustion','Electric','Hybrid']);
+if(c.mode!=='Electric'){let conf=G.engines[c.configuration];h+=cf('configuration','Configuration',Object.entries(G.engines).map(([n,v])=>[n,lockedLabel(v[4],n)]))+field('Displacement (L)',input('comp:displacement',c.displacement,conf[0],conf[1],.1))+cf('induction','Induction',Object.entries(G.inductions).map(([n,v])=>[n,lockedLabel(v[2],n)]))+cf('tune','Tuning',G.tuning.map((x,j)=>[j,x]));}
+if(c.mode==='Electric'){h+=cf('motors','Motor count',[1,2,3,4].map(n=>[n,lockedLabel('ev'+n,n+' motor'+(n>1?'s':''))]))+field('Power per motor (kW)',input('comp:motorPower',c.motorPower,60,300,10))+field('Battery capacity (kWh)',input('comp:battery',c.battery,30,150,5))}
+if(c.mode==='Hybrid'){h+=cf('hybrid','Hybrid system',[['Mild hybrid',lockedLabel('hybridMild','Mild hybrid')],['Full hybrid',lockedLabel('hybridFull','Full hybrid')],['Plug-in hybrid',lockedLabel('hybridPlug','Plug-in hybrid')],['Performance hybrid',lockedLabel('hybridPerformance','Performance hybrid')]])}
+}else{h+=cf('type','Component',compOptions(cat));if(cat==='transmission'){let [,,,min,max]=G.componentDefs.transmission[c.type];if(max>1)h+=field('Gear count',input('comp:gears',c.gears,min,max,1))}if(cat==='suspension')h+=cf('tune','Tuning',['Comfort','Balanced','Sport','Off-road'])}
+h+=cf('source','Source',[['own','In-house development'],['external','External supplier']])+'</div><div class="metrics">'+stat('Unit cost',fmt(part.unit))+stat('New development',fmt(part.dev))+'</div>';
+if(part.locked.length)h+='<p class="warning">Requires '+part.locked.map(k=>esc(G.research[k]?.[0]||k)).join(', ')+'. Choose an external supplier or research first.</p>';
+if(part.own&&!part.dev)h+='<p class="success">Reusable component blueprint already developed.</p>';
+if(part.hp)h+=info('Power and torque',part.hp+' hp · '+part.torque+' Nm');
+h+='<div class="split">'+button(i===0?'← Exterior':'← Previous',i===0?'toDesign':'prevStep','ghost')+button(i===G.categories.length-1?'Review prototype →':'Next component →',i===G.categories.length-1?'toPrototype':'nextStep','primary')+'</div>';
+return h;
+}
+function prototypeFields(d){let e=G.estimate(state,d);return '<div class="section-head"><h2>Prototype construction</h2>'+tag('Stage 3 / 3')+'</div><div class="vehicle-stage"><canvas class="car model-car" data-draft="true" aria-label="Prototype exterior"></canvas></div><h3>'+esc(d.name||'Unnamed model')+'</h3>'+statsHtml(e.stats)+info('Power / torque',e.hp+' hp / '+e.torque+' Nm')+info('Development',fmt(e.dev))+info('Design and tooling',fmt(e.designCost))+info('First vehicle',fmt(e.unit))+info('Total upfront',fmt(e.total))+info('Production points per unit',e.work)+(!e.valid?'<p class="warning">Incompatible powertrain or chassis selection.</p>':'')+(e.locked.length?'<p class="warning">Research or externally source locked components.</p>':'')+'<div class="split">'+button('← Engineering','toEngineering','ghost')+button('Build prototype','buildPrototype','primary')+'</div>'}
+function studio(){if(state.draft){let d=state.draft;return section('Vehicle project',d.stage==='design'?designFields(d):d.stage==='engineering'?engineeringFields(d):prototypeFields(d))}
+return '<div class="section-head"><h2>Vehicle studio</h2>'+button('New vehicle','newDraft','primary')+'</div>'+(!state.models.length?section('No designs yet','<p class="muted">Create your first vehicle from a blank design.</p>'):'<div class="stack">'+state.models.map(modelCard).join('')+'</div>')}
+function modelCard(m){let badge=cap(m.status);return '<article class="panel model"><div class="section-head"><h3>'+esc(m.name)+'</h3>'+tag(badge)+'</div><div class="carstrip"><canvas class="car model-car" data-model="'+esc(m.id)+'" aria-label="'+esc(m.name)+' side profile"></canvas></div><div class="muted">'+esc(G.bodies[m.design.body].label)+' · Generation '+m.generation+' · '+m.hp+' hp</div><div class="metrics">'+stat('Price',fmt(m.price))+stat('Unit cost',fmt(m.cost))+stat('Delivered',num(m.sold))+stat('Preorders',num(G.orderCount(m)))+'</div><div class="model-actions">'+button('Details','modelDetail','', 'data-id="'+m.id+'"')+(m.status==='concept'?button('Launch','launch','primary','data-id="'+m.id+'"'):m.status==='active'?button('Production','gotoFactory','primary','data-id="'+m.id+'"'):'')+'</div></article>'}
+function factory(){let list=state.models.filter(m=>m.status==='active'||m.status==='discontinued');return '<div class="section-head"><h2>Factory</h2>'+tag(G.tiers[state.factory][0])+'</div>'+section('Capacity','<div class="metrics">'+stat('Storage',G.stock(state)+' / '+G.capacity(state))+stat('Production points',G.usedWork(state)+' / '+G.workLimit(state))+'</div>'+info('Next facility',G.tiers[state.factory+1]?.[0]||'Maximum facility')+(G.tiers[state.factory+1]?button('Upgrade · '+fmt(G.tiers[state.factory+1][1]),'upgrade','primary'):'') )+(!list.length?section('No production models','<p>Launch a completed concept in the Studio to begin production.</p>'):list.map(m=>section(m.name,'<div class="metrics">'+stat('In inventory',m.inventory)+stat('Queued',m.queued)+stat('Per unit',fmt(m.cost))+stat('Work per unit',m.work)+stat('Preorders',G.orderCount(m))+'</div>'+(m.status==='active'?'<div class="form-grid">'+field('Build quantity','<input type="number" min="1" max="'+G.maxBatch(state,m)+'" value="'+Math.min(1,G.maxBatch(state,m))+'" data-qty="'+m.id+'" >')+field('Available to build','<div class="readonly">'+G.maxBatch(state,m)+'</div>')+'</div>'+button('Queue production','queue','primary','data-id="'+m.id+'"'):'<p class="muted">Discontinued: existing stock remains available for sale.</p>'))).join(''))}
+const groups={Engines:['supercharger','i5','flat4','flat6','v10','v12','v16','twinTurbo','twincharged','quadTurbo'],Electric:['ev1','ev2','ev3','ev4','hybridMild','hybridFull','hybridPlug','hybridPerformance'],Chassis:['carbon','composite','monocoque'],Components:['dualClutch','advancedAuto','sequential','multiLink','air','active','performanceBrakes','ceramic','luxury','bespoke']};
+function research(){let groupHtml=Object.entries(groups).filter(([k])=>researchFilter==='All'||researchFilter===k).map(([k,keys])=>section(k,keys.map(key=>{let r=G.research[key],unlocked=G.available(state,key),queued=state.research.some(x=>x.key===key),blocked=r[3]&&!G.available(state,r[3]);return '<div class="research-row"><div><strong>'+esc(r[0])+'</strong><p class="muted">'+(unlocked?'Available':queued?'Completes next quarter':blocked?'Requires '+esc(G.research[r[3]][0]):fmt(r[1])+' · '+(r[2]?'1 quarter':'Immediate'))+'</p></div>'+(unlocked?tag('Unlocked'):queued?tag('Queued'):button('Research','research','small', 'data-key="'+key+'" '+(blocked?'disabled':'')))+'</div>'}).join(''))).join('');
+return '<div class="section-head"><h2>Research & development</h2></div>'+field('Research category',select('research-filter',researchFilter,['All',...Object.keys(groups),'Cost reductions']))+(researchFilter==='Cost reductions'||researchFilter==='All'?section('Manufacturing cost reductions',G.categories.map(k=>'<div class="research-row"><div><strong>'+G.names[k]+'</strong><p class="muted">Level '+(state.costResearch[k]||0)+' / 5 · '+fmt(15000*((state.costResearch[k]||0)+1))+'</p></div>'+button('Research','costResearch','small','data-key="'+k+'" '+((state.costResearch[k]||0)>=5||state.research.some(x=>x.key==='cost:'+k)?'disabled':''))+'</div>').join('')):'')+groupHtml+section('Reusable components',Object.keys(state.parts).length?Object.values(state.parts).map(p=>'<div class="pair"><span>'+esc(G.names[p.category])+'</span><strong>'+esc(p.description)+'</strong></div>').join(''):'<p class="muted">Developing an in-house component saves its blueprint for your future vehicles.</p>')}
+const rivals=[['Vallier Motorworks',['Vallier C4','Vallier Vantage','Vallier Crown']],['Aureon Automotive',['Aureon Terra','Aureon Luma','Aureon Swift']],['Rocca Performance',['Rocca Folgore','Rocca GT','Rocca Strada']],['Northline Motors',['Northline Trek','Northline Range','Northline Ridge']]];
+function market(){return '<div class="section-head"><h2>Global market</h2>'+tag('16 demographics')+'</div>'+section('Demand trends',Object.entries(G.bodies).map(([k,b])=>'<div class="market-row"><b>'+b.label+'</b>'+G.segments[k].map((v,i)=>'<div class="trend"><span>'+v[0]+'</span><div class="track"><i style="width:'+G.clamp(state.market[k][i]/1.55*100,0,100)+'%"></i></div><span>'+Math.round(state.market[k][i]*100)+'</span></div>').join('')+'</div>').join(''))+section('Market research',state.models.length?state.models.map(m=>'<div class="research-row"><div><strong>'+esc(m.name)+'</strong><p class="muted">'+(state.forecast[m.id]?state.forecast[m.id].groups.map(g=>g.name+': '+g.low+'–'+g.high).join(' · ')+' ('+labelQ(state.forecast[m.id].q)+')':'No paid forecast')+'</p></div>'+button('Research '+fmt(G.RESEARCH_COST),'forecast','small','data-id="'+m.id+'"')+'</div>').join(''):'<p class="muted">Create a prototype to commission model-specific market research before production.</p>')+section('Competitors',rivals.map(([name,lineup],i)=>'<div class="market-row"><strong>'+name+'</strong><p class="muted">'+lineup.join(' · ')+'</p>'+info('Most popular',lineup[(Math.floor(state.q/5)+i)%lineup.length])+'</div>').join(''))}
+function business(){let facility=G.tiers[state.factory];return '<div class="section-head"><h2>Business</h2></div>'+section('Quarterly marketing','<div class="form-grid">'+field('Budget ($)',input('marketing-amount',state.marketing.amount,0,100000000,1000))+field('Focus',select('marketing-target',state.marketing.target,[['brand','Company awareness'],...state.models.filter(m=>m.status!=='discontinued').map(m=>[m.id,m.name])]))+'</div>'+button('Save marketing budget','saveMarketing','primary')+'<p class="muted">Publicity increases with spending, with diminishing returns.</p>')+section('Auto show',state.show?'<p class="success">Booked: '+esc(state.models.find(m=>m.id===state.show)?.name)+'</p>':state.models.some(m=>m.status!=='discontinued')?'<div class="form-grid">'+field('Vehicle',select('show-model',state.models.find(m=>m.status!=='discontinued').id,state.models.filter(m=>m.status!=='discontinued').map(m=>[m.id,m.name])))+field('Cost','<div class="readonly">'+fmt(G.SHOW_COST)+'</div>')+'</div>'+button('Book auto show','show','primary'):'<p class="muted">Develop a concept or launch a vehicle before booking a show.</p>')+section('Employees',info('Facility staff limit',facility[4])+G.departments.map(dep=>{let d=state.departments[dep];return '<div class="department"><div class="section-head"><h3>'+dep+'</h3>'+tag(d.head?Math.round(d.morale)+'% morale':'Founder-led')+'</div><div class="form-grid">'+field('Headcount',input('dept-head:'+dep,d.head,0,facility[4],1))+field('Quarterly budget',input('dept-budget:'+dep,d.budget,0,100000000,1000))+'</div>'+info('Recommended wages and resources',fmt(d.head*12500))+button('Apply staffing','department','small','data-key="'+dep+'"')+'</div>'}).join(''))}
+function records(){let list=[];try{list=JSON.parse(safeGet(LB)||'[]')}catch{}return '<div class="section-head"><h2>Company records</h2></div>'+section('Lifetime performance','<div class="metrics">'+stat('Vehicles delivered',num(state.totalSold))+stat('Lifetime sales value',fmt(state.revenue))+stat('Cash',fmt(state.cash))+stat('Research unlocked',state.tech.length)+'</div>')+section('Achievements',state.achievements.length?state.achievements.map(x=>'<div class="achievement">◆ '+esc(x)+'</div>').join(''):'<p class="muted">No achievements earned yet.</p>')+section('Quarterly history',state.history.length?'<div class="scroll-table"><table><thead><tr><th>Quarter</th><th>Units</th><th>Receipts</th><th>Cash</th></tr></thead><tbody>'+state.history.slice().reverse().map(r=>'<tr><td>'+labelQ(r.q)+'</td><td>'+num(r.sales)+'</td><td>'+fmt(r.revenue)+'</td><td>'+fmt(r.cash)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">No completed quarters.</p>')+section('Leaderboard',list.length?list.map((x,i)=>'<div class="pair"><span>'+(i+1)+'. '+esc(x.company)+' · '+esc(x.difficulty)+'</span><strong>'+num(x.score)+'</strong></div>').join(''):'<p class="muted">Completed campaign records appear here.</p>')+section('Save & backups',button('Export save','export','primary')+button('Import save','import','')+button('Abandon campaign','abandon','danger'))}
+function resultPage(){let c=state.completed;return '<div class="panel result"><div class="eyebrow">CAMPAIGN RESULT</div><h2>'+({complete:'Ten years complete',bankrupt:'Company bankrupt',abandoned:'Campaign abandoned'}[state.phase]||'Campaign complete')+'</h2><div class="score">'+num(c?.score||0)+'</div><div class="muted">Final score</div><div class="metrics">'+stat('Net worth',fmt(c?.netWorth))+stat('Vehicles sold',num(c?.sold))+stat('Lifetime sales value',fmt(c?.revenue))+stat('Prestige',Math.round(state.brand.prestige))+'</div>'+button('Export completed run','exportCompleted','primary')+(state.phase==='complete'?button('Continue endless','endless',''):'')+button('Start new campaign','restart','ghost')+'</div>'}
+function startPage(){let unlocked=safeGet(UNLOCK)==='yes';root.innerHTML='<div class="welcome"><a class="hub-return" href="../">← Arcade</a><div class="brand-mark big">MI</div><div class="eyebrow">MOTORI IMPERIALE</div><h1>Build your marque.</h1><p>Design, engineer, manufacture and sell your own automobiles over ten years.</p><section class="panel">'+field('Company name','<input id="company-name" maxlength="45" value="Imperiale Automotive">')+(unlocked?field('Difficulty','<select id="difficulty">'+opt('Standard',['Relaxed','Standard','Hard'])+'</select>'):'<p class="muted">Standard difficulty · 40 quarters</p>')+button('Establish company','start','primary')+button('Import existing save','import','ghost')+'</section></div>'}
+function render(){
+if(!state){startPage();return}
+const ended=!['active','endless'].includes(state.phase);
+const panels={Overview:overview,Studio:studio,Factory:factory,Research:research,Market:market,Business:business,Records:records};
+root.innerHTML=header()+(ended?'':nav())+(notice?'<div class="notice '+(error?'bad':'')+'" role="status">'+esc(notice)+button('×','dismissNotice','notice-close')+'</div>':'')+'<main>'+(ended?resultPage():(panels[tab]||overview)())+'</main>'+(ended?'':'<footer><div><span>'+labelQ(state.q)+'</span><strong>'+fmt(state.marketing.amount+Object.values(state.departments).reduce((a,d)=>a+(d.head?d.budget:0),0))+' planned spend</strong></div>'+button('End quarter →','advance','primary')+'</footer>')+(!stored?'<p class="save-alert">Local saving unavailable. Export a backup before closing.</p>':'');
+document.querySelectorAll('.model-car').forEach(c=>{let d=c.dataset.draft?state.draft:state.models.find(m=>m.id===c.dataset.model)?.design;if(d)CAR.draw(c,d,false)});
+let canvas=$('#designer');if(canvas&&state.draft){CAR.draw(canvas,state.draft,true);wireDrag(canvas)}
+}
+function wireDrag(canvas){let key=null,startY=0,base=0;const point=e=>{let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*128/r.width,y:(e.clientY-r.top)*64/r.height}};canvas.addEventListener('pointerdown',e=>{let p=point(e),a=Object.entries(CAR.geometry(state.draft).anchors).sort((x,y)=>Math.hypot(x[1].x-p.x,x[1].y-p.y)-Math.hypot(y[1].x-p.x,y[1].y-p.y))[0];if(a&&Math.hypot(a[1].x-p.x,a[1].y-p.y)<12){key=a[0];base=state.draft.geometry[key]||0;startY=p.y;canvas.setPointerCapture(e.pointerId);e.preventDefault()}});canvas.addEventListener('pointermove',e=>{if(!key)return;state.draft.geometry[key]=G.clamp(Math.round(base+point(e).y-startY),-4,4);let input=document.querySelector('[data-field="geom:'+key+'"]');if(input)input.value=state.draft.geometry[key];CAR.draw(canvas,state.draft,true)});function end(){if(key){key=null;save()}}canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end)}
+function detail(m){const modal=$('#modal');modal.innerHTML='<div class="dialog"><div class="section-head"><h2>'+esc(m.name)+'</h2>'+button('Close','closeModal','small')+'</div><div class="carstrip"><canvas id="detailcar" class="car" aria-label="Vehicle profile"></canvas></div>'+statsHtml(m.stats)+info('Power / torque',m.hp+' hp / '+m.torque+' Nm')+info('Current price',fmt(m.price))+info('Unit cost',fmt(m.cost))+info('Development expenditure',fmt(m.dev))+info('Preorders',G.orderCount(m))+field('Set price this quarter','<input id="new-price" type="number" value="'+m.price+'" min="100">')+button('Save price','setPrice','primary','data-id="'+m.id+'"')+'<h3>Model development</h3><div class="model-actions">'+['Trim','Facelift','Generation'].map(x=>button('New '+x.toLowerCase(),'variant','small','data-id="'+m.id+'" data-relation="'+x+'"')).join('')+'</div>'+(m.status==='active'?button('Discontinue model','discontinue','danger','data-id="'+m.id+'"'):'')+(m.status==='concept'?button('Abandon concept','abandonConcept','danger','data-id="'+m.id+'"'):'')+'</div>';modal.hidden=false;CAR.draw($('#detailcar'),m.design,false)}
+function closeModal(){$('#modal').hidden=true}
+function exportFile(completed=false){let obj=completed?{format:'motori-imperiale-completed',result:state.completed,save:state}:state;let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=completed?'motori-imperiale-completed-run.json':'motori-imperiale-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function getField(k){return document.querySelector('[data-field="'+k+'"]')?.value}
+function advanceDialog(){let amount=state.marketing.amount+Object.values(state.departments).reduce((a,d)=>a+(d.head?d.budget:0),0);let m=$('#modal');m.innerHTML='<div class="dialog"><h2>Advance '+labelQ(state.q)+'?</h2><p>Queued vehicles, orders, sales, research and department budgets will resolve.</p>'+info('Planned operating spend',fmt(amount))+info('Vehicles queued',state.models.reduce((n,m)=>n+m.queued,0))+'<div class="split">'+button('Cancel','closeModal','ghost')+button('Confirm quarter','confirmAdvance','primary')+'</div></div>';m.hidden=false}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;let nav=t.dataset.tab;if(nav){tab=nav;notice='';render();window.scrollTo(0,0);return}
+const a=t.dataset.act;if(!a)return;let m=state?.models.find(x=>x.id===t.dataset.id);switch(a){
+case 'start':state=G.newState(($('#company-name')?.value||'Imperiale Automotive').trim()||'Imperiale Automotive',$('#difficulty')?.value||'Standard');tab='Overview';notice='';save();render();break;
+case 'dismissNotice':notice='';render();break;
+case 'data':tab='Records';render();break;
+case 'gotoStudio':tab='Studio';render();break;
+case 'newDraft':action(()=>{state.draft=G.defaultDraft(state);tab='Studio'});break;
+case 'discardDraft':if(confirm('Discard this unfinished design?'))action(()=>state.draft=null);break;
+case 'resetGeometry':action(()=>state.draft.geometry={});break;
+case 'toEngineering':action(()=>{if(!state.draft.name.trim())throw Error('Enter a model name.');state.draft.stage='engineering'});break;
+case 'toDesign':action(()=>state.draft.stage='design');break;
+case 'toPrototype':action(()=>state.draft.stage='prototype');break;
+case 'step':action(()=>state.draft.step=Number(t.dataset.index));break;
+case 'nextStep':action(()=>state.draft.step=Math.min(8,state.draft.step+1));break;
+case 'prevStep':action(()=>state.draft.step=Math.max(0,state.draft.step-1));break;
+case 'buildPrototype':action(()=>{let m=G.prototype(state);selected=m.id;},'Prototype built. Launch it or market the concept.');break;
+case 'launch':action(()=>G.launch(state,m),'Vehicle launched.');break;
+case 'modelDetail':detail(m);break;
+case 'closeModal':closeModal();break;
+case 'setPrice':action(()=>{G.price(state,m,$('#new-price').value);closeModal()},'Price updated.');break;
+case 'variant':action(()=>{if(state.draft&&!confirm('Replace the current draft?'))return;state.draft=G.draftFor(state,m,t.dataset.relation);tab='Studio';closeModal()});break;
+case 'discontinue':if(confirm('Discontinue production? Remaining inventory can still sell.'))action(()=>{m.status='discontinued';closeModal()},'Model discontinued.');break;
+case 'abandonConcept':if(confirm('Abandon this concept and refund all outstanding preorder deposits?'))action(()=>{let refund=m.orders.reduce((n,o)=>n+o.qty*o.deposit,0);state.cash-=refund;state.brand.reputation=G.clamp(state.brand.reputation-G.orderCount(m)*2,0,100);m.orders=[];m.status='discontinued';m.prototype=0;closeModal();if(G.bankrupt(state)){G.finish(state,'bankrupt');logCompletion()}},'Concept abandoned.');break;
+case 'gotoFactory':tab='Factory';render();break;
+case 'queue':action(()=>G.queue(state,m,document.querySelector('[data-qty="'+m.id+'"]').value),'Production queued.');break;
+case 'upgrade':if(confirm('Upgrade your factory immediately?'))action(()=>G.upgrade(state),'Facility upgraded.');break;
+case 'research':action(()=>G.startResearch(state,t.dataset.key),'Research initiated.');break;
+case 'costResearch':action(()=>G.reduceCost(state,t.dataset.key),'Cost reduction research queued.');break;
+case 'forecast':action(()=>G.marketResearch(state,m),'Market research purchased.');break;
+case 'saveMarketing':action(()=>G.marketing(state,getField('marketing-amount'),getField('marketing-target')),'Quarterly marketing budget set.');break;
+case 'show':action(()=>G.show(state,state.models.find(m=>m.id===getField('show-model'))),'Auto show booked.');break;
+case 'department':action(()=>G.setDept(state,t.dataset.key,getField('dept-head:'+t.dataset.key),getField('dept-budget:'+t.dataset.key)),'Department budget applied.');break;
+case 'advance':advanceDialog();break;
+case 'confirmAdvance':action(()=>{G.advance(state);logCompletion();closeModal();tab='Overview'},'Quarter resolved.');break;
+case 'export':exportFile();break;case 'exportCompleted':exportFile(true);break;
+case 'import':$('#file-import').click();break;
+case 'abandon':if(confirm('End this campaign permanently?'))action(()=>{G.finish(state,'abandoned');logCompletion()});break;
+case 'endless':action(()=>{G.continueEndless(state);tab='Overview'});break;
+case 'restart':if(confirm('Start a new campaign? Export this run first if you wish to retain it.')){state=null;safeSet(KEY,'');safeSet(BACK,'');notice='';render()}break;
+}});
+document.addEventListener('change',e=>{let el=e.target,k=el.dataset.field;if(!k||!state)return;if(k==='research-filter'){researchFilter=el.value;render();return}if(k.startsWith('marketing-')||k.startsWith('dept-')||k==='show-model')return;if(!state.draft)return;
+let d=state.draft;try{
+if(k==='draft-name'){d.name=el.value.slice(0,48);save();return}
+else if(k==='body'){d.body=el.value;d.style=0;d.size=G.bodies[d.body].sizes[0];d.geometry={}}
+else if(k==='style'){d.style=+el.value;d.geometry={}}
+else if(k==='size')d.size=el.value;
+else if(k.startsWith('geom:')){d.geometry[k.slice(5)]=+el.value;save();return}
+else if(k.startsWith('comp:')){let key=k.slice(5),cat=G.categories[d.step],c=d.configs[cat];c[key]=['displacement','tune','motors','motorPower','battery','gears'].includes(key)&&cat!=='suspension'?+el.value:el.value;if(cat==='engine'&&key==='configuration'){let [min,max]=G.engines[c.configuration];c.displacement=G.clamp(c.displacement,min,max)}if(cat==='engine'&&key==='mode'){if(c.mode==='Electric'){d.configs.transmission.type='Single-speed';d.configs.transmission.gears=1;d.configs.transmission.source=c.source}else if(d.configs.transmission.type==='Single-speed'){d.configs.transmission.type='Automatic';d.configs.transmission.gears=6}}if(cat==='transmission'&&key==='type'){let v=G.componentDefs.transmission[c.type];c.gears=G.clamp(c.gears,v[3],v[4])}}
+else if(['paint','wheels','front','rear','fenders','spoiler','trim','lights'].includes(k))d[k]=el.value;else return;save();render()
+}catch(err){flash(err.message,true);render()}});
+document.addEventListener('input',e=>{let k=e.target.dataset.field;if(!state?.draft||!k)return;let d=state.draft;if(k==='draft-name'){d.name=e.target.value.slice(0,48);save()}else if(k.startsWith('geom:')){d.geometry[k.slice(5)]=+e.target.value;CAR.draw($('#designer'),d,true);save()}else if(k==='paint'){d.paint=e.target.value;CAR.draw($('#designer'),d,true);save()}});
+$('#file-import').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('Save is too large.');let obj=JSON.parse(await file.text());let x=validate(obj.save||obj);if(state&&!confirm('Replace the current game with this imported save?'))return;state=x;tab='Overview';notice='Save imported.';error=false;save();logCompletion();render()}catch(err){flash(err.message,true);render()}finally{e.target.value=''}});
+window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+if(state){save();logCompletion()}render();
+})();
+</script>
+<script>
+if(location.protocol!=='file:'&&'serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
