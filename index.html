@@ -67,6 +67,7 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 <a href="./mystery-manor/"><span class="icon"><img src="./mystery-manor/icon-192.png" alt=""></span>Mystery Manor</a>
 <a href="./barterers-fortune/"><span class="icon"><img src="./barterers-fortune/icon.svg" alt=""></span>Barterer's Fortune</a>
 <a href="./motori-imperiale/"><span class="icon"><img src="./motori-imperiale/icon-192.png" alt=""></span>Motori Imperiale</a>
+<a href="./fibonacci-tic-tac-toe/"><span class="icon"><img src="./fibonacci-tic-tac-toe/icon-192.png" alt=""></span>Fibonacci’s Tic Tac Toe</a>
 </nav>
 </main>
 <button id="kronos-startup" type="button" aria-label="Skip Kronos startup" hidden>
@@ -86,7 +87,7 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
     try {
       const from = new URL(document.referrer);
       const hub = new URL('./', location.href);
-      if (from.origin === hub.origin && /^(garden-mafia|mystery-manor|barterers-fortune|motori-imperiale)\//.test(from.pathname.slice(hub.pathname.length)) && from.pathname.startsWith(hub.pathname)) return;
+      if (from.origin === hub.origin && /^(garden-mafia|mystery-manor|barterers-fortune|motori-imperiale|fibonacci-tic-tac-toe)\//.test(from.pathname.slice(hub.pathname.length)) && from.pathname.startsWith(hub.pathname)) return;
     } catch (_) {}
   }
   let timeout;
@@ -122,6 +123,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./mystery-manor/sw.js').catch(console.error)
   navigator.serviceWorker.register('./barterers-fortune/sw.js').catch(console.error)
   navigator.serviceWorker.register('./motori-imperiale/sw.js').catch(console.error)
+  navigator.serviceWorker.register('./fibonacci-tic-tac-toe/sw.js').catch(console.error)
 }
 </script>
 </body>

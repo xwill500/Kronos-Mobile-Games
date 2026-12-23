@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Fibonacci’s Tic Tac Toe",
+  "short_name": "Fibonacci",
+  "description": "Recursive tic-tac-toe with adaptive CPU opponents",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101417",
+  "theme_color": "#101417",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
