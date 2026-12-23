@@ -23,6 +23,40 @@ img{width:100%;display:block}
 a:active .icon{transform:scale(.93);filter:brightness(.8)}
 @media(min-width:540px){nav{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 @media(prefers-reduced-motion:reduce){.icon{transition:none}}
+
+/* Kronos startup: only the launcher, never the individual games. */
+#kronos-startup[hidden]{display:none}
+#kronos-startup{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;width:100%;height:100%;margin:0;padding:0;border:0;background:#000;color:#f4faff;border-radius:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#kronos-startup:focus-visible{outline:2px solid #85baff;outline-offset:-5px}
+#kronos-startup .startup-logo{text-align:center;transform:translateY(-10px)}
+#kronos-startup .startup-word{display:flex;justify-content:center;align-items:center;font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,10vw,48px);font-weight:500;letter-spacing:.16em;line-height:1.2;padding-left:.16em;white-space:nowrap}
+#kronos-startup .startup-k{color:#f4faff;text-shadow:0 0 3px #f2f7ff,0 0 11px #a5c8ff,0 0 24px #6e9fff99}
+#kronos-startup .startup-rest{color:#f1f7ff;text-shadow:0 0 3px #dcedff,0 0 12px #89b8ff80}
+#kronos-startup .startup-sub{font-family:Arial,Helvetica,sans-serif;font-size:10px;font-weight:400;letter-spacing:.3em;padding-left:.3em;margin-top:15px;color:#c9def6;text-shadow:0 0 8px #8dc8ff90;white-space:nowrap}
+#kronos-startup.running{animation:kronos-screen 4s linear both}
+#kronos-startup.running .startup-logo{animation:kronos-cut 4s steps(1,end) both}
+#kronos-startup.running .startup-k{animation:kronos-flicker 4s linear both}
+#kronos-startup.running .startup-rest,#kronos-startup.running .startup-sub{animation:kronos-rest 4s ease-in-out both}
+@keyframes kronos-screen{0%,84%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes kronos-cut{0%{opacity:1}77%,100%{opacity:0}}
+@keyframes kronos-flicker{
+  0%,5%{opacity:0}
+  5.5%,6.75%{opacity:.38}
+  7.25%,8.5%{opacity:.05}
+  9%,10.75%{opacity:.5}
+  11.25%,13%{opacity:.07}
+  13.5%,16.25%{opacity:.63}
+  16.75%,20%{opacity:.1}
+  20.5%,24.75%{opacity:.78}
+  25.25%,30%{opacity:.12}
+  30.5%,35%{opacity:.9}
+  35.5%,39.5%{opacity:.2}
+  40%,100%{opacity:1}
+}
+@keyframes kronos-rest{0%,41%{opacity:0}62%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #kronos-startup.running .startup-k,#kronos-startup.running .startup-rest,#kronos-startup.running .startup-sub{animation:none;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -34,6 +68,51 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 <a href="./barterers-fortune/"><span class="icon"><img src="./barterers-fortune/icon.svg" alt=""></span>Barterer's Fortune</a>
 </nav>
 </main>
+<button id="kronos-startup" type="button" aria-label="Skip Kronos startup" hidden>
+  <span class="startup-logo" aria-hidden="true">
+    <span class="startup-word"><span class="startup-k">K</span><span class="startup-rest">RONOS</span></span>
+    <span class="startup-sub" style="display:block">MOBILE GAME ARCADE</span>
+  </span>
+</button>
+<script>
+(() => {
+  const startup = document.getElementById('kronos-startup');
+  const menu = document.querySelector('main');
+  const navigation = performance.getEntriesByType('navigation')[0];
+  // History restoration and returning via a game link should land directly in the hub.
+  if (navigation && navigation.type === 'back_forward') return;
+  if (document.referrer) {
+    try {
+      const from = new URL(document.referrer);
+      const hub = new URL('./', location.href);
+      if (from.origin === hub.origin && /^(garden-mafia|mystery-manor|barterers-fortune)\//.test(from.pathname.slice(hub.pathname.length)) && from.pathname.startsWith(hub.pathname)) return;
+    } catch (_) {}
+  }
+  let timeout;
+  function finish() {
+    clearTimeout(timeout);
+    startup.hidden = true;
+    startup.classList.remove('running');
+    menu.inert = false;
+    document.removeEventListener('keydown', keydown);
+    window.removeEventListener('pagehide', finish);
+  }
+  function keydown(event) {
+    if (event.key === 'Escape') finish();
+  }
+  startup.addEventListener('click', finish, {once:true});
+  startup.addEventListener('animationend', event => {
+    if (event.target === startup && event.animationName === 'kronos-screen') finish();
+  });
+  document.addEventListener('keydown', keydown);
+  window.addEventListener('pagehide', finish, {once:true});
+  timeout = setTimeout(finish, 4000);
+  menu.inert = true;
+  startup.hidden = false;
+  startup.classList.add('running');
+})();
+</script>
+
 <script>
 if ('serviceWorker' in navigator) {
   // Each game owns its own cache and update cycle. Prepare it for offline launch.
