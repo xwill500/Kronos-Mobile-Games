@@ -17,7 +17,7 @@ main{max-width:590px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20p
 </style>
 </head>
 <body><main>
-<header><div><a href="../" class="backlink" style="display:inline-block;margin-bottom:7px;font-weight:650">← Arcade</a><div class="brand">Kronos Arcade</div><h1>Fibonacci’s<br>Tic Tac Toe</h1></div><button class="soft" id="menuBtn" hidden>Menu</button></header>
+<header><div><a href="../" class="backlink" style="display:inline-block;margin-bottom:7px;font-weight:650">← Arcade</a><div class="brand">Kronos Arcade · v1.1</div><h1>Fibonacci’s<br>Tic Tac Toe</h1></div><button class="soft" id="menuBtn" hidden>Menu</button></header>
 <section id="setup">
 <div class="config-art" aria-hidden="true" id="art"></div>
 <div class="panel"><h2>New game</h2>
@@ -25,8 +25,8 @@ main{max-width:590px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20p
 <div class="section"><div class="label">Opponent</div><div class="options"><button id="cpuMode" class="active">Computer</button><button id="localMode">Two players</button></div></div>
 <div id="difficultyWrap" class="section"><div class="label">CPU difficulty</div><div class="difficulty" id="difficulty"></div><p id="aiNote" class="small"></p></div>
 <button class="primary" id="start">Start game</button><button class="soft" style="width:100%;margin-top:9px" id="resume" hidden>Resume saved game</button>
-<div class="notice" id="saveNotice" hidden></div></div>
-<details class="rules"><summary>How to play</summary><p>Open any unresolved square to enter its smaller board. Win three in a row to claim that square in its parent board. Repeat until you win the outermost game. Drawn boards cannot be played again and count for neither player. Each turn, you may choose any open board; there is no forced next square.</p></details>
+<div class="options" style="margin-top:9px"><button id="exportSetup" hidden>Export save</button><button id="importSetup">Import save</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><div class="notice" id="saveNotice" hidden></div></div>
+<details class="rules"><summary>How to play</summary><p>Open any unresolved square to enter its smaller board. Win three in a row to claim that square in its parent board. Repeat until you win the outermost game. Boards draw automatically when neither player can complete a line. Drawn boards cannot be played again and count for neither player. Each turn, you may choose any open board; there is no forced next square.</p></details>
 </section>
 <section id="game" hidden>
 <div class="score"><div class="player x" id="playerX"><b>×</b><div><strong id="xName">You</strong><small id="xCount">0 claimed boards</small></div></div><div class="player o" id="playerO"><b>○</b><div><strong id="oName">CPU</strong><small id="oCount">0 claimed boards</small></div></div></div>
@@ -36,7 +36,7 @@ main{max-width:590px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 20p
 <div class="status" id="status" aria-live="polite"></div><div class="hint" id="hint"></div>
 <div class="result" id="result" hidden><h2 id="resultTitle"></h2><div class="small" id="resultDesc"></div><button class="primary" id="playAgain" style="margin-top:12px">New game</button></div>
 <div class="foot"><span class="stats" id="moveCount"></span><button class="soft" id="lastBtn" disabled>Last move</button></div>
-<details class="rules"><summary>Rules</summary><p>Claim a board by making three in a row. A won or drawn board is closed. You can freely zoom out and select a different unfinished region before placing a mark. The outermost board decides the game.</p></details>
+<div class="options" style="margin-top:12px"><button id="exportGame">Export save</button><button id="concede">Concede</button></div><details class="rules"><summary>Rules</summary><p>Claim a board by making three in a row. A won or drawn board is closed. If neither player has a possible line, the board draws immediately. You can freely zoom out and select a different unfinished region before placing a mark. The outermost board decides the game.</p></details>
 </section>
 </main>
 <script>
@@ -45,9 +45,9 @@ const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const POS=['Top left','Top middle','Top right','Middle left','Center','Middle right','Bottom left','Bottom middle','Bottom right'];
 const EMPTY=()=>({cells:Array(9).fill(''),status:'',x:0,o:0});
 const other=p=>p==='X'?'O':'X', key=p=>p.join(''), symbol=p=>p==='X'?'×':p==='O'?'○':p==='D'?'–':'';
-function outcome(c){for(const l of LINES){const p=c[l[0]];if((p==='X'||p==='O')&&l.every(i=>c[i]===p))return p}return c.every(Boolean)?'D':''}
+function outcome(c){for(const l of LINES){const p=c[l[0]];if((p==='X'||p==='O')&&l.every(i=>c[i]===p))return p}return ['X','O'].some(p=>LINES.some(l=>l.every(i=>!c[i]||c[i]===p)))?'':'D'}
 function winningLine(c){return LINES.find(l=>['X','O'].includes(c[l[0]])&&l.every(i=>c[i]===c[l[0]]))||[]}
-function createGame(depth,mode,difficulty){return {v:1,depth,mode,difficulty,turn:'X',moves:0,nodes:{'':EMPTY()},claims:{X:0,O:0},habits:{},last:null}}
+function createGame(depth,mode,difficulty){return {v:1,depth,mode,difficulty,turn:'X',moves:0,nodes:{'':EMPTY()},claims:{X:0,O:0},habits:{},last:null,history:[],historyStart:0,conceded:null}}
 function nodeAt(g,p){return g.nodes[key(p)]||EMPTY()}
 function isOpen(g,p){if(p.length>=g.depth||p.some(i=>!Number.isInteger(i)||i<0||i>8))return false;if(nodeAt(g,[]).status)return false;for(let i=0;i<p.length;i++){const n=nodeAt(g,p.slice(0,i));if(n.status||n.cells[p[i]])return false}return !nodeAt(g,p).status}
 function play(g,path,cell,p){if(g.turn!==p||path.length!==g.depth-1||!isOpen(g,path)||!Number.isInteger(cell)||cell<0||cell>8||nodeAt(g,path).cells[cell])return false;
@@ -55,7 +55,32 @@ for(let i=0;i<=path.length;i++){const k=key(path.slice(0,i));g.nodes[k]??=EMPTY(
 let n=g.nodes[key(path)];n.cells[cell]=p;
 for(let i=path.length;i>=0;i--){const k=key(path.slice(0,i));n=g.nodes[k];const result=outcome(n.cells);if(!result)break;n.status=result;if(result!=='D')g.claims[result]++;if(i>0){const parent=g.nodes[key(path.slice(0,i-1))];parent.cells[path[i-1]]=result}}
 if(p==='X'){const full=[...path,cell];for(let i=0;i<full.length;i++){const h=g.habits[i]??=Array(9).fill(0);for(let j=0;j<9;j++)h[j]*=.94;h[full[i]]+=1}}
-g.last={path:[...path],cell,p};g.moves++;g.turn=other(p);return true}
+g.last={path:[...path],cell,p};g.history??=[];g.history.push({...g.last,move:g.moves+1});g.moves++;g.turn=other(p);return true}
+function migrateGame(g){
+ if(!Array.isArray(g.history)){g.history=[];g.historyStart=g.moves}
+ g.historyStart??=Math.max(0,g.moves-g.history.length);
+ g.conceded??=null;
+ for(const k of Object.keys(g.nodes).sort((a,b)=>b.length-a.length)){
+  const n=g.nodes[k];if(k.length<g.depth-1)for(let i=0;i<9;i++){const child=g.nodes[k+i];n.cells[i]=child?.status||''}
+  n.status=outcome(n.cells);
+ }
+ if(g.conceded)g.nodes[''].status=other(g.conceded);
+ g.claims={X:0,O:0};for(const [k,n] of Object.entries(g.nodes))if(['X','O'].includes(n.status)&&!(k===''&&g.conceded))g.claims[n.status]++;
+ return g
+}
+function validateGame(g){
+ if(!g||g.v!==1||!Number.isInteger(g.depth)||g.depth<1||g.depth>100||!['cpu','local'].includes(g.mode)||!Number.isInteger(g.difficulty)||g.difficulty<1||g.difficulty>5||!Number.isSafeInteger(g.moves)||g.moves<0||g.turn!==(g.moves%2?'O':'X')||!g.nodes||!g.nodes['']||!g.habits||!['X','O',null,undefined].includes(g.conceded))throw Error('Invalid game save.');
+ for(const [k,n] of Object.entries(g.nodes)){
+  if(!/^[0-8]*$/.test(k)||k.length>=g.depth||(k&&!Object.hasOwn(g.nodes,k.slice(0,-1)))||!n||!Array.isArray(n.cells)||n.cells.length!==9||n.cells.some(v=>!['','X','O','D'].includes(v))||!['','X','O','D'].includes(n.status)||!Number.isSafeInteger(n.x)||n.x<0||!Number.isSafeInteger(n.o)||n.o<0||k.length===g.depth-1&&n.cells.includes('D'))throw Error('Invalid board data.');
+ }
+ if(g.nodes[''].x+g.nodes[''].o!==g.moves)throw Error('Invalid move count.');
+ const validMove=m=>m&&Array.isArray(m.path)&&m.path.length===g.depth-1&&m.path.every(i=>Number.isInteger(i)&&i>=0&&i<9)&&Number.isInteger(m.cell)&&m.cell>=0&&m.cell<9&&['X','O'].includes(m.p)&&g.nodes[key(m.path)]?.cells[m.cell]===m.p;
+ if(g.last&&!validMove(g.last))throw Error('Invalid last move.');
+ if(g.history!==undefined&&(!Array.isArray(g.history)||!Number.isSafeInteger(g.historyStart)||g.historyStart<0||g.historyStart+g.history.length!==g.moves||g.history.some((m,i)=>!validMove(m)||m.move!==g.historyStart+i+1||m.p!==(m.move%2?'X':'O'))))throw Error('Invalid move history.');
+ for(const [k,h] of Object.entries(g.habits))if(!/^\d+$/.test(k)||+k>=g.depth||!Array.isArray(h)||h.length!==9||h.some(v=>!Number.isFinite(v)||v<0))throw Error('Invalid CPU history.');
+ return migrateGame(g)
+}
+function concedeGame(g){if(nodeAt(g,[]).status)return false;g.conceded=g.mode==='cpu'?'X':g.turn;g.nodes[''].status=other(g.conceded);return true}
 function nearestOpen(g,p){for(let i=Math.min(p.length,g.depth-1);i>=0;i--)if(isOpen(g,p.slice(0,i)))return p.slice(0,i);return []}
 function immediate(c,i,p){return LINES.some(l=>l.includes(i)&&l.every(j=>j===i||c[j]===p))}
 function priority(g,p,i,level){const n=nodeAt(g,p),c=n.cells;let s=0;
@@ -72,10 +97,10 @@ if(!next.length)return null;next.sort((a,b)=>b.score-a.score);beam=next.slice(0,
 const chosen=beam[0].p;return {path:chosen.slice(0,-1),cell:chosen.at(-1)}}
 const $=id=>document.getElementById(id);let g=null,view=[],config={mode:'cpu',difficulty:3},busy=false,epoch=0,saved=null;const STORAGE='fibonacci-ttt-v1';const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DIFF=['Casual','Easy','Normal','Hard','Expert'],DESC=['Mostly random moves, with a light preference for your patterns.','Recognizes simple winning opportunities.','Looks for wins, blocks and contested regions.','Plans tactical sequences and adapts to your preferred regions.','Uses deeper tactical search and the strongest cross-layer adaptation.'];
-try{const s=JSON.parse(localStorage.getItem(STORAGE)||'null');if(s?.v===1&&Number.isInteger(s.depth)&&s.depth>=1&&s.depth<=100&&s.nodes?.['']&&['X','O'].includes(s.turn))saved=s}catch{}
+try{const s=JSON.parse(localStorage.getItem(STORAGE)||'null');if(s)saved=validateGame(s)}catch{}
 function save(){if(!g)return;saved=g;try{localStorage.setItem(STORAGE,JSON.stringify(g))}catch{$('saveNotice').hidden=false;$('saveNotice').textContent='Local storage is unavailable; this game may not survive a reload.'}}
 function configRender(){const depth=Math.max(1,Math.min(100,Math.floor(Number($('layers').value)||1)));$('layerNote').textContent=depth===1?'Regular tic-tac-toe.':depth<=5?depth+' nested layers · up to '+(9**depth).toLocaleString()+' playable squares.':depth+' nested layers · boards are created only as you play. Very deep games may take a long time.';
-$('cpuMode').classList.toggle('active',config.mode==='cpu');$('localMode').classList.toggle('active',config.mode==='local');$('difficultyWrap').hidden=config.mode!=='cpu';$('difficulty').innerHTML=DIFF.map((d,i)=>'<button data-level="'+(i+1)+'" class="'+(config.difficulty===i+1?'active':'')+'"><strong>'+(i+1)+'</strong>'+d+'</button>').join('');$('aiNote').textContent=DESC[config.difficulty-1];$('resume').hidden=!saved}
+$('cpuMode').classList.toggle('active',config.mode==='cpu');$('localMode').classList.toggle('active',config.mode==='local');$('difficultyWrap').hidden=config.mode!=='cpu';$('difficulty').innerHTML=DIFF.map((d,i)=>'<button data-level="'+(i+1)+'" class="'+(config.difficulty===i+1?'active':'')+'"><strong>'+(i+1)+'</strong>'+d+'</button>').join('');$('aiNote').textContent=DESC[config.difficulty-1];$('resume').hidden=!saved;$('exportSetup').hidden=!saved}
 function setup(){epoch++;busy=false;$('game').hidden=true;$('setup').hidden=false;$('menuBtn').hidden=true;configRender()}
 function start(resume=false){if(!resume&&saved&&!nodeAt(saved,[]).status&&!confirm('Replace your saved game with a new one?'))return;epoch++;busy=false;if(resume){g=saved}else{const depth=Math.max(1,Math.min(100,Math.floor(Number($('layers').value)||1)));$('layers').value=depth;g=createGame(depth,config.mode,config.difficulty)}view=[];$('setup').hidden=true;$('game').hidden=false;$('menuBtn').hidden=false;save();render();if(g.mode==='cpu'&&g.turn==='O'&&!nodeAt(g,[]).status)cpuTurn()}
 function render(){if(!g)return;const n=nodeAt(g,view),root=nodeAt(g,[]),leaf=view.length===g.depth-1,closed=!isOpen(g,view),locked=busy||(g.mode==='cpu'&&g.turn==='O')||!!root.status;const wl=winningLine(n.cells);
@@ -85,9 +110,9 @@ $('crumbs').innerHTML=['Root',...view.map(i=>POS[i])].map((s,i)=>(i?'<i>›</i>'
 const board=$('board');board.innerHTML='';for(let i=0;i<9;i++){const p=n.cells[i],b=document.createElement('button');b.className='cell'+(p?' '+(p==='D'?'draw':p.toLowerCase()):'')+(wl.includes(i)?' win':'')+(g.last&&key(g.last.path)===key(view)&&g.last.cell===i?' last':'');b.dataset.cell=i;b.disabled=busy||(leaf?(locked||closed||!!p):false);b.setAttribute('aria-label',POS[i]+(p?' — '+(p==='D'?'draw':p+' claimed'):leaf?' — empty':' — open board'));
 if(p)b.innerHTML='<span class="mark '+(p==='D'?'draw':p.toLowerCase())+'">'+symbol(p)+'</span>';else if(leaf)b.innerHTML='<span class="emptyMark">·</span>';else{const sub=nodeAt(g,[...view,i]);b.innerHTML='<div class="mini">'+sub.cells.map((v,j)=>{const active=!v&&view.length<g.depth-2&&(nodeAt(g,[...view,i,j]).x+nodeAt(g,[...view,i,j]).o)>0;return '<span class="'+(v?v==='D'?'draw':v.toLowerCase():active?'busy':'')+'">'+symbol(v)+'</span>'}).join('')+'</div>'+((sub.x+sub.o)?'<span class="tag">'+(sub.x+sub.o)+'</span>':'')}
 board.append(b)}
-$('status').textContent=root.status?(root.status==='D'?'Game drawn':root.status+' wins the outer board'):(busy?(g.mode==='cpu'&&g.turn==='O'?'CPU is considering its move…':'Moving between boards…'):n.status?'This board is '+(n.status==='D'?'drawn':n.status+'’s'):g.turn==='X'?(g.mode==='cpu'?'Your turn · X':'Player 1 · X'):(g.mode==='cpu'?'CPU turn · O':'Player 2 · O'));
+$('status').textContent=root.status?(root.status==='D'?'Game drawn':g.conceded?g.conceded+' conceded':root.status+' wins the outer board'):(busy?(g.mode==='cpu'&&g.turn==='O'?'CPU is considering its move…':'Moving between boards…'):n.status?'This board is '+(n.status==='D'?'drawn':n.status+'’s'):g.turn==='X'?(g.mode==='cpu'?'Your turn · X':'Player 1 · X'):(g.mode==='cpu'?'CPU turn · O':'Player 2 · O'));
 $('hint').textContent=leaf?(closed?'Go up to choose another board.':'Tap an empty square to play.'):root.status?'Explore the final boards.':'Tap a square to zoom in.';$('moveCount').textContent=g.moves.toLocaleString()+' move'+(g.moves===1?'':'s');$('lastBtn').disabled=busy||!g.last;
-$('result').hidden=!root.status;if(root.status){$('resultTitle').textContent=root.status==='D'?'A draw.':g.mode==='cpu'?(root.status==='X'?'You win!':'CPU wins.'):'Player '+(root.status==='X'?1:2)+' wins!';$('resultDesc').textContent=g.moves.toLocaleString()+' moves · '+g.depth+' layer'+(g.depth===1?'':'s')}
+$('concede').hidden=!!root.status;$('concede').disabled=busy;$('result').hidden=!root.status;if(root.status){$('resultTitle').textContent=root.status==='D'?'A draw.':g.mode==='cpu'?(root.status==='X'?'You win!':'CPU wins.'):'Player '+(root.status==='X'?1:2)+' wins!';$('resultDesc').textContent=(g.conceded?'By concession · ':'')+g.moves.toLocaleString()+' moves · '+g.depth+' layer'+(g.depth===1?'':'s')}
 }
 function animateBoard(frames,ms){if(reduced()||!$('board').animate)return Promise.resolve();return $('board').animate(frames,{duration:ms,easing:'cubic-bezier(.22,.7,.2,1)'}).finished.catch(()=>{})}
 let navToken=0;
@@ -98,7 +123,13 @@ async function cpuTurn(){if(!g||g.turn!=='O'||g.mode!=='cpu'||nodeAt(g,[]).statu
 async function mark(i){if(!g||busy||g.turn==='O'&&g.mode==='cpu'||nodeAt(g,[]).status)return;const myEpoch=epoch;if(view.length<g.depth-1){await navigate([...view,i]);return}if(!play(g,view,i,g.turn))return;save();render();if(nodeAt(g,[]).status){await navigate([]);return}if(!isOpen(g,view)){await navigate(nearestOpen(g,view))}if(epoch!==myEpoch)return;if(g.mode==='cpu'&&g.turn==='O')cpuTurn()}
 $('art').innerHTML=Array.from({length:9},()=>'<div>'+('<span></span>'.repeat(9))+'</div>').join('');$('minus').onclick=()=>{$('layers').value=Math.max(1,Math.floor(Number($('layers').value)||1)-1);configRender()};$('plus').onclick=()=>{$('layers').value=Math.min(100,Math.floor(Number($('layers').value)||1)+1);configRender()};$('layers').oninput=configRender;$('layers').onchange=()=>{$('layers').value=Math.max(1,Math.min(100,Math.floor(Number($('layers').value)||1)));configRender()};$('cpuMode').onclick=()=>{config.mode='cpu';configRender()};$('localMode').onclick=()=>{config.mode='local';configRender()};$('difficulty').onclick=e=>{const b=e.target.closest('[data-level]');if(b){config.difficulty=Number(b.dataset.level);configRender()}};
 $('start').onclick=()=>start();$('resume').onclick=()=>start(true);$('menuBtn').onclick=setup;$('playAgain').onclick=setup;$('rootBtn').onclick=()=>navigate([]);$('upBtn').onclick=()=>navigate(view.slice(0,-1));$('lastBtn').onclick=()=>g.last&&navigate(g.last.path);$('crumbs').onclick=e=>{const b=e.target.closest('[data-depth]');if(b)navigate(view.slice(0,Number(b.dataset.depth)))};$('board').onclick=e=>{const b=e.target.closest('[data-cell]');if(b&&!b.disabled){if(view.length<g.depth-1){navigate([...view,Number(b.dataset.cell)]);}else mark(Number(b.dataset.cell))}};
+function exportSave(game){if(!game)return;const b=new Blob([JSON.stringify({format:'fibonacci-tic-tac-toe',version:'1.1',game},null,2)],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='fibonacci-tic-tac-toe-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('exportSetup').onclick=()=>exportSave(saved);$('exportGame').onclick=()=>exportSave(g);
+$('importSetup').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const raw=JSON.parse(await f.text());const imported=validateGame(raw.format==='fibonacci-tic-tac-toe'?raw.game:raw);if(saved&&!confirm('Replace your current saved game?'))return;saved=imported;start(true)}catch(err){$('saveNotice').hidden=false;$('saveNotice').textContent=err.message||'Invalid save.'}};
+$('concede').onclick=()=>{if(!g||busy||!confirm('Concede this game?'))return;if(concedeGame(g)){epoch++;view=[];save();render()}};
 configRender();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(console.error);</script>
 </body></html>
+

@@ -1,7 +1,7 @@
-// The Barterer's Fortune 0.6 — pure game engine. Sprites and catalogue are defined first.
+// The Barterer's Fortune 0.7 — pure game engine. Sprites and catalogue are defined first.
 const REGIONS=["Oakbridge","Ashford","Ironhaven","Port Meridian","Eldergrove","Crownsgate"];
-const exportsByTown=[[],["Wheat","Apples","Grapes","Cheese","Honey","Wool","Linen","Cotton"],["Coal","Copper","Iron","Tin","Silver","Gold Ingot","Iron Tools","Fine Sword","Armor"],["Saffron","Coffee","Olive Oil","Silk","Pearls","Incense","Fine Wine"],["Timber","Honey","Clay","Leather","Amber","Wool"],["Velvet","Golden Brocade","Porcelain","Perfume","Ruby","Diamond","Tapestry","Jeweled Crown","Royal Scepter"]];
-const importsByTown=[[],["Iron","Iron Tools","Copper","Pottery"],["Wheat","Apples","Grapes","Cheese","Leather","Wool","Silk"],["Iron","Timber","Copper","Iron Tools"],["Iron Tools","Textiles","Pottery","Dyed Cloth"],["Fine Wine","Silk","Gold Ingot","Silver","Antiquities"]];
+const exportsByTown=[[],["Wheat","Apples","Grapes","Cheese","Wool","Cotton"],["Coal","Copper","Iron","Tin","Silver","Gold Ingot","Iron Tools"],["Coffee","Saffron","Olive Oil","Silk","Pearls","Fine Wine","Incense"],["Timber","Honey","Clay","Leather","Amber","Fossil"],["Velvet","Golden Brocade","Perfume","Ruby","Diamond","Porcelain"]];
+const importsByTown=[[],["Copper","Iron","Iron Tools","Olive Oil","Leather","Perfume","Porcelain"],["Wheat","Apples","Cheese","Wool","Timber"],["Grapes","Cotton","Coal","Tin","Honey","Clay","Ruby","Diamond"],["Coffee","Silk","Incense","Velvet","Golden Brocade"],["Silver","Gold Ingot","Saffron","Pearls","Fine Wine","Amber","Fossil"]];
 const GOODS=Object.fromEntries(catalogue.map(([cat,name,value])=>[name,{cat,value}]));
 const RECIPES=[
 {output:"Pottery",inputs:{"Clay":2},fee:3,roles:["Potter"]},
@@ -22,7 +22,18 @@ let randomSource=null;
 function random(){return randomSource?randomSource():Math.random()}
 function seededRandom(seed){let a=hash(seed);return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
 function withRandom(s,key,fn){let prior=randomSource;try{if(s?.seed)randomSource=seededRandom(s.seed+"|"+key);return fn()}finally{randomSource=prior}}
-function capacity(s,key){if(rule(s,"HOARDER"))return key==="home"?[250,48]:[100,48];if(rule(s,"MINIMALIST"))return [5,5];if(rule(s,"NOMAD")&&key==="home")return [0,0];return cap[key]}
+const STORAGE_TIERS={home:[[50,20],[75,25],[100,30],[200,40],[300,48],[400,48]],caravan:[[20,10],[25,15],[30,20],[50,30],[75,40],[100,48]]};
+const STORAGE_PRICES=[0,1000,2000,5000,10000,20000];
+function storageTier(s,key){const t=s?.storageTiers?.[key];return Number.isInteger(t)&&t>=0&&t<=5?t:0}
+function capacity(s,key){if(rule(s,"HOARDER"))return key==="home"?[250,48]:[100,48];if(rule(s,"MINIMALIST"))return [5,5];if(rule(s,"NOMAD")&&key==="home")return [0,0];return STORAGE_TIERS[key][storageTier(s,key)]}
+function storageEligible(s,key){return !!STORAGE_TIERS[key]&&!rule(s,"HOARDER")&&!rule(s,"MINIMALIST")&&!(rule(s,"NOMAD")&&key==="home")}
+function upgradeStorage(s,key){if(s.finished||s.town!==0||!storageEligible(s,key))throw Error("Storage upgrade unavailable");let tier=storageTier(s,key);if(tier>=5)throw Error("Maximum storage tier");let cost=STORAGE_PRICES[tier+1];if(s.gold<cost)throw Error("Not enough gold");s.storageTiers??={home:0,caravan:0};s.gold-=cost;s.storageTiers[key]=tier+1;s.ledger.unshift({day:s.day,town:REGIONS[s.town],merchant:"Storage workshop",note:(key==="home"?"Stall":"Caravan")+" storage upgrade · Tier "+(tier+1),net:cost});resetOffer(s)}
+function transferAll(s,from,to){if(s.town!==0||s.finished||rule(s,"NOMAD")||from===to||!["home","caravan"].includes(from)||!["home","caravan"].includes(to))throw Error("Transfer unavailable");let moved=0;
+ // Existing destination stacks first, then remaining inventory in display order; respect both capacity limits.
+ const items=Object.keys(s[from]).sort((a,b)=>Number(!!s[to][b])-Number(!!s[to][a]));
+ for(const k of items){let n=transferMax(s,k,from,to);if(n){transfer(s,k,n,from,to);moved+=n}}
+ return {moved,remaining:qty(s[from])}
+}
 function travelFare(s,dest){if(dest===s.town||rule(s,"ROADTRIP"))return 0;if(rule(s,"GROUNDED"))return 5000;return s.town===0?25:dest===0?0:10}
 const FORTUNE_LIMIT=1000000000,PRICE_LIMIT=1000000000;
 function checkFortune(s){if(!s.finished&&s.gold>=FORTUNE_LIMIT){s.finished=true;s.ending="fortune";return true}return false}
@@ -101,8 +112,8 @@ function makeEncounter(s,id){let m=merchants[id],orig=REGIONS.indexOf(m[2]),cats
  // A few specialist buyers have sufficient cash for exceptional pieces.
  if(cats.includes("Antiquities")&&/antiqu|art collector|curio|jewel|luxury|gem|royal/i.test(m[1]))gold=Math.max(gold,rand(1400,3200));
  for(let k of names){let v=GOODS[k].value;
- let abundant=exportsByTown[s.town].includes(k),wanted=demand.includes(k)||demand.includes(GOODS[k].cat);
- let regional=abundant?rand(50,70)/100:wanted?rand(135,165)/100:rand(90,110)/100;
+ let abundant=exportsByTown[s.town].includes(k),wanted=demand.includes(k);
+ let regional=abundant?rand(50,70)/100:wanted?rand(135,165)/100:(rand(90,110)/100);if(s.town===0)regional=1;
  let occupational=supply.includes(k)?rand(80,90)/100:interest.includes(k)?rand(110,120)/100:1;
  // Especially wealthy specialists remain viable buyers of expensive collectibles.
  if(interest.includes(k)&&["Diamond","Ruby","Jeweled Crown","Royal Scepter"].includes(k)&&!abundant)occupational*=1.20;
@@ -552,7 +563,7 @@ function startDay(s){
  if(rule(s,"PICKPOCKET")){s.gold+=100;s.ledger.unshift({day:s.day,town:REGIONS[s.town],merchant:"Morning purse",note:"Unexpected income",net:-100});checkFortune(s)}
 }
 function newRun(mode,seed=null){
- let entered=normalizeSeed(seed),s={v:1,mode,day:1,town:0,gold:250,home:{},caravan:{},trophies:{},loyalty:{},notes:"",ledger:[],queue:[],pointer:0,offer:{},finished:false,seed:entered||seedCode(),seeded:!!entered,proposal:null,history:{},startedDay:1};
+ let entered=normalizeSeed(seed),s={v:1,mode,day:1,town:0,gold:250,storageTiers:{home:0,caravan:0},home:{},caravan:{},trophies:{},loyalty:{},notes:"",ledger:[],queue:[],pointer:0,offer:{},finished:false,seed:entered||seedCode(),seeded:!!entered,proposal:null,history:{},startedDay:1};
  let r=royal(s);
  s.fool={day:rule(s,"BARNABY")||rule(s,"BARNABYVERSE")?1:withRandom(s,"fool-schedule",()=>rand(1,30)),spawned:false};
  if(rule(s,"SMARTICLES"))s.fool.disabled=true;
@@ -629,3 +640,4 @@ function summarizeRun(s){
  for(let [k,n] of Object.entries(e.sell||{})){let id=goodId(k);if(id>=0)r[7][id]=(r[7][id]||0)+n}}
  return {schema:1,trackedFrom:s.startedDay??s.day,days:Object.values(days),transactions:s.ledger.filter(e=>e.buy||e.sell||e.note?.startsWith("Commission:")).length,final:{home:s.home,caravan:s.caravan,trophies:s.trophies,loyalty:s.loyalty},fool:copy(s.fool||{}),royal:copy(royal(s)),notes:s.notes};
 }
+
