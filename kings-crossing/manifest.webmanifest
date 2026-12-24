@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "King’s Crossing",
+  "short_name": "King’s Crossing",
+  "description": "Four kingdoms compete for conquest or a royal expedition.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#141a1e",
+  "theme_color": "#141a1e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
