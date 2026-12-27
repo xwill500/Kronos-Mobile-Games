@@ -57,6 +57,58 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 @media(prefers-reduced-motion:reduce){
   #kronos-startup.running .startup-k,#kronos-startup.running .startup-rest,#kronos-startup.running .startup-sub{animation:none;opacity:1}
 }
+@keyframes kha-enter-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#kronos-cabinet .kha-cabinet{color:#eee;background:#131315;box-shadow:0 12px 22px #0005;border-radius:16px 16px 8px 8px;overflow:hidden;border:2px solid #373238;font-family:monospace;animation:kha-enter-in .5s both}
+#kronos-cabinet .kha-marquee{background:linear-gradient(180deg,#252024 0%,#09090a 65%,#23080a 100%);height:76px;display:flex;align-items:center;justify-content:center;gap:12px;border-bottom:4px solid #b82430}
+#kronos-cabinet .kha-marquee strong{font:900 clamp(26px,8vw,43px) Impact,Arial Black,sans-serif;letter-spacing:.1em;color:#ffe5e5;text-shadow:0 0 3px #ff6f73,0 0 12px #e12535}
+#kronos-cabinet .kha-marquee div{width:14%;height:17px;background:repeating-linear-gradient(0deg,#cc2634 0 2px,transparent 2px 5px);transform:skew(-20deg)}
+#kronos-cabinet .kha-casing{background:linear-gradient(100deg,#231a1e,#171718 12%,#171718 88%,#231a1e);padding:18px 12px 0;border-left:6px solid #9c1826;border-right:6px solid #9c1826}
+#kronos-cabinet .kha-bezel{padding:12px;background:#080809;border-radius:12px;box-shadow:inset 0 0 0 2px #383538,0 4px 6px #0008}
+#kronos-cabinet .kha-screen{position:relative;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at center,#1b070b,#050305 80%);padding:14px 12px;color:#fdd0cc;box-shadow:inset 0 0 16px #000;isolation:isolate}
+#kronos-cabinet .kha-hud{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:#df7779;white-space:nowrap}
+#kronos-cabinet .kha-menu-heading{font-size:18px;letter-spacing:.14em;text-shadow:0 0 8px #ff4949;color:#ff7777;text-align:center;padding:18px 0 10px;font-weight:bold}
+#kronos-cabinet .kha-games{height:202px;overflow:auto;scrollbar-width:thin;scrollbar-color:#87252b transparent;display:grid;grid-auto-rows:36px;gap:2px}
+#kronos-cabinet .kha-games button{background:transparent;color:#efbbbb;border:1px solid transparent;border-radius:2px;text-align:left;white-space:nowrap;font:600 clamp(11px,3.2vw,13px) monospace;padding:7px 4px 7px 21px;position:relative}
+#kronos-cabinet .kha-games button.selected{background:#581417;border-color:#ac3038;color:#fff3e8;text-shadow:0 0 5px #ff6262}
+#kronos-cabinet .kha-games button.selected:before{content:'▶';position:absolute;left:5px;color:#ff8585}
+#kronos-cabinet .kha-status{font-size:10px;color:#e37476;padding-top:11px;text-align:center;min-height:1.3em}
+#kronos-cabinet .kha-scanlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0005 3px 4px);opacity:.58;z-index:3}
+#kronos-cabinet .kha-speakers{display:flex;justify-content:space-between;align-items:center;gap:8px;height:45px;color:#777;font:8px monospace;letter-spacing:.08em;white-space:nowrap}
+#kronos-cabinet .kha-speakers i{width:43px;height:19px;flex-shrink:1;background:radial-gradient(circle,#050506 1.5px,transparent 2px) 0 0/6px 6px}
+#kronos-cabinet .kha-deck{margin:0 -12px;background:linear-gradient(140deg,#241216,#431b20 52%,#201115);border-top:3px solid #bb2838;border-bottom:3px solid #481018;display:flex;padding:12px 20px;align-items:center;justify-content:space-between;gap:14px;box-shadow:inset 0 -7px 15px #0005}
+#kronos-cabinet .kha-joystick{display:grid;grid-template-columns:36px 76px 36px;align-items:center}
+#kronos-cabinet .kha-stick-up,#kronos-cabinet .kha-stick-down{border:0;background:transparent;color:#d1898a;width:36px;height:44px;font-size:17px}
+#kronos-cabinet .kha-stick-base{height:82px;position:relative}
+#kronos-cabinet .kha-stick-base:before{content:'';position:absolute;bottom:5px;left:10px;width:56px;height:27px;border-radius:50%;background:#120d10;box-shadow:0 3px 3px #000}
+#kronos-cabinet .kha-stick-shaft{position:absolute;bottom:17px;left:34px;height:35px;width:8px;background:linear-gradient(90deg,#333,#ccc,#535353);transform:rotate(-8deg)}
+#kronos-cabinet .kha-stick-ball{position:absolute;top:0;left:17px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ff9a97,#d42731 40%,#670410 83%);box-shadow:0 4px 6px #0008}
+#kronos-cabinet .kha-controls{display:flex;align-items:center;gap:12px}
+#kronos-cabinet .kha-controls button{width:56px;height:56px;border:3px solid #170b0b;border-radius:50%;font:700 18px monospace;color:#fff0eb;box-shadow:0 4px 0 #100808,0 6px 6px #0009;text-shadow:0 1px 2px #300}
+#kronos-cabinet .kha-select{background:radial-gradient(circle at 40% 25%,#ff7575,#ac1824 75%)}
+#kronos-cabinet .kha-back{background:radial-gradient(circle at 40% 25%,#666,#222 75%);transform:translateY(10px)}
+#kronos-cabinet .kha-controls button:active{transform:translateY(4px);box-shadow:0 1px 2px #000}
+#kronos-cabinet .kha-lower{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 0 23px;color:#8c7a7b;font:9px monospace}
+#kronos-cabinet .kha-coin{padding:5px;border-radius:2px;background:#08080a;border:1px solid #555;display:grid;gap:4px}
+#kronos-cabinet .kha-coin i{width:14px;height:3px;background:#b63039;box-shadow:0 0 5px #b63039}
+@media(max-width:350px){#kronos-cabinet .kha-deck{padding:10px}#kronos-cabinet .kha-joystick{grid-template-columns:28px 66px 28px}#kronos-cabinet .kha-controls{gap:6px}#kronos-cabinet .kha-controls button{width:47px;height:47px}#kronos-cabinet .kha-hud{font-size:9px}}
+#kronos-cabinet[hidden],#kronos-startup [hidden]{display:none!important}
+#kronos-cabinet{margin:auto;width:min(100%,440px);padding:calc(12px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));}
+#kronos-cabinet .kha-games button{min-width:0;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#kronos-cabinet .kha-games{height:220px;grid-auto-rows:36px}
+#kronos-cabinet .kha-controls button,#kronos-cabinet .kha-stick-up,#kronos-cabinet .kha-stick-down{cursor:pointer}
+#kronos-startup{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#kronos-startup.running.holding,#kronos-startup.running.holding .startup-logo{animation:none}
+#kronos-startup.unlocked .startup-k,#kronos-startup.unlocked .startup-rest{color:#ff454d;text-shadow:0 0 3px #ff7d7d,0 0 10px #ff3d4a,0 0 25px #d5182b}
+#kronos-startup.unlocked .startup-sub{color:#fb747b;text-shadow:0 0 8px #fb293d}
+#kronos-startup .startup-k,#kronos-startup .startup-rest,#kronos-startup .startup-sub{transition:color .65s,text-shadow .65s}
+#kronos-enter{position:absolute;top:62%;left:50%;transform:translateX(-50%);border:1px solid #e53940;color:#ff4a50;background:#100406;padding:13px 36px;font:700 13px monospace;letter-spacing:.3em;border-radius:3px;box-shadow:0 0 12px #e2253344;cursor:pointer;animation:enter-fade .7s both}
+@keyframes enter-fade{from{opacity:0}to{opacity:1}}
+#kronos-terminal{display:block;width:100%;height:auto;max-width:600px;image-rendering:pixelated;filter:drop-shadow(0 0 2px #fff5)}
+#kronos-startup.terminal-mode .startup-logo{display:none}
+#kronos-startup.terminal-mode{background:#030303}
+#kronos-startup.terminal-mode:after{position:absolute;inset:0;content:"";pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);opacity:.55}
+@media(prefers-reduced-motion:reduce){#kronos-startup *,#kronos-cabinet *{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -73,48 +125,173 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 <a href="./business-deal/"><span class="icon"><img src="./business-deal/icon-192.png" alt=""></span>Business Deal</a>
 </nav>
 </main>
-<button id="kronos-startup" type="button" aria-label="Skip Kronos startup" hidden>
+<div id="kronos-cabinet" hidden><section class="kha-cabinet" aria-label="Hidden arcade cabinet home menu">
+      <div class="kha-marquee"><div></div><strong>KRONOS</strong><div></div></div>
+      <div class="kha-casing">
+        <div class="kha-bezel">
+          <div class="kha-screen">
+            <div class="kha-hud"><span>KRONOS ARCADE</span><span>FREE PLAY</span></div>
+            <div class="kha-menu-heading">SELECT GAME</div>
+            <div class="kha-games" role="list" aria-label="Game menu"></div>
+            <div class="kha-status" aria-live="polite">P1 &nbsp;•&nbsp; READY</div>
+            <div class="kha-scanlines"></div>
+          </div>
+        </div>
+        <div class="kha-speakers"><i></i><span>PERSONAL ARCADE SYSTEM</span><i></i></div>
+        <div class="kha-deck">
+          <div class="kha-joystick">
+            <button type="button" class="kha-stick-up" aria-label="Previous game">▲</button>
+            <div class="kha-stick-base"><div class="kha-stick-shaft"></div><div class="kha-stick-ball"></div></div>
+            <button type="button" class="kha-stick-down" aria-label="Next game">▼</button>
+          </div>
+          <div class="kha-controls">
+            <button type="button" class="kha-back" aria-label="Return to standard arcade">B</button>
+            <button type="button" class="kha-select" aria-label="Select game">A</button>
+          </div>
+        </div>
+        <div class="kha-lower"><div class="kha-coin"><i></i><i></i></div><span>INSERT COIN</span><div class="kha-coin"><i></i><i></i></div></div>
+      </div>
+    </section></div>
+<div id="kronos-startup" role="button" tabindex="0" aria-label="Kronos startup. Tap to skip." hidden>
   <span class="startup-logo" aria-hidden="true">
     <span class="startup-word"><span class="startup-k">K</span><span class="startup-rest">RONOS</span></span>
     <span class="startup-sub" style="display:block">MOBILE GAME ARCADE</span>
   </span>
-</button>
+  <canvas id="kronos-terminal" width="320" height="220" aria-hidden="true" hidden></canvas>
+  <button id="kronos-enter" type="button" hidden>ENTER</button>
+</div>
 <script>
+
 (() => {
-  const startup = document.getElementById('kronos-startup');
-  const menu = document.querySelector('main');
-  const navigation = performance.getEntriesByType('navigation')[0];
-  // History restoration and returning via a game link should land directly in the hub.
-  if (navigation && navigation.type === 'back_forward') return;
-  if (document.referrer) {
-    try {
-      const from = new URL(document.referrer);
-      const hub = new URL('./', location.href);
-      if (from.origin === hub.origin && /^(garden-mafia|mystery-manor|barterers-fortune|motori-imperiale|fibonacci-tic-tac-toe|liars-dice|kings-crossing|business-deal)\//.test(from.pathname.slice(hub.pathname.length)) && from.pathname.startsWith(hub.pathname)) return;
-    } catch (_) {}
-  }
-  let timeout;
-  function finish() {
-    clearTimeout(timeout);
-    startup.hidden = true;
-    startup.classList.remove('running');
-    menu.inert = false;
-    document.removeEventListener('keydown', keydown);
-    window.removeEventListener('pagehide', finish);
-  }
-  function keydown(event) {
-    if (event.key === 'Escape') finish();
-  }
-  startup.addEventListener('click', finish, {once:true});
-  startup.addEventListener('animationend', event => {
-    if (event.target === startup && event.animationName === 'kronos-screen') finish();
+  const startup=document.getElementById('kronos-startup'),menu=document.querySelector('main'),cabinet=document.getElementById('kronos-cabinet');
+  const enter=document.getElementById('kronos-enter'),canvas=document.getElementById('kronos-terminal'),c=canvas.getContext('2d');
+  const list=cabinet.querySelector('.kha-games'),status=cabinet.querySelector('.kha-status');
+  const links=[...menu.querySelectorAll('nav a')],games=links.map(a=>{
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=a.textContent.trim().toUpperCase(); b.dataset.href=a.href;
+    list.append(b);return b;
   });
-  document.addEventListener('keydown', keydown);
-  window.addEventListener('pagehide', finish, {once:true});
-  timeout = setTimeout(finish, 4000);
-  menu.inert = true;
-  startup.hidden = false;
-  startup.classList.add('running');
+  const key='kronos-cabinet-active';
+  function getMode(){try{return sessionStorage.getItem(key)==='1'}catch(_){return false}}
+  function saveMode(on){try{if(on)sessionStorage.setItem(key,'1');else sessionStorage.removeItem(key)}catch(_){}}
+  let index=0;
+  function select(i,scroll=true){
+    index=(i+games.length)%games.length;
+    games.forEach((b,j)=>{b.classList.toggle('selected',j===index);b.setAttribute('aria-pressed',String(j===index));});
+    if(scroll&&!cabinet.hidden)games[index].scrollIntoView({block:'nearest',behavior:'auto'});
+    status.textContent='P1  •  READY';
+  }
+  function launch(){location.assign(games[index].dataset.href)}
+  function showCabinet(){menu.hidden=true;menu.inert=false;cabinet.hidden=false;saveMode(true);select(index,false)}
+  function showMenu(){cabinet.hidden=true;menu.hidden=false;menu.inert=false;saveMode(false)}
+  games.forEach((b,i)=>b.addEventListener('click',()=>{select(i);launch()}));
+  cabinet.querySelector('.kha-stick-up').addEventListener('click',()=>select(index-1));
+  cabinet.querySelector('.kha-stick-down').addEventListener('click',()=>select(index+1));
+  cabinet.querySelector('.kha-select').addEventListener('click',launch);
+  cabinet.querySelector('.kha-back').addEventListener('click',showMenu);
+  cabinet.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();select(index+(e.key==='ArrowUp'?-1:1))}});
+  const navigation=performance.getEntriesByType('navigation')[0];
+  let returning=navigation&&navigation.type==='back_forward';
+  if(document.referrer){
+    try{const from=new URL(document.referrer),hub=new URL('./',location.href);returning=returning||(from.origin===hub.origin&&from.pathname.startsWith(hub.pathname)&&links.some(a=>new URL(a.href).pathname===from.pathname||from.pathname.startsWith(new URL(a.href).pathname)))}catch(_){}
+  }
+  if(returning){if(getMode())showCabinet();return;}
+  saveMode(false);
+  let mode='normal',timeout=0,holdTimer=0,holding=false,pointer=null,frame=0,start=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cancelHold(){clearTimeout(holdTimer);holdTimer=0;holding=false;pointer=null;startup.classList.remove('holding')}
+  function finish(){
+    if(mode==='done')return;
+    mode='done';cancelHold();clearTimeout(timeout);cancelAnimationFrame(frame);
+    startup.hidden=true;startup.classList.remove('running','terminal-mode','unlocked');
+    menu.inert=false;
+    document.removeEventListener('keydown',keydown);
+  }
+  function unlock(){
+    if(mode!=='normal'&&mode!=='terminal')return;
+    cancelHold();clearTimeout(timeout);cancelAnimationFrame(frame);
+    mode='unlocked';canvas.hidden=true;startup.classList.remove('running','terminal-mode');
+    // Establish the visible original logo before fading its color to red.
+    startup.getBoundingClientRect();
+    requestAnimationFrame(()=>{if(mode==='unlocked'){startup.classList.add('unlocked');enter.hidden=false;startup.setAttribute('aria-label','Kronos startup');startup.removeAttribute('role');startup.removeAttribute('tabindex');enter.focus({preventScroll:true})}});
+  }
+  function timedFinish(){if(!holding&&(mode==='normal'||mode==='terminal'))finish()}
+  function keydown(e){if(e.key==='Escape')finish();else if(e.target===startup&&(e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}}
+  startup.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||mode==='unlocked'||mode==='done'||holding)return;
+    holding=true;pointer=e.pointerId;startup.classList.add('holding');
+    try{startup.setPointerCapture(pointer)}catch(_){}
+    holdTimer=setTimeout(unlock,2500);
+  });
+  startup.addEventListener('pointerup',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('pointercancel',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('lostpointercapture',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('contextmenu',e=>e.preventDefault());
+  startup.addEventListener('click',e=>{if(mode==='normal'||mode==='terminal')finish()});
+  enter.addEventListener('click',e=>{e.stopPropagation();if(mode==='unlocked'){finish();showCabinet()}});
+  window.addEventListener('pagehide',()=>{if(mode!=='done')finish()});
+  document.addEventListener('keydown',keydown);
+  menu.inert=true;startup.hidden=false;
+
+const glyphs={
+K:['10001','10010','10100','11000','10100','10010','10001'],
+r:['00000','00000','10110','11001','10000','10000','10000'],
+o:['00000','00000','01110','10001','10001','10001','01110'],
+n:['00000','00000','10110','11001','10001','10001','10001'],
+s:['00000','00000','01111','10000','01110','00001','11110'],
+m:['00000','00000','11010','10101','10101','10101','10101'],
+b:['10000','10000','10110','11001','10001','10001','11110'],
+i:['00100','00000','01100','00100','00100','00100','01110'],
+l:['01100','00100','00100','00100','00100','00100','01110'],
+e:['00000','00000','01110','10001','11111','10000','01111'],
+g:['00000','01111','10001','10001','01111','00001','11110'],
+a:['00000','00000','01110','00001','01111','10001','01111'],
+c:['00000','00000','01111','10000','10000','10000','01111'],
+d:['00001','00001','01101','10011','10001','10001','01111'],
+' ':['00000','00000','00000','00000','00000','00000','00000']
+};
+const title='Kronos',subtitle='mobile game arcade',x=52,y=78,y2=139;
+const white='#f2f2ef';
+function letters(str,x,y,s){for(let i=0;i<str.length;i++){const g=glyphs[str[i]];if(!g)continue;g.forEach((row,j)=>{for(let k=0;k<5;k++)if(row[k]==='1')c.fillRect(x+i*6*s+k*s,y+j*s,s,s)})}}
+function cursor(x,y,s){c.fillRect(x,y+6*s,5*s,Math.max(1,s))}
+const path=[];
+function segment(ax,ay,bx,by){const len=Math.abs(bx-ax)+Math.abs(by-ay);for(let d=0;d<len;d+=4)path.push([ax+Math.sign(bx-ax)*d,ay+Math.sign(by-ay)*d]);}
+segment(196,103,224,103);segment(224,103,224,123);segment(224,123,52,123);segment(52,123,52,151);path.push([52,151]);
+
+function draw(now){
+ const t=(now-start)/1000;
+ c.globalAlpha=1;c.fillStyle='#030303';c.fillRect(0,0,320,220);
+ c.fillStyle=white;
+ if(t<1.6){if(Math.floor(t/.4)%2===0)cursor(x,y,4);}
+ else if(t<2.95){const count=Math.min(6,1+Math.floor((t-1.6)/.21));letters(title.slice(0,count),x,y,4);if(count<6)cursor(x+count*24,y,4);}
+ else if(t<4.55){
+ letters(title,x,y,4);
+ const head=Math.min(path.length-1,Math.floor((t-2.95)/1.6*path.length));
+ for(let j=Math.max(0,head-11);j<=head;j++){c.globalAlpha=.15+.85*(1-(head-j)/12);c.fillRect(path[j][0],path[j][1],3,3);}
+ c.globalAlpha=1;
+ }
+ else if(t<5.95){
+ letters(title,x,y,4);const count=Math.min(subtitle.length,Math.floor((t-4.55)/.075));
+ letters(subtitle.slice(0,count),x,y2,2);
+ if(count<subtitle.length)cursor(x+count*12,y2,2);
+ }
+ else if(t<7.5){
+ c.globalAlpha=t<6.55?1:Math.max(0,1-(t-6.55)/.95);
+ letters(title,x,y,4);letters(subtitle,x,y2,2);
+ }
+ c.globalAlpha=1;
+ if(t<7.5 && mode==="terminal")frame=requestAnimationFrame(draw);
+}
+
+  if(Math.floor(Math.random()*1000)===0 && c){
+    mode='terminal';startup.classList.add('terminal-mode');canvas.hidden=false;
+    if(reduced){
+      c.fillStyle='#030303';c.fillRect(0,0,320,220);c.fillStyle=white;letters(title,x,y,4);letters(subtitle,x,y2,2);
+    }else{start=performance.now();frame=requestAnimationFrame(draw)}
+    timeout=setTimeout(timedFinish,7500);
+  }else{
+    startup.classList.add('running');timeout=setTimeout(timedFinish,4000);
+  }
 })();
 </script>
 
