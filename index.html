@@ -112,6 +112,57 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
 #kronos-startup.terminal-mode:after{position:absolute;inset:0;content:"";pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);opacity:.55}
 @media(prefers-reduced-motion:reduce){#kronos-startup *,#kronos-cabinet *{transition:none!important;animation:none!important}}
 
+
+/* Cabinet controls and flexible fullscreen cabinet shell. */
+#kronos-cabinet [hidden],#kronos-cabinet[hidden]{display:none!important}
+#kronos-cabinet{width:min(100%,540px);padding:calc(5px + env(safe-area-inset-top)) 5px calc(5px + env(safe-area-inset-bottom))}
+#kronos-cabinet .kha-cabinet{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 10px);min-height:560px}
+#kronos-cabinet .kha-marquee{height:clamp(56px,9vh,76px);flex:none}
+#kronos-cabinet .kha-casing{display:flex;flex-direction:column;flex:1;min-height:0;padding:12px 10px 0}
+#kronos-cabinet .kha-bezel{display:flex;flex:1;min-height:0;padding:9px}
+#kronos-cabinet .kha-screen{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;padding:12px 10px}
+#kronos-cabinet .kha-menu-heading{padding:14px 0 9px;flex:none}
+#kronos-cabinet .kha-hud{flex:none}
+#kronos-cabinet .kha-status{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:24px;font-size:10px}
+#kronos-cabinet .kha-games,#kronos-cabinet .kha-boots{flex:1;min-height:0;height:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#87252b transparent;display:grid;grid-auto-rows:36px;align-content:start;gap:2px}
+#kronos-cabinet .kha-boots button{background:transparent;color:#efbbbb;border:1px solid transparent;border-radius:2px;text-align:left;white-space:nowrap;font:600 clamp(11px,3.2vw,13px) monospace;padding:7px 4px 7px 21px;position:relative;display:flex;justify-content:space-between;align-items:center;gap:4px}
+#kronos-cabinet .kha-boots button.selected{background:#581417;border-color:#ac3038;color:#fff3e8;text-shadow:0 0 5px #ff6262}
+#kronos-cabinet .kha-boots button.selected:before{content:'▶';position:absolute;left:5px;color:#ff8585}
+#kronos-cabinet .kha-boots button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#kronos-cabinet .kha-boots small{color:#d89697;font:8px monospace;flex:none}
+#kronos-cabinet .kha-preview{flex:1;min-height:0;display:grid;place-items:center;background:#030304;overflow:hidden;border-radius:4px}
+#kha-preview-canvas{display:block;width:100%;height:100%;object-fit:contain;min-height:0;max-height:100%}
+#kronos-cabinet .kha-speakers{height:40px;flex:none}
+#kronos-cabinet .kha-deck{margin:0 -10px;flex:none;padding:10px 17px}
+#kronos-cabinet .kha-dpad{position:relative;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);isolation:isolate;touch-action:manipulation}
+#kronos-cabinet .kha-cross{position:absolute;inset:0;background:#0b0b0c;clip-path:polygon(33.3% 0,66.7% 0,66.7% 33.3%,100% 33.3%,100% 66.7%,66.7% 66.7%,66.7% 100%,33.3% 100%,33.3% 66.7%,0 66.7%,0 33.3%,33.3% 33.3%);z-index:-1}
+#kronos-cabinet .kha-dpad button,#kronos-cabinet .kha-dcenter{background:linear-gradient(150deg,#353536,#19191b);border:0;color:#858386;font:18px monospace;display:grid;place-items:center;text-shadow:0 1px 2px #000;padding:0;box-shadow:inset 0 1px 2px #ffffff10}
+#kronos-cabinet .kha-up{grid-area:1/2;border-radius:7px 7px 0 0}
+#kronos-cabinet .kha-left{grid-area:2/1;border-radius:7px 0 0 7px}
+#kronos-cabinet .kha-dcenter{grid-area:2/2}
+#kronos-cabinet .kha-dcenter:after{content:'';width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 60% 75%,#29292b,#18181a);box-shadow:inset 0 1px 3px #0008}
+#kronos-cabinet .kha-right{grid-area:2/3;border-radius:0 7px 7px 0}
+#kronos-cabinet .kha-down{grid-area:3/2;border-radius:0 0 7px 7px}
+#kronos-cabinet .kha-dpad button:active{background:#18181a;color:#f0bfc0;box-shadow:inset 0 3px 5px #000}
+#kronos-cabinet .kha-controls button{width:60px;height:60px}
+#kronos-cabinet .kha-select{transform:translateY(-10px)}
+#kronos-cabinet .kha-lower{height:70px;flex:none;padding:6px 0;gap:14px}
+#kronos-cabinet .kha-coin-button{border:0;background:transparent;color:#d8c7c7;min-width:48px;min-height:52px;display:grid;justify-items:center;align-content:center;gap:5px;font:10px monospace}
+#kronos-cabinet .kha-coin-button .kha-coin{width:35px;height:24px;justify-items:center;align-content:center}
+#kronos-cabinet .kha-coin-button:active .kha-coin{filter:brightness(.7);transform:translateY(2px)}
+#kronos-cabinet button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+@media(max-width:370px){#kronos-cabinet .kha-deck{padding:10px 11px}#kronos-cabinet .kha-controls{gap:8px}#kronos-cabinet .kha-controls button{width:51px;height:51px}}
+#kronos-startup.canvas-mode .startup-logo{display:none}
+#kronos-startup.canvas-mode{background:#030304}
+#kronos-terminal{width:100%;height:100%;max-width:none;object-fit:contain;image-rendering:auto;filter:none}
+#kronos-startup.running.manual,#kronos-startup.running.manual .startup-logo{animation:none}
+#kronos-startup.boot-blue{--boot-color:#c1e9ff;--boot-glow:#1671ff}
+#kronos-startup.boot-pink{--boot-color:#ffd3ef;--boot-glow:#ff1c9b}
+#kronos-startup.boot-yellow{--boot-color:#fff7bc;--boot-glow:#eac027}
+#kronos-startup.boot-red{--boot-color:#ff6b72;--boot-glow:#ed192d}
+#kronos-startup:is(.boot-blue,.boot-pink,.boot-yellow,.boot-red) :is(.startup-k,.startup-rest,.startup-sub){color:var(--boot-color);text-shadow:0 0 3px var(--boot-color),0 0 11px var(--boot-glow),0 0 24px var(--boot-glow)}
+@media(prefers-reduced-motion:reduce){#kronos-startup .startup-k,#kronos-startup .startup-rest,#kronos-startup .startup-sub{opacity:1!important}}
+
 </style>
 </head>
 <body>
@@ -138,23 +189,32 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
             <div class="kha-hud"><span>KRONOS ARCADE</span><span>FREE PLAY</span></div>
             <div class="kha-menu-heading">SELECT GAME</div>
             <div class="kha-games" role="list" aria-label="Game menu"></div>
+            <div class="kha-boots" role="list" aria-label="Boot styles" hidden></div>
+            <div class="kha-preview" hidden><canvas id="kha-preview-canvas" width="360" height="240" aria-label="Repeating boot animation preview"></canvas></div>
             <div class="kha-status" aria-live="polite">P1 &nbsp;•&nbsp; READY</div>
             <div class="kha-scanlines"></div>
           </div>
         </div>
         <div class="kha-speakers"><i></i><span>PERSONAL ARCADE SYSTEM</span><i></i></div>
         <div class="kha-deck">
-          <div class="kha-joystick">
-            <button type="button" class="kha-stick-up" aria-label="Previous game">▲</button>
-            <div class="kha-stick-base"><div class="kha-stick-shaft"></div><div class="kha-stick-ball"></div></div>
-            <button type="button" class="kha-stick-down" aria-label="Next game">▼</button>
+          <div class="kha-dpad" aria-label="Directional pad">
+            <div class="kha-cross"></div>
+            <button type="button" data-key="up" class="kha-up" aria-label="Up">▲</button>
+            <button type="button" data-key="left" class="kha-left" aria-label="Left">◀</button>
+            <div class="kha-dcenter"></div>
+            <button type="button" data-key="right" class="kha-right" aria-label="Right">▶</button>
+            <button type="button" data-key="down" class="kha-down" aria-label="Down">▼</button>
           </div>
           <div class="kha-controls">
-            <button type="button" class="kha-back" aria-label="Return to standard arcade">B</button>
-            <button type="button" class="kha-select" aria-label="Select game">A</button>
+            <button type="button" class="kha-back" data-key="b" aria-label="B, back">B</button>
+            <button type="button" class="kha-select" data-key="a" aria-label="A, select">A</button>
           </div>
         </div>
-        <div class="kha-lower"><div class="kha-coin"><i></i><i></i></div><span>INSERT COIN</span><div class="kha-coin"><i></i><i></i></div></div>
+        <div class="kha-lower">
+          <button type="button" data-key="menu" class="kha-coin-button" aria-label="Menu"><span class="kha-coin"><i></i><i></i></span><span>MENU</span></button>
+          <span>INSERT COIN</span>
+          <button type="button" data-key="start" class="kha-coin-button" aria-label="Start"><span class="kha-coin"><i></i><i></i></span><span>START</span></button>
+        </div>
       </div>
     </section></div>
 <div id="kronos-startup" role="button" tabindex="0" aria-label="Kronos startup. Tap to skip." hidden>
@@ -165,161 +225,8 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
   <canvas id="kronos-terminal" width="320" height="220" aria-hidden="true" hidden></canvas>
   <button id="kronos-enter" type="button" hidden>ENTER</button>
 </div>
-<script>
-
-(() => {
-  const startup=document.getElementById('kronos-startup'),menu=document.querySelector('main'),cabinet=document.getElementById('kronos-cabinet');
-  const enter=document.getElementById('kronos-enter'),canvas=document.getElementById('kronos-terminal'),c=canvas.getContext('2d');
-  const list=cabinet.querySelector('.kha-games'),status=cabinet.querySelector('.kha-status');
-  const links=[...menu.querySelectorAll('nav a')],games=links.map(a=>{
-    const b=document.createElement('button');
-    b.type='button'; b.textContent=a.textContent.trim().toUpperCase(); b.dataset.href=a.href;
-    list.append(b);return b;
-  });
-  const key='kronos-cabinet-active';
-  function getMode(){try{return sessionStorage.getItem(key)==='1'}catch(_){return false}}
-  function saveMode(on){try{if(on)sessionStorage.setItem(key,'1');else sessionStorage.removeItem(key)}catch(_){}}
-  let index=0;
-  function select(i,scroll=true){
-    index=(i+games.length)%games.length;
-    games.forEach((b,j)=>{b.classList.toggle('selected',j===index);b.setAttribute('aria-pressed',String(j===index));});
-    if(scroll&&!cabinet.hidden)games[index].scrollIntoView({block:'nearest',behavior:'auto'});
-    status.textContent='P1  •  READY';
-  }
-  function launch(){location.assign(games[index].dataset.href)}
-  function showCabinet(){menu.hidden=true;menu.inert=false;cabinet.hidden=false;saveMode(true);select(index,false)}
-  function showMenu(){cabinet.hidden=true;menu.hidden=false;menu.inert=false;saveMode(false)}
-  games.forEach((b,i)=>b.addEventListener('click',()=>{select(i);launch()}));
-  cabinet.querySelector('.kha-stick-up').addEventListener('click',()=>select(index-1));
-  cabinet.querySelector('.kha-stick-down').addEventListener('click',()=>select(index+1));
-  cabinet.querySelector('.kha-select').addEventListener('click',launch);
-  cabinet.querySelector('.kha-back').addEventListener('click',showMenu);
-  cabinet.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();select(index+(e.key==='ArrowUp'?-1:1))}});
-  const navigation=performance.getEntriesByType('navigation')[0];
-  let returning=navigation&&navigation.type==='back_forward';
-  if(document.referrer){
-    try{const from=new URL(document.referrer),hub=new URL('./',location.href);returning=returning||(from.origin===hub.origin&&from.pathname.startsWith(hub.pathname)&&links.some(a=>new URL(a.href).pathname===from.pathname||from.pathname.startsWith(new URL(a.href).pathname)))}catch(_){}
-  }
-  if(returning){if(getMode())showCabinet();return;}
-  saveMode(false);
-  let mode='normal',timeout=0,holdTimer=0,holding=false,pointer=null,frame=0,start=0;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cancelHold(){clearTimeout(holdTimer);holdTimer=0;holding=false;pointer=null;startup.classList.remove('holding')}
-  function finish(){
-    if(mode==='done')return;
-    mode='done';cancelHold();clearTimeout(timeout);cancelAnimationFrame(frame);
-    startup.hidden=true;startup.classList.remove('running','terminal-mode','unlocked');
-    menu.inert=false;
-    document.removeEventListener('keydown',keydown);
-  }
-  function unlock(){
-    if(mode!=='normal'&&mode!=='terminal')return;
-    cancelHold();clearTimeout(timeout);cancelAnimationFrame(frame);
-    mode='unlocked';canvas.hidden=true;startup.classList.remove('running','terminal-mode');
-    // Establish the visible original logo before fading its color to red.
-    startup.getBoundingClientRect();
-    requestAnimationFrame(()=>{if(mode==='unlocked'){startup.classList.add('unlocked');enter.hidden=false;startup.setAttribute('aria-label','Kronos startup');startup.removeAttribute('role');startup.removeAttribute('tabindex');enter.focus({preventScroll:true})}});
-  }
-  function timedFinish(){if(!holding&&(mode==='normal'||mode==='terminal'))finish()}
-  function keydown(e){if(e.key==='Escape')finish();else if(e.target===startup&&(e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}}
-  // Direct touch events prevent mobile browsers from interpreting the secret hold as a native long press.
-  let activeTouch=null;
-  function beginHold(){
-    if(holding || (mode!=='normal'&&mode!=='terminal'))return false;
-    holding=true;startup.classList.add('holding');holdTimer=setTimeout(unlock,2500);return true;
-  }
-  startup.addEventListener('touchstart',e=>{
-    if(mode==='unlocked'||mode==='done'||enter.contains(e.target)||activeTouch!==null||!e.changedTouches.length)return;
-    if(e.cancelable)e.preventDefault();
-    if(beginHold())activeTouch=e.changedTouches[0].identifier;
-  },{passive:false});
-  startup.addEventListener('touchmove',e=>{
-    if(activeTouch!==null&&e.cancelable)e.preventDefault();
-  },{passive:false});
-  function releaseTouch(e){
-    if(activeTouch===null||!Array.from(e.changedTouches).some(t=>t.identifier===activeTouch))return;
-    if(e.cancelable)e.preventDefault();
-    activeTouch=null;
-    if(holding){cancelHold();finish()}
-  }
-  startup.addEventListener('touchend',releaseTouch,{passive:false});
-  startup.addEventListener('touchcancel',releaseTouch,{passive:false});
-  startup.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||enter.contains(e.target)||!beginHold())return;
-    pointer=e.pointerId;
-    try{startup.setPointerCapture(pointer)}catch(_){}
-  });
-  startup.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
-  startup.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
-  startup.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
-  startup.addEventListener('contextmenu',e=>e.preventDefault());
-  startup.addEventListener('click',e=>{if(mode==='normal'||mode==='terminal')finish()});
-  enter.addEventListener('click',e=>{e.stopPropagation();if(mode==='unlocked'){finish();showCabinet()}});
-  window.addEventListener('pagehide',()=>{if(mode!=='done')finish()});
-  document.addEventListener('keydown',keydown);
-  menu.inert=true;startup.hidden=false;
-
-const glyphs={
-K:['10001','10010','10100','11000','10100','10010','10001'],
-r:['00000','00000','10110','11001','10000','10000','10000'],
-o:['00000','00000','01110','10001','10001','10001','01110'],
-n:['00000','00000','10110','11001','10001','10001','10001'],
-s:['00000','00000','01111','10000','01110','00001','11110'],
-m:['00000','00000','11010','10101','10101','10101','10101'],
-b:['10000','10000','10110','11001','10001','10001','11110'],
-i:['00100','00000','01100','00100','00100','00100','01110'],
-l:['01100','00100','00100','00100','00100','00100','01110'],
-e:['00000','00000','01110','10001','11111','10000','01111'],
-g:['00000','01111','10001','10001','01111','00001','11110'],
-a:['00000','00000','01110','00001','01111','10001','01111'],
-c:['00000','00000','01111','10000','10000','10000','01111'],
-d:['00001','00001','01101','10011','10001','10001','01111'],
-' ':['00000','00000','00000','00000','00000','00000','00000']
-};
-const title='Kronos',subtitle='mobile game arcade',x=52,y=78,y2=139;
-const white='#f2f2ef';
-function letters(str,x,y,s){for(let i=0;i<str.length;i++){const g=glyphs[str[i]];if(!g)continue;g.forEach((row,j)=>{for(let k=0;k<5;k++)if(row[k]==='1')c.fillRect(x+i*6*s+k*s,y+j*s,s,s)})}}
-function cursor(x,y,s){c.fillRect(x,y+6*s,5*s,Math.max(1,s))}
-const path=[];
-function segment(ax,ay,bx,by){const len=Math.abs(bx-ax)+Math.abs(by-ay);for(let d=0;d<len;d+=4)path.push([ax+Math.sign(bx-ax)*d,ay+Math.sign(by-ay)*d]);}
-segment(196,103,224,103);segment(224,103,224,123);segment(224,123,52,123);segment(52,123,52,151);path.push([52,151]);
-
-function draw(now){
- const t=(now-start)/1000;
- c.globalAlpha=1;c.fillStyle='#030303';c.fillRect(0,0,320,220);
- c.fillStyle=white;
- if(t<1.6){if(Math.floor(t/.4)%2===0)cursor(x,y,4);}
- else if(t<2.95){const count=Math.min(6,1+Math.floor((t-1.6)/.21));letters(title.slice(0,count),x,y,4);if(count<6)cursor(x+count*24,y,4);}
- else if(t<4.55){
- letters(title,x,y,4);
- const head=Math.min(path.length-1,Math.floor((t-2.95)/1.6*path.length));
- for(let j=Math.max(0,head-11);j<=head;j++){c.globalAlpha=.15+.85*(1-(head-j)/12);c.fillRect(path[j][0],path[j][1],3,3);}
- c.globalAlpha=1;
- }
- else if(t<5.95){
- letters(title,x,y,4);const count=Math.min(subtitle.length,Math.floor((t-4.55)/.075));
- letters(subtitle.slice(0,count),x,y2,2);
- if(count<subtitle.length)cursor(x+count*12,y2,2);
- }
- else if(t<7.5){
- c.globalAlpha=t<6.55?1:Math.max(0,1-(t-6.55)/.95);
- letters(title,x,y,4);letters(subtitle,x,y2,2);
- }
- c.globalAlpha=1;
- if(t<7.5 && mode==="terminal")frame=requestAnimationFrame(draw);
-}
-
-  if(Math.floor(Math.random()*1000)===0 && c){
-    mode='terminal';startup.classList.add('terminal-mode');canvas.hidden=false;
-    if(reduced){
-      c.fillStyle='#030303';c.fillRect(0,0,320,220);c.fillStyle=white;letters(title,x,y,4);letters(subtitle,x,y2,2);
-    }else{start=performance.now();frame=requestAnimationFrame(draw)}
-    timeout=setTimeout(timedFinish,7500);
-  }else{
-    startup.classList.add('running');timeout=setTimeout(timedFinish,4000);
-  }
-})();
-</script>
+<script src="./boot-animations.js"></script>
+<script src="./launcher.js"></script>
 
 <script>
 if ('serviceWorker' in navigator) {
