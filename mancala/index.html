@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mancala · Kronos</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{color-scheme:dark;--gold:#edc78b;--cream:#f8e9ce;--muted:#b8ab94;--green:#91d8b0;--rust:#f2a08b}
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#373326 0,#171712 56%);color:var(--cream);font-family:system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+a,button,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:var(--muted);font-size:13px}
+button,select{border:1px solid #ffffff25;background:#302d25;border-radius:10px;padding:9px 12px;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1{font:500 clamp(28px,6vw,44px) Georgia,serif;margin:0;letter-spacing:-.05em}
+.version{font-size:11px;color:var(--muted)}
+.scoreboard{display:flex;gap:10px;margin:10px 0}
+.score{flex:1;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;border-radius:12px;border:1px solid #ffffff17;background:#ffffff07;font-size:13px;color:var(--muted);transition:background .2s,border-color .2s}
+.score strong{font:600 26px Georgia,serif;color:var(--cream)}
+.score.active{border-color:var(--gold);background:#edc78b18;color:var(--cream)}
+.score.active .dot{background:var(--gold);box-shadow:0 0 10px #edc78b88}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffffff26;margin-right:7px}
+.status{min-height:48px;text-align:center;display:flex;flex-direction:column;justify-content:center;margin:2px 0 10px;font-size:17px;font-weight:650}
+#detail{font-size:12px;color:var(--muted);font-weight:400;margin-top:3px;min-height:18px}
+.board{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr repeat(6,1fr) 1.15fr;grid-template-rows:repeat(2,minmax(64px,1fr));gap:6px;padding:13px;border:1px solid #b98a50;border-radius:35px;background:repeating-linear-gradient(5deg,#8a572d08 0 2px,#3d1d0d12 3px 5px,transparent 6px 12px),linear-gradient(120deg,#bc8953,#744521 48%,#aa7542);box-shadow:0 11px 25px #0009,inset 0 2px 4px #fbd5a16b,inset 0 -4px 8px #3a1c0c70}
+.pit{position:relative;grid-column:var(--col);grid-row:var(--row);display:grid;place-items:center;min-width:0;overflow:hidden;padding:0;border-radius:45%;border:1px solid #41230f;background:radial-gradient(ellipse at 50% 70%,#714627,#492b17 80%);box-shadow:inset 0 5px 10px #2a140dd9,inset 0 -1px 2px #e5b57852,0 1px 1px #e4b17f71;transition:box-shadow .18s,border-color .18s,filter .18s;min-height:76px}
+.pit.store{border-radius:32px}
+.pit.legal{border-color:#eec78b;box-shadow:inset 0 5px 10px #2a140dd9,0 0 0 1px #efc587,0 0 9px #f9d39255}
+.pit.legal:active{filter:brightness(1.25)}
+.pit.source{border-color:#fee1a2;box-shadow:inset 0 0 16px #ffda9c88,0 0 0 2px #fee1a2}
+.pit.target{border-color:#b4f5c9;box-shadow:inset 0 0 18px #8df1ab77,0 0 0 2px #b4f5c9}
+.pit.capture{border-color:#ffc3a5;box-shadow:inset 0 0 18px #f38e6666,0 0 0 2px #ffc3a5}
+.count{position:absolute;right:6px;top:4px;background:#2e1a12b5;border:1px solid #ffffff20;color:#fff6df;border-radius:20px;min-width:22px;padding:0 4px;font-size:12px;font-weight:750;line-height:20px;z-index:2;text-align:center;font-variant-numeric:tabular-nums}
+.pile{position:absolute;inset:10% 10% 8%;pointer-events:none}
+.stone{position:absolute;display:block;width:clamp(9px,2.2vw,17px);aspect-ratio:1.12;border-radius:45% 55% 50% 48%;background:radial-gradient(ellipse at 30% 24%,#fff7cb,var(--gem) 37%,var(--deep) 92%);box-shadow:inset 0 1px 2px #fff7,0 2px 3px #150d08a0;transform:translate(-50%,-50%) rotate(var(--rot,0deg));pointer-events:none}
+.store .pile{inset:16% 8%}
+.store-label{position:absolute;bottom:5px;font-size:10px;color:#f2d4a6;text-shadow:0 1px 2px #000;left:0;right:0;text-align:center;z-index:1;pointer-events:none}
+.flight{position:fixed!important;z-index:30;pointer-events:none!important;width:18px;box-shadow:0 4px 7px #0009,inset 0 1px 3px #fff9}
+.carried{position:fixed;z-index:31;pointer-events:none;background:#faf0d6;color:#3a2a1a;border-radius:20px;min-width:25px;height:25px;display:grid;place-items:center;font-size:13px;font-weight:800;box-shadow:0 3px 11px #0009;transform:translate(-50%,-50%);transition:left .13s,top .13s}
+.carried[hidden]{display:none}
+.legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:7px 3px}
+.controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:11px}
+.controls button{font-size:13px}
+#new{background:#edc78b;color:#2d2315;border-color:#edc78b;font-weight:700}
+dialog{color:var(--cream);background:#26231d;border:1px solid #7b6242;border-radius:18px;max-width:min(92vw,440px);width:100%;padding:22px;box-shadow:0 18px 60px #0009}
+dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}
+dialog h2{font:500 28px Georgia,serif;margin:0 0 15px}dialog p,dialog li{font-size:14px;line-height:1.45;color:#e0d1b8}dialog ul{padding-left:20px}dialog label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}dialog select{width:100%}.actions{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}.primary{background:var(--gold);color:#2d2315;font-weight:700}
+@media(max-width:570px) and (orientation:portrait){
+main{max-width:440px}
+.board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:43px repeat(6,minmax(34px,1fr)) 43px;gap:5px;padding:10px;width:min(100%,330px);height:clamp(340px,calc(100dvh - 222px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),510px);margin:auto;border-radius:30px}
+.pit{grid-column:var(--mcol);grid-row:var(--mrow);min-height:0;border-radius:34px}
+.pit.store{border-radius:27px}
+.pile{inset:7% 23% 5%}.store .pile{inset:5% 16%}
+.stone{width:clamp(11px,4vw,16px)}
+.count{right:9px;top:50%;transform:translateY(-50%);font-size:14px;line-height:23px;min-width:25px}
+.store-label{left:10px;right:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+.legend{width:min(100%,330px);margin:6px auto 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">‹ Arcade</a><h1>Mancala</h1><span class="version">v1.0</span></header>
+<div class="scoreboard"><div class="score" id="score0"><span><i class="dot"></i><span id="name0">You</span></span><strong id="total0">0</strong></div><div class="score" id="score1"><span><i class="dot"></i><span id="name1">CPU</span></span><strong id="total1">0</strong></div></div>
+<div class="status" role="status" aria-live="polite"><span id="status">Your turn</span><span id="detail">Tap a highlighted pit.</span></div>
+<section class="board" id="board" aria-label="Mancala board"></section>
+<div class="legend"><span id="side0">Your pits</span><span>↺ Sowing path</span><span id="side1">CPU pits</span></div>
+<div class="controls"><button id="new">New game</button><button id="rules">How to play</button><button id="speed">Speed: 1×</button></div>
+</main>
+<div id="carried" class="carried" hidden></div>
+<dialog id="setup"><h2>New game</h2><label for="mode">Game mode</label><select id="mode"><option value="cpu">Against CPU</option><option value="local">Two players · same device</option></select><div id="difficulty"><label for="level">CPU difficulty</label><select id="level"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></div><div class="actions"><button id="cancel">Cancel</button><button id="start" class="primary">Start game</button></div></dialog>
+<dialog id="help"><h2>How to play</h2><ul><li>Pick up all stones in any nonempty pit on your side. Sow one stone into each following space, including your store but skipping your opponent's store.</li><li>Land your last stone in your store to take another turn.</li><li>Land in an empty pit on your side, opposite a nonempty pit: capture both the last stone and all stones opposite it.</li><li>When one side is empty, the other player collects all remaining stones on their side. Most stones wins.</li></ul><div class="actions"><button class="primary" id="closeHelp">Got it</button></div></dialog>
+<script>
+'use strict';
+const KEY='kronos-mancala-v1', $=id=>document.getElementById(id);
+const own=(p,i)=>i>=p*7&&i<p*7+6, store=p=>p*7+6;
+const choices=(b,p)=>Array.from({length:6},(_,i)=>p*7+i).filter(i=>b[i]>0);
+function fresh(mode='cpu',level='normal'){return {b:[4,4,4,4,4,4,0,4,4,4,4,4,4,0],p:0,mode,level,over:false,turn:0,speed:1}}
+function move(b,p,i){
+ if(!own(p,i)||!b[i])return null;
+ b=b.slice();let n=b[i],j=i;const events=[{type:'pick',i,n}];b[i]=0;
+ while(n){j=(j+1)%14;if(j===store(1-p))continue;b[j]++;events.push({type:'drop',i:j,from:i,left:--n});i=j}
+ let captured=0;
+ if(own(p,j)&&b[j]===1&&b[12-j]>0){const o=12-j;captured=b[o]+1;events.push({type:'capture',i:j,opposite:o,n:captured,to:store(p)});b[store(p)]+=captured;b[j]=b[o]=0}
+ const over=!choices(b,0).length||!choices(b,1).length;
+ if(over){for(let side=0;side<2;side++)for(const k of choices(b,side)){events.push({type:'sweep',i:k,to:store(side),n:b[k]});b[store(side)]+=b[k];b[k]=0}}
+ return {b,p:j===store(p)?p:1-p,over,extra:j===store(p)&&!over,captured,events};
+}
+function choose(b,p,level){
+ const opts=choices(b,p);if(level==='easy')return opts[Math.floor(Math.random()*opts.length)];
+ function evalBoard(b,over){let d=b[store(p)]-b[store(1-p)];if(over)return d===0?0:Math.sign(d)*1000+d;return d*7+(choices(b,p).length-choices(b,1-p).length)*1.5}
+ function search(b,turn,depth,a,z,over){if(!depth||over)return evalBoard(b,over);let best=turn===p?-Infinity:Infinity;for(const i of choices(b,turn)){const m=move(b,turn,i);const val=search(m.b,m.p,depth-1,a,z,m.over);if(turn===p){best=Math.max(best,val);a=Math.max(a,best)}else{best=Math.min(best,val);z=Math.min(z,best)}if(a>=z)break}return best}
+ const depth=level==='hard'?5:2;let best=-Infinity,selected=opts[0];for(const i of opts){const m=move(b,p,i);const v=search(m.b,m.p,depth-1,-Infinity,Infinity,m.over);if(v>best){best=v;selected=i}}return selected;
+}
+function restore(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&s.b.length===14&&s.b.every(x=>Number.isInteger(x)&&x>=0)&&s.b.reduce((a,b)=>a+b,0)===48&&[0,1].includes(s.p)&&['cpu','local'].includes(s.mode)&&['easy','normal','hard'].includes(s.level)&&[1,2].includes(s.speed)&&typeof s.over==='boolean'&&(s.over?s.b.every((x,i)=>i===6||i===13||x===0):choices(s.b,0).length&&choices(s.b,1).length))return s}catch(_){}return fresh()}
+let state=restore(),visual=state.b.slice(),busy=false,thinking=false,timer=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const pits=[],counts=[],piles=[];
+for(let i=0;i<14;i++){const isStore=i===6||i===13,el=document.createElement('button');el.type='button';el.className='pit'+(isStore?' store':'');el.dataset.i=i;
+ let col,row,mc,mr;
+ if(i===6){col=8;row='1 / 3';mc='1 / 3';mr=8}
+ else if(i===13){col=1;row='1 / 3';mc='1 / 3';mr=1}
+ else if(i<6){col=i+2;row=2;mc=1;mr=i+2}
+ else{col=14-i;row=1;mc=2;mr=14-i}
+ el.style.setProperty('--col',col);el.style.setProperty('--row',row);el.style.setProperty('--mcol',mc);el.style.setProperty('--mrow',mr);
+ const pile=document.createElement('span');pile.className='pile';pile.setAttribute('aria-hidden','true');el.append(pile);piles[i]=pile;
+ const count=document.createElement('span');count.className='count';el.append(count);counts[i]=count;
+ if(isStore){const label=document.createElement('span');label.className='store-label';label.id='store'+i;el.append(label)}
+ el.addEventListener('click',()=>play(i));$('board').append(el);pits[i]=el}
+const colors=[['#e2b66a','#9e5b26'],['#a9caba','#395c50'],['#bb856d','#793d2c'],['#d5c5aa','#7e6650'],['#9eaac7','#4c597c']];
+function gem(el,i){const c=colors[i%colors.length];el.style.setProperty('--gem',c[0]);el.style.setProperty('--deep',c[1]);el.style.setProperty('--rot',(i*71%90-45)+'deg')}
+function renderPit(i){const n=visual[i];counts[i].textContent=n;const pile=piles[i];pile.replaceChildren();for(let q=0;q<n;q++){let st=document.createElement('i');st.className='stone';gem(st,q+i*3);const a=q*2.39996+i*.52,r=Math.sqrt(q/Math.max(n-1,1))*37;st.style.left=(50+Math.cos(a)*r)+'%';st.style.top=(50+Math.sin(a)*r)+'%';pile.append(st)}
+ const p=i<7?0:1;pits[i].setAttribute('aria-label',name(p)+(i===store(p)?' store':' pit '+(i%7+1))+', '+n+' stones');
+ if(i===6||i===13)$('total'+p).textContent=n;
+}
+function name(p){return state.mode==='cpu'?(p===0?'You':'CPU'):'Player '+(p+1)}
+function isCPU(){return state.mode==='cpu'&&state.p===1}
+function lock(){for(let i=0;i<14;i++){const legal=!busy&&!thinking&&!state.over&&!isCPU()&&own(state.p,i)&&visual[i]>0;pits[i].disabled=!legal;pits[i].classList.toggle('legal',legal)}$('new').disabled=busy}
+function render(){for(let i=0;i<14;i++)renderPit(i);for(let p=0;p<2;p++){$('name'+p).textContent=name(p);$('score'+p).classList.toggle('active',!state.over&&state.p===p)}$('store6').textContent=name(0);$('store13').textContent=name(1);$('side0').textContent=name(0)+' pits';$('side1').textContent=name(1)+' pits';$('speed').textContent='Speed: '+state.speed+'×';lock()}
+function message(t,d=''){$('status').textContent=t;$('detail').textContent=d}
+function turnMessage(detail){if(state.over){const a=state.b[6],b=state.b[13];message(a===b?'It’s a draw!':(state.mode==='cpu'?(a>b?'You win!':'CPU wins!'):name(a>b?0:1)+' wins!'),a+' – '+b+' stones');return}message(isCPU()?'CPU thinking…':state.mode==='cpu'?'Your turn':name(state.p)+'’s turn',detail||'Choose a highlighted pit.')}
+function pause(ms){return new Promise(r=>setTimeout(r,reduce.matches?0:ms/state.speed))}
+function center(i){const r=pits[i].getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
+function carry(i,n){const c=center(i),el=$('carried');el.hidden=!n;el.textContent=n;el.style.left=c.x+'px';el.style.top=(c.y-23)+'px'}
+async function fly(from,to,count=1,lift=false){
+ if(reduce.matches)return;
+ const a=center(from),b=center(to),duration=(lift?190:200)/state.speed;
+ const flights=Array.from({length:Math.min(count,6)},(_,q)=>{const el=document.createElement('i');el.className='stone flight';gem(el,q+from);document.body.append(el);el.style.left='0';el.style.top='0';const off=(q-(Math.min(count,6)-1)/2)*5;
+ const endY=b.y-(lift?19:0);const anim=el.animate([{transform:'translate('+ (a.x+off-9)+'px,'+(a.y-9)+'px) scale(1)'},{transform:'translate('+((a.x+b.x)/2+off-9)+'px,'+((a.y+endY)/2-20)+'px) scale(1.25)'},{transform:'translate('+(b.x+off-9)+'px,'+(endY-9)+'px) scale(1)'}],{duration,easing:'ease-in-out',fill:'forwards'});return anim.finished.catch(()=>{}).then(()=>el.remove())});
+ await Promise.all(flights);
+}
+function clearMarks(){pits.forEach(el=>el.classList.remove('source','target','capture'))}
+async function play(i,cpu=false){
+ if(busy||state.over||(!cpu&&isCPU())||(cpu&&!isCPU()))return;
+ const m=move(state.b,state.p,i);if(!m)return;
+ const player=state.p;busy=true;thinking=false;clearTimeout(timer);
+ // Persist the complete post-move state before animation so navigation cannot lose stones.
+ state={...state,b:m.b,p:m.p,over:m.over,turn:state.turn+1};save();lock();message(name(player)+(state.mode==='cpu'&&player===0?' pick up':' picks up')+' '+m.events[0].n+' stones','Sowing one stone at a time');
+ try{
+ for(const ev of m.events){
+ clearMarks();
+ if(ev.type==='pick'){pits[ev.i].classList.add('source');visual[ev.i]=0;renderPit(ev.i);await fly(ev.i,ev.i,ev.n,true);carry(ev.i,ev.n);await pause(110)}
+ else if(ev.type==='drop'){pits[ev.from].classList.add('source');pits[ev.i].classList.add('target');await fly(ev.from,ev.i);visual[ev.i]++;renderPit(ev.i);carry(ev.i,ev.left);await pause(65)}
+ else if(ev.type==='capture'){message('Capture! ' + ev.n+' stones','Both opposite pits go into '+name(player)+'’s store');pits[ev.i].classList.add('capture');pits[ev.opposite].classList.add('capture');pits[ev.to].classList.add('target');await pause(220);await Promise.all([fly(ev.i,ev.to),fly(ev.opposite,ev.to,ev.n-1)]);visual[ev.i]=visual[ev.opposite]=0;visual[ev.to]+=ev.n;[ev.i,ev.opposite,ev.to].forEach(renderPit);await pause(240)}
+ else if(ev.type==='sweep'){message('Final collection','Remaining stones go into their owners’ stores');pits[ev.i].classList.add('source');pits[ev.to].classList.add('target');await fly(ev.i,ev.to,ev.n);visual[ev.i]=0;visual[ev.to]+=ev.n;[ev.i,ev.to].forEach(renderPit)}
+ }
+ }finally{clearMarks();$('carried').hidden=true;visual=state.b.slice();busy=false;render();turnMessage(m.extra?'Extra turn — landed in the current player’s store!':m.captured?m.captured+' stones captured.':'');schedule()}
+}
+function schedule(){clearTimeout(timer);if(busy||state.over||!isCPU()||$('setup').open||$('help').open)return;thinking=true;lock();timer=setTimeout(()=>{thinking=false;play(choose(state.b,state.p,state.level),true)},reduce.matches?100:550/state.speed)}
+$('new').onclick=()=>{if(busy)return;clearTimeout(timer);thinking=false;$('mode').value=state.mode;$('level').value=state.level;$('difficulty').hidden=state.mode==='local';$('setup').showModal()};
+$('mode').onchange=()=>{$('difficulty').hidden=$('mode').value==='local'};
+$('cancel').onclick=()=>$('setup').close();
+$('start').onclick=()=>{state=fresh($('mode').value,$('level').value);visual=state.b.slice();save();render();turnMessage();$('setup').close()};
+$('setup').addEventListener('close',schedule);
+$('rules').onclick=()=>{clearTimeout(timer);thinking=false;$('help').showModal()};
+$('closeHelp').onclick=()=>$('help').close();$('help').addEventListener('close',schedule);
+$('speed').onclick=()=>{state.speed=state.speed===1?2:1;save();$('speed').textContent='Speed: '+state.speed+'×'};
+render();turnMessage();schedule();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
