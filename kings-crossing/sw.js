@@ -1,6 +1,6 @@
 // King's Crossing owns a cache scoped to its own directory.
 const prefix='kings-crossing:'+self.registration.scope+':';
-const current=prefix+'1.0.0';
+const current=prefix+'1.0.0-touch';
 const files=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(current).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==current)await caches.delete(key);await self.clients.claim()})()));

@@ -1,6 +1,6 @@
 // Increment this version whenever a cached file changes.
 const prefix = 'garden-mafia:' + self.registration.scope + ':';
-const current = prefix + '8.0-botanical';
+const current = prefix + '8.0-botanical-touch';
 const files = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => event.waitUntil(
   caches.open(current).then(cache => cache.addAll(files.map(url => new Request(url,{cache:'reload'}))))
