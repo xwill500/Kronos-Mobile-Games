@@ -217,15 +217,36 @@ a:active .icon{transform:scale(.93);filter:brightness(.8)}
   }
   function timedFinish(){if(!holding&&(mode==='normal'||mode==='terminal'))finish()}
   function keydown(e){if(e.key==='Escape')finish();else if(e.target===startup&&(e.key==='Enter'||e.key===' ')){e.preventDefault();finish()}}
+  // Direct touch events prevent mobile browsers from interpreting the secret hold as a native long press.
+  let activeTouch=null;
+  function beginHold(){
+    if(holding || (mode!=='normal'&&mode!=='terminal'))return false;
+    holding=true;startup.classList.add('holding');holdTimer=setTimeout(unlock,2500);return true;
+  }
+  startup.addEventListener('touchstart',e=>{
+    if(mode==='unlocked'||mode==='done'||enter.contains(e.target)||activeTouch!==null||!e.changedTouches.length)return;
+    if(e.cancelable)e.preventDefault();
+    if(beginHold())activeTouch=e.changedTouches[0].identifier;
+  },{passive:false});
+  startup.addEventListener('touchmove',e=>{
+    if(activeTouch!==null&&e.cancelable)e.preventDefault();
+  },{passive:false});
+  function releaseTouch(e){
+    if(activeTouch===null||!Array.from(e.changedTouches).some(t=>t.identifier===activeTouch))return;
+    if(e.cancelable)e.preventDefault();
+    activeTouch=null;
+    if(holding){cancelHold();finish()}
+  }
+  startup.addEventListener('touchend',releaseTouch,{passive:false});
+  startup.addEventListener('touchcancel',releaseTouch,{passive:false});
   startup.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0||mode==='unlocked'||mode==='done'||holding)return;
-    holding=true;pointer=e.pointerId;startup.classList.add('holding');
+    if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||enter.contains(e.target)||!beginHold())return;
+    pointer=e.pointerId;
     try{startup.setPointerCapture(pointer)}catch(_){}
-    holdTimer=setTimeout(unlock,2500);
   });
-  startup.addEventListener('pointerup',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
-  startup.addEventListener('pointercancel',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
-  startup.addEventListener('lostpointercapture',e=>{if(e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
+  startup.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='touch'&&e.pointerId===pointer&&holding){cancelHold();finish()}});
   startup.addEventListener('contextmenu',e=>e.preventDefault());
   startup.addEventListener('click',e=>{if(mode==='normal'||mode==='terminal')finish()});
   enter.addEventListener('click',e=>{e.stopPropagation();if(mode==='unlocked'){finish();showCabinet()}});
