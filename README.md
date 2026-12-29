@@ -17,3 +17,12 @@ Barterer's Fortune v0.5: reproducible run seeds, 36 hidden rule modifiers, 96 di
 
 
 Market Exploitation & Manipulation v1.0 lives at `./market-exploitation/`. It includes 10 industries, automated production, offline earnings, corporate upgrades, optional restructuring, satirical achievements, and independent local saves.
+
+
+### Market Exploitation & Manipulation v1.1
+- 50 industries across five sectors; base cycles from 2 seconds to 60 minutes.
+- Rebalanced business prices, returns, milestone speed bonuses, market dominance, synergies, 15 upgrades, and market opportunities.
+- 64 achievements, including tier milestones and five secret achievements.
+- Diminishing-return executive shares; fixed $25M bailout every six hours after the fictional treasury milestone.
+- New v1.1 save schema; v1.0 progress is not migrated, and older imports are rejected. Offline earnings remain uncapped.
+- Run `node market-exploitation/test-economy.cjs` for economy and save-schema tests plus an optimistic reinvestment simulation.
