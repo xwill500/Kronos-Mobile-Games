@@ -14,3 +14,6 @@ The Barterer's Fortune v0.5 includes 30-day campaigns, unlockable endless mode, 
 Barterer's Fortune v0.4: separate resumable campaign and endless slots, compact completed-run archives and JSON exports, explicit signed negotiation direction and final acceptance, integrated caravan packing, rare Ironhaven gold and stronger luxury buyer liquidity. Older score-only records are preserved; encounter tracking begins when upgraded.
 
 Barterer's Fortune v0.5: reproducible run seeds, 36 hidden rule modifiers, 96 dialogue questions, separate unranked seeded histories, and the billion-liquid-gold retirement ending. The previous save key is retained for compatibility; older runs have no recoverable seed. Run `node barterers-fortune/test-seeds.cjs` and `node barterers-fortune/test-ui.cjs` for seed and UI-state regressions.
+
+
+Market Exploitation & Manipulation v1.0 lives at `./market-exploitation/`. It includes 10 industries, automated production, offline earnings, corporate upgrades, optional restructuring, satirical achievements, and independent local saves.
