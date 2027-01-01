@@ -1,0 +1,27 @@
+name: Market Native prototype
+on:
+  push:
+    branches: [prototype/market-native-ios]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test original economy
+        run: node market-native-prototype/tests/test-economy.cjs
+      - name: Test native bridge
+        run: node --test market-native-prototype/tests/native-bridge.test.cjs
+      - name: Build unsigned simulator application
+        run: |
+          xcodebuild -version
+          xcodebuild -project market-native-prototype/ios/MarketNative.xcodeproj -scheme MarketNative -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/market-native CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: ditto -c -k --sequesterRsrc --keepParent build/market-native/Build/Products/Debug-iphonesimulator/MarketNative.app MarketNative-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MarketNative-simulator
+          path: MarketNative-simulator.zip
